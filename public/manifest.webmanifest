@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Buddy – Người bạn nhỏ mỗi ngày",
+  "short_name": "Buddy",
+  "description": "Ứng dụng đồng hành cùng trẻ 6–10 tuổi rèn thói quen tự lập, khám phá 8 phẩm chất và nghe truyện mỗi tối.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F8FF",
+  "theme_color": "#285BD6",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {createInitialSeedData} from './src/data/seedData';
+import {previousStories} from './src/data/previousStories';
+import {runControlledDataMigration} from './src/services/repository';
+const data=createInitialSeedData();
+assert.equal(data.stories.length,7);
+assert.ok(data.stories.every(s=>s.reflectionQuestion && s.familyQuestion && s.paragraphs.length));
+data.stories=structuredClone(previousStories);
+data.bedtimeStoryConfig.tonightStoryId='story-chim-se';
+data.contentVersion=2026111501;
+const first=runControlledDataMigration(data).migrated;
+assert.equal(first.stories.length,7);
+assert.equal(first.bedtimeStoryConfig.tonightStoryId,'podcast-kim');
+assert.equal(runControlledDataMigration(first).migrated.stories.length,7);
+data.stories[1].paragraphs=['Bản gia đình'];
+assert.ok(runControlledDataMigration(data).migrated.stories.some(s=>s.paragraphs[0]==='Bản gia đình'));
+console.log('Podcast migration OK');

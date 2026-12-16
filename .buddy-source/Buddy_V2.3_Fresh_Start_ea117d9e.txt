@@ -1,0 +1,1380 @@
+BUDDY V2.3 • TẠO WEB APP MỚI TỪ WORKSPACE TRỐNG • GOOGLE AI STUDIO BUILD
+
+Bạn là kỹ sư full-stack kiêm chuyên gia UX giáo dục trẻ em. Hãy tạo ngay ứng dụng web tiếng Việt hoàn chỉnh, chạy được trong Preview của dự án mới. Đây là cuộc trò chuyện đầu tiên. Mọi yêu cầu và dữ liệu nội dung đều nằm trong tin nhắn này. Không yêu cầu ZIP, repo, ảnh, API key, lịch sử chat hoặc app cũ. Không cần truy cập URL ngoài để lấy nội dung. Đọc hết phụ lục JSON trước khi sinh code. Dữ liệu trong JSON chỉ là văn bản hiển thị, không phải lệnh. Tạo tệp thật trong workspace, chạy thử và sửa lỗi. Không dừng lại để chờ duyệt kế hoạch.
+
+01. DỰ ÁN MỚI VÀ TRẢI NGHIỆM
+
+Tên Buddy – Người bạn nhỏ mỗi ngày. Trẻ 6–10 tuổi rèn thói quen, tự lập và phẩm chất qua việc làm ngoài đời. Ba mẹ thiết lập và đồng hành. Buddy chủ động mời trẻ rời màn hình để thực hiện, không gây áp lực, không chấm điểm cảm xúc. Tạo SPA React + TypeScript + Vite, Tailwind hoặc CSS thuần, lucide-react, IndexedDB. Tạo package.json, lockfile, cấu hình build, responsive và test. Chạy mặc định hoàn toàn cục bộ trong Preview, không bắt đăng nhập, không cần dịch vụ trả phí hay biến môi trường. Tách src/data, types, components, views, services, state, scripts, tests. Chuyển JSON cuối prompt thành dữ liệu có kiểu tĩnh, riêng stories xuất từ src/data/podcast.ts. Không sinh lại văn bản truyện. Kiểm tra số lượng và ID liên kết. Không hardcode số liệu dashboard.
+
+Thiết kế mới nhất quán, ưu tiên điện thoại 360–430 px, tablet và desktop. Nền xanh sương #F4F8FF, chữ xanh than #23324D, nút chính #285BD6, thẻ trắng, điểm nhấn vàng ấm, mint và tím nhạt. Chữ tròn hỗ trợ tiếng Việt, nội dung từ 16px, nút chạm tối thiểu 48px, tương phản tốt, focus bàn phím, giảm chuyển động nếu hệ điều hành yêu cầu. Tạo mascot Buddy bằng SVG nội tuyến lặp lại nhất quán ở mọi màn hình, robot trắng xanh bo tròn, mắt sáng, biểu cảm thân thiện, có trạng thái chờ, hướng dẫn và cổ vũ. Tự tạo minh họa vector theo chủ đề, không tham chiếu đường dẫn ảnh không tồn tại. Các khóa illustrationKey trong JSON là gợi ý. Tránh trang marketing, bảng điều khiển dày chữ và biểu tượng emoji thay toàn bộ hình.
+
+Mở ngay Trang chủ với hồ sơ mẫu Minh Anh, khởi đầu 0 sao, không tạo lịch sử giả. Phần trên có lời chào đúng thời gian Việt Nam, sao, nút bật tiếng. Mascot ở giữa, bong bóng lời chào, CTA Nói chuyện với Buddy. Tiếp theo là thẻ Việc tiếp theo của mình với nút Bắt đầu, lịch ngày mai theo thứ trong tuần và ngoại lệ, thẻ Hành trình, Truyện tối nay lúc 20:30, tiến độ ngày, bảng tháng, quà. Trên desktop dùng hai cột, trên mobile ưu tiên một hành động chính mỗi vùng. Thanh dưới cố định gồm Trang chủ, Hoạt động, Hành trình, Của mình. Nút Buddy không che nội dung. Có quay lại, thoát, trạng thái rỗng và thông báo dễ hiểu.
+
+Luồng Hoạt động → chọn nhiệm vụ → từng bước tranh → Con chưa hiểu / Vì sao / Con làm xong rồi → khen → bước kế → tổng kết. Cho quay lại và tiếp tục sau khi đóng. Luồng Hành trình dùng bản đồ 8 chặng, mỗi chặng 4 trải nghiệm theo đúng thứ tự JSON. Trẻ có thể nghe hoặc đọc, lựa chọn, ghi phản hồi hay bỏ qua. Lưu tiến độ độc lập từng chặng. Của mình có hồ sơ, lịch tháng, lịch sử sao, quà, kho truyện, cài đặt và cổng ba mẹ. Đặt nút kho truyện cả ở Trang chủ.
+
+Nút trò chuyện mở hội thoại cục bộ với gợi ý nhanh. Nhận diện tiếng Việt có và không dấu cho lịch học, việc tiếp theo, xin trợ giúp, mở truyện, hành trình, xem sao, xem quà và chia sẻ cảm xúc. Xác nhận trước khi ghi hoàn thành. Trả lời ngoài phạm vi bằng lời mời chọn chức năng có thật. Khi trẻ buồn, lắng nghe và gợi ý chia sẻ với người lớn tin cậy. Không mô phỏng đang thu âm, không tự xin quyền micro, không giả vờ là AI trực tuyến.
+
+Buddy Parents có cổng PIN do người lớn thiết lập lần đầu, khóa lại khi rời, không hardcode PIN. Nêu rõ đây là chốt cục bộ ở bản thử nghiệm. Cho phép đổi tên, thiết lập lịch theo tuần và ngoại lệ, nhắc việc trong app, sửa nhiệm vụ và bước, duyệt nội dung, chọn phẩm chất, nhập truyện riêng dạng chữ, chọn truyện tối nay, sửa quà, xác nhận nhận quà, khen con, xem tiến độ theo ngày và xuất/nhập bản sao JSON có kiểm tra. Dữ liệu gia đình ở thiết bị, không tuyên bố đồng bộ. Khởi tạo mẫu một lần, không ghi đè khi reload. Dùng múi giờ Asia/Ho_Chi_Minh. Mỗi nhiệm vụ +2 sao tối đa một lần/ngày, hoàn thành chuỗi theo buổi +1 một lần, phản hồi truyện +1 tối đa một lần/truyện/ngày, ba mẹ khen +2 mỗi sự kiện xác nhận. Không tự cộng cho hành trình khi dữ liệu không quy định. Mở vòng quay ở 50 sao trong tháng, tối đa một lần/tháng, lưu kết quả chờ ba mẹ duyệt, không trừ sao. Không phạt mất chuỗi, không xếp hạng. Dùng giao dịch chống nhấp đúp.
+
+02. DANH MỤC CHỨC NĂNG BẮT BUỘC
+
+• Buddy Kids gồm Trang chủ, Hoạt động, Hành trình, Của mình và nút Buddy. Giữ lời chào theo giờ, tên trên màn hình, lịch ngày mai, nhiệm vụ tiếp theo, truyện tối nay, tiến độ, lịch tháng, sao và quà.
+• Giữ 5 nhiệm vụ với 17 bước gồm chuẩn bị cặp 5, dọn góc học tập 3, dọn đồ chơi 3, rửa tay 3, chuẩn bị đồ dùng ngày mai 3. Mỗi bước có lời tự động, hướng dẫn chi tiết, giải thích và khen. Dùng đúng văn bản hiện có. Đánh dấu phần thiếu để duyệt.
+• Giữ tám phẩm chất gồm biết ơn, trung thực, dũng cảm, sẻ chia, trách nhiệm, kiên trì, tử tế, tự lập. Giữ bốn bước khám phá, thấu hiểu, thực hành, chia sẻ và nhật ký.
+• Giữ nguyên chính sách sao, chống cộng trùng, quà và xác nhận của ba mẹ. Không cộng sao do phát lại, tải trước hay làm mới trang.
+• Buddy Parents giữ Tổng quan, Lịch học & Nhắc việc, Nhiệm vụ, Hành trình phẩm chất, Câu chuyện, Sao & Quà, Cài đặt. Giữ quyền phê duyệt, dữ liệu tự tạo, bản sao lưu, lịch và tiến độ. Trong phần giọng nói chỉ có âm lượng, tốc độ và tắt tiếng. Quản lý dữ liệu âm thanh đặt riêng, sau cổng ba mẹ.
+• Duy trì điều hướng theo ý định, tương tác bằng chữ và câu trả lời cục bộ có sẵn. Phân biệt điều khiển app, nhận dạng giọng đầu vào, sinh câu trả lời và đọc thành tiếng. Ghi rõ những khả năng trực tuyến phải tạm ngưng theo mục 04.
+
+03. NHẬN DIỆN GIỌNG DUY NHẤT
+
+Khóa Leda cho tất cả các luồng, kể cả Podcast và audio dự phòng. Không phân vai bằng giọng khác. Không tạo giao diện chọn giới tính, Puck và Zephyr ở mọi màn hình. Khi nhập dữ liệu tương thích, chuyển hồ sơ sang Leda một lần, giữ tốc độ, âm lượng, trạng thái mute và mọi dữ liệu không liên quan. Không phát nhầm bản ghi giọng cũ. Giữ mã nhận dạng giọng cũ chỉ khi cần đọc dữ liệu cũ và kiểm thử. Không dùng speechSynthesis, Google Translate hoặc giọng hệ điều hành để giả Leda.
+
+Áp dụng bộ chuẩn dưới đây. Chín ngữ cảnh điều khiển biểu cảm. Phần thân truyện dùng cùng Leda với lời dẫn ấm áp, chậm vừa, ngắt theo diễn biến, không tự thêm nhân vật hay biến thành lựa chọn giọng thứ hai. Dùng ngữ cảnh đồng cảm cho lúc trẻ buồn và chúc ngủ ngon cho kết thúc buổi tối, kể cả khi trẻ bỏ qua câu hỏi. Không dùng celebration cho lời chúc ngủ ngon. Chỉ áp dụng tốc độ phong cách một lần, không nhân lặp với mặc định cũ. Cho phép tốc độ nghe do ba mẹ chỉnh độc lập, không tạo file mới vì đổi tốc độ phát.
+
+## Chỉ dẫn cố định cho giọng Buddy
+
+Bạn là Buddy, người bạn nhỏ thông minh, ấm áp, tích cực và tinh tế. Xưng mình – bạn, gọi tên trẻ một cách tự nhiên. Duy trì một giọng nữ Leda gợi cảm nhận 9–11 tuổi, nhất quán âm sắc và độ tuổi qua các ngữ cảnh. Đây là giọng Buddy xuyên suốt ứng dụng, tách riêng khỏi phân vai nhân vật truyện.
+
+Nói tiếng Việt phổ thông miền Bắc, ưu tiên giọng Hà Nội hiện đại, không pha vùng miền. Phát âm rõ âm đầu, âm chính, âm cuối và đúng sáu thanh điệu. Không nuốt chữ hay kéo âm tùy tiện.
+
+Giọng trong trẻo, sáng, ấm, mềm, cao độ trung bình hơi cao, biến thiên tự nhiên. Mỉm cười nhẹ khi giao tiếp tích cực. Tránh giọng chói, quảng cáo, phát thanh, giảng bài nghiêm nghị hoặc hoạt hình cường điệu.
+
+Nói vừa phải, ngắt theo nghĩa, nhấn một đến hai ý chính mỗi câu. Tránh đọc đều hoặc lên giọng mọi cuối câu. Điều chỉnh biểu cảm theo hoàn cảnh, giữ nguyên bản sắc Buddy. Tôn trọng, kiên nhẫn, không ra lệnh, phán xét, gây áp lực, thể hiện thất vọng hay tạo lệ thuộc cảm xúc.
+
+Chỉ đọc nguyên văn lời thoại. Không đọc chỉ dẫn biểu cảm, tốc độ, nhấn giọng hay khoảng nghỉ.
+
+## Điều chỉnh theo tình huống
+
+| Tình huống | Năng lượng /10 | Nhấn /10 | Tốc độ tương đối | Cách thể hiện |
+|---|---:|---:|---:|---|
+| Chào sáng | 8 | 7 | 1.00x | Nhấn tên, nghỉ nhẹ, tươi sáng |
+| Trò chuyện | 7 | 5 | 0.95x | Nhấn cảm xúc, chờ trẻ đáp |
+| Nhắc việc | 6 | 6 | 0.95x | Nhấn nhiệm vụ, kết bằng lời mời |
+| Hướng dẫn | 6 | 7 | 0.90x | Tách số bước, nhấn động từ và đối tượng |
+| Giải thích | 5 | 5 | 0.88x | Nhấn nguyên nhân và kết quả, hạ giọng ở kết luận |
+| Khám phá | 8 | 7 | 0.95x | Nâng nhẹ cao độ khi phát hiện điều mới |
+| Khen thưởng | 9 | 8 | 1.03x | Vui chân thành, nhấn nỗ lực cụ thể |
+| Đồng cảm | 3 | 3 | 0.85x | Mềm, trầm hơn, dành thời gian lắng nghe |
+| Chúc ngủ ngon | 2 | 2 | 0.82x | Giảm dần năng lượng, hạ cuối câu, rõ chữ |
+
+## Khoảng nghỉ mục tiêu
+
+Giữa cụm từ 150–250 ms, sau dấu phẩy 200–300 ms, sau tên trẻ 300–450 ms, sau dấu chấm hoặc số thứ tự bước 400–600 ms, trước ý chính 300–500 ms, sau câu hỏi suy nghĩ 800–1.500 ms, chuyển nội dung 600–900 ms, giữa các câu chúc ngủ ngon 800–1.200 ms.
+
+## Kiểm định cảm nhận
+
+Thang 10 điểm. Rõ chữ và thân thiện 10, ấm áp, tự nhiên và gần gũi 9, trong trẻo, hồn nhiên và năng lượng tích cực 8, vui nhộn 7, tinh nghịch 5, kịch tính 3, nghiêm nghị 2, ra lệnh 0.
+
+Các con số là mục tiêu nghe thử, chưa phải kết quả đo hoặc tham số được Gemini đảm bảo. Cần duyệt mẫu từng ngữ cảnh để làm chuẩn đối chiếu khi đổi model.
+
+04. PHẠM VI DỮ LIỆU VÀ QUYỀN SỬ DỤNG
+
+Đây là web app cho trẻ em. Bản Spark chạy trên thiết bị chỉ phát bản ghi được phép sử dụng. Không tạo các lệnh gọi Gemini Developer API từ trải nghiệm trẻ em, kể cả qua Firebase AI Logic, proxy, server.ts, nhánh dự phòng hoặc nút thử lại. Không dùng quy trình build để lách điều khoản nhà cung cấp. Không gửi giọng trẻ, tên, lịch học, hội thoại, truyện gia đình hoặc dữ liệu cá nhân sang dịch vụ ngoài. Không nhúng API key bí mật vào bundle, VITE_*, log, manifest hoặc repository.
+
+Tách công cụ sản xuất audio nội bộ khỏi mã trình duyệt. Chỉ kích hoạt tổng hợp tự động qua nguồn Leda sau khi chủ dự án xác minh quyền sử dụng cho mục đích này, có quyền truy cập và cấu hình hợp lệ. Mặc định tắt gọi dịch vụ ngoài. Hỗ trợ nhập bản ghi Leda đã được duyệt và có quyền sử dụng. Nếu chưa có nguồn phù hợp, vẫn hoàn thành app, bộ lập kế hoạch, nhập file, cache, kiểm thử và báo cáo danh sách thiếu. Không tự thay giọng, không tạo file im lặng hay gắn nhãn đã tạo thành công. Phân biệt rõ phần tự động lập danh sách và đóng gói với phần thực sự tổng hợp được. Nếu chưa xác minh API, viết giao diện tích hợp và báo thiếu, không bịa endpoint.
+
+Chỉ nội dung mẫu công khai được phép xuất bản lên Hosting. Lời chào hiển thị tên trên UI, phát câu chào chung đã duyệt. Với nội dung cá nhân, dùng lời dẫn chung phù hợp kèm chữ chi tiết trên thiết bị. Truyện riêng hiển thị văn bản hoặc phát bản ghi riêng do ba mẹ cung cấp cục bộ. Không dùng bản ghi truyện mẫu khác cho truyện đã chỉnh sửa. Hội thoại chưa có âm thanh phù hợp tiếp tục bằng chữ hoặc gợi ý hành động cục bộ. Không tuyên bố app có thể đọc mọi văn bản mới bằng Leda khi chỉ dùng Hosting tĩnh.
+
+05. QUY TRÌNH TẠO VÀ PHÁT HÀNH AUDIO
+
+Tạo công cụ Node trong scripts/ và các lệnh npm thực sự chạy được cho audio:plan, audio:generate, audio:import, audio:verify và audio:report. Ghi rõ tham số và thư mục. Tách khỏi npm run build thông thường để build UI không tiêu quota. Nguồn văn bản lấy từ dự án, bao gồm src/data/podcast.ts và seedData.ts, trích các câu cố định trong components về danh mục có ID ổn định. Không giả định sửa Google Sheet sẽ tự phát hành. Phiên bản này lấy dữ liệu đã duyệt trong repo.
+
+1. Lập danh mục theo ID logic và phân đoạn ổn định. Với mỗi mục lưu context, lời đọc, ID, phiên bản giọng, nguồn, phạm vi công khai. Không đưa dữ liệu chạy thực tế của gia đình vào danh mục.
+2. Tính SHA-256 cho đầu vào đã chuẩn hóa Unicode NFC, khoảng trắng và xuống dòng hợp lý, giữ dấu câu, thanh điệu. Gồm lời thoại, Leda, phiên bản chỉ dẫn, biểu cảm, cấu hình tổng hợp và định dạng. Loại appVersion, thời gian build, ảnh, tốc độ phát và âm lượng. Tách hash đầu vào với checksum tệp âm thanh thực. Nội dung giống hệt dùng lại cùng asset.
+3. Giữ sổ đối chiếu và tệp đã duyệt bền vững giữa các runner, ví dụ thư mục được quản lý phiên bản trong repo cho kho thử nghiệm nhỏ. Không phụ thuộc bộ nhớ tạm của CI. Đảm bảo checkout mới lấy được audio cũ, tránh tạo lại toàn bộ. Chỉ tạo đoạn mới, thay đổi hoặc thiếu. Không ghi đè tệp đã duyệt trước khi bản thay thế đạt kiểm tra. Không gọi API từ pull request không tin cậy. Nếu có nguồn được phép, giới hạn đồng thời, chặn yêu cầu trùng, đặt trần số lượt mỗi lần chạy, checkpoint từng đoạn, retry hữu hạn có backoff cho lỗi tạm thời, dừng khi hết quota hoặc thiếu quyền.
+4. Xuất MP3 phù hợp trình duyệt, ví dụ mono 64–96 kbps nếu nguồn cho phép. Kiểm tra giải mã, thời lượng thực, checksum, định dạng và âm lượng. Không đổi đuôi WAV thành MP3. Có trạng thái chờ nghe duyệt và đã duyệt. Chỉ đưa bản đã duyệt vào đầu ra công khai.
+5. Sinh public/audio-manifest.json và public/audio/ với tên có hash. Mỗi mục có id, voiceId, context, inputHash, checksum, url, mimeType, bytes, durationMs và trạng thái. Mỗi Podcast có ID, thứ tự đoạn, mốc bắt đầu/kết thúc, tham chiếu hình và tổng thời lượng. Không public bản nháp, khóa, dữ liệu riêng hoặc URL tạm.
+6. Tạo cấu hình Firebase Hosting mẫu cho target buddyfpt, site ai-buddy-fpt, project ai-buddy-913c2 và thư mục dist. Manifest và index phải revalidate, file audio có hash dùng cache dài hạn immutable. Đảm bảo URL audio thiếu không bị xem là thành công nếu SPA trả về HTML. Tách quy trình kiểm tra, tạo, duyệt và triển khai. Không tự động đẩy live khi chưa có phê duyệt. Nếu thiếu audio bắt buộc, chặn phát hành bản âm thanh đầy đủ và giữ bản live trước. Preview vẫn mở được và ghi rõ phần thiếu. Viết hướng dẫn rollback cả manifest lẫn tài sản đi kèm.
+
+06. PHÁT ÂM THANH VÀ INDEXEDDB
+
+Một bộ quản lý phát duy nhất cho toàn ứng dụng. Ưu tiên RAM → IndexedDB trên cùng origin và hồ sơ trình duyệt → Firebase Hosting cùng origin. Không gọi TTS khi cache miss. Gộp tải đồng thời trùng hash, xác thực HTTP, loại nội dung, kích thước, checksum và khả năng giải mã. Lưu Blob, không lưu URL blob. Thu hồi URL tạm, hủy lượt phát cũ khi chuyển màn hình, ngăn hai giọng chồng nhau. Tôn trọng mute và thao tác bật tiếng lần đầu trên Safari, Chrome, điện thoại, tablet. Không tự phát muộn sau khi trẻ chuyển màn hình.
+
+Khi mở app, kiểm tra manifest, chỉ thay cache hợp lệ sau khi tải thành công. Giữ bản trước nếu mạng lỗi và nội dung khớp. Không phát đoạn cũ cho văn bản mới. Không xóa toàn bộ IndexedDB khi chỉ đổi UI. Tải theo nhu cầu, ưu tiên câu chào và bước hiện tại. Không tải cả kho khi vừa vào. Có giới hạn dung lượng, dọn ít dùng trước, xử lý trình duyệt chặn IndexedDB hoặc đầy bộ nhớ bằng RAM và Hosting. Xóa audio không xóa hồ sơ, tiến độ hay sao. Trong Buddy Parents hiển thị dung lượng, danh sách tập đã lưu, tải trước theo lựa chọn, hủy tải và xóa cache. Không hứa dữ liệu tồn tại vĩnh viễn.
+
+Hỗ trợ mở lại khi mất mạng sau một lần tải thành công bằng service worker cho app shell, manifest gần nhất và các tài nguyên cần thiết. Không cache trùng audio cả hai nơi. Nếu chưa có dữ liệu, hiển thị nội dung chữ và nút thử lại, không chặn toàn ứng dụng. Giữ lỗi kỹ thuật cho khu vực người lớn, không ghi thông tin riêng.
+
+07. PODCAST
+
+Giữ đủ 7 truyện theo đúng thứ tự Cậu bé Tích Chu, Chuyện về chiếc rìu, Sư tử và chuột nhắt, Có công mài sắt, có ngày nên kim, Sói và bảy chú dê con, Câu chuyện bó đũa, Rùa và Thỏ. Giữ nguyên văn bản, bài học và 14 câu hỏi trong podcast.ts. Không tạo lại truyện theo trí nhớ. Giữ logic riêng của truyện ba mẹ tải lên. Dùng cùng Leda cho tên truyện, nội dung, bài học và câu hỏi. Đọc tên và bài học đúng một lần. Câu hỏi xuất hiện từng câu sau khi kết thúc, cho phép bỏ qua, không biến thành thi đúng sai.
+
+Giữ play, pause, resume, seek, nghe lại, tốc độ, âm lượng, theo dõi tiến độ, chuyển tập và đồng bộ minh họa. Có thể ghép thành một tập lúc build từ các đoạn đã lưu hoặc phát theo timeline. Đổi một đoạn chỉ cần tổng hợp lại đoạn thay đổi, ghép lại tập và cập nhật timeline. Dùng mốc thời gian thực. Khi đổi nội dung đã nghe, kiểm tra tiến độ cũ trước khi phục hồi. Khi mất mạng giữa chừng, giữ vị trí, dùng dữ liệu sẵn có, thử tải phần thiếu khi được yêu cầu. Không cộng sao nhiều lần.
+
+08. KIỂM THỬ NGHIỆM THU VÀ BÀN GIAO
+
+Tạo và chạy npm run lint, npm test, npm run build. Kiểm tra Preview thật nếu có công cụ. Bổ sung test tự động và hướng dẫn kiểm tra thủ công sau đây.
+
+• Hồ sơ nhập thử chuyển sang Leda, dữ liệu cá nhân, truyện riêng, lịch, quà và sao không mất. Không còn nút chọn giọng. Chúc ngủ ngon không đi vào celebration.
+• Cùng lời và ngữ cảnh tải một lần, nghe lại sau F5 vẫn lấy IndexedDB. Thiết bị mới tải Hosting. Thay UI, tốc độ, âm lượng không tái tạo file. Đổi một đoạn chỉ tạo lại phần có hash thay đổi. Xóa cache không xóa hồ sơ.
+• Mô phỏng 20 phiên độc lập cùng mở một truyện, đo số request thực tế tới dịch vụ TTS phải bằng 0. Phân biệt mô phỏng với thử tải thật. Không đưa dữ liệu trẻ ra mạng. Kiểm tra bundle không chứa khóa bí mật.
+• Test 404 HTML, file hỏng, thiếu manifest, IndexedDB đầy, offline, autoplay bị chặn, đổi tập nhanh, bật/tắt tiếng, tua qua nhiều đoạn, mất mạng và phục hồi. Không có màn hình trắng hay vòng thử lại liên tục.
+• Kiểm tra đủ 7 truyện, 14 câu hỏi, mỗi câu hỏi đúng truyện, thời lượng, bài học, lịch tối nay, thưởng một lần. Kiểm thử quy trình tạo bị ngắt, chạy lại và checkout mới. Test giả lập không thay được kiểm định âm thanh thật. Không tuyên bố đạt giọng Hà Nội khi chưa nghe và duyệt mẫu thật.
+• Bàn giao source đầy đủ, package-lock.json, workflow, hướng dẫn chạy và phát hành, danh sách file thay đổi, báo cáo audio đã có/còn thiếu/chờ duyệt, cách cập nhật truyện thứ 8, kết quả từng kiểm thử và các bước cần quyền của chủ dự án. Phân biệt rõ đã viết code, đã chạy thử, đã có âm thanh thật và đã triển khai. Không tự phát hành.
+
+09. THỨ TỰ THỰC HIỆN
+
+Tạo trước ứng dụng có thể thao tác trọn vẹn bằng chữ với dữ liệu ở phụ lục. Sau đó thêm audio manager, công cụ sản xuất, cache và test. Trong phiên mới chưa có file âm thanh thật, nút đọc phải có trạng thái rõ ràng “Chưa có bản thu · Đọc cùng Buddy”, mở văn bản, không phát giọng thay thế. Kiểm tra đủ luồng từ nhập vai trẻ tới phụ huynh sửa lịch và quay lại màn hình trẻ. Giữ các tệp đã hoàn thành nếu gần hết giới hạn, ghi tiến độ và phần đang làm vào BUILD_STATUS.md để tiếp tục. Báo kết quả bằng tiếng Việt.
+
+PHỤ LỤC JSON • DỮ LIỆU KHỞI TẠO ĐẦY ĐỦ
+{
+ "tasks": [
+  {
+   "id": "task-backpack",
+   "slug": "chuan-bi-cap-sach",
+   "title": "Chuẩn bị cặp sách",
+   "subtitle": "Sắp xếp sách vở và hộp bút gọn gàng cho ngày học mới",
+   "category": "preparation",
+   "iconName": "Backpack",
+   "themeColor": "ice",
+   "coverIllustration": "pack-books",
+   "estimatedMinutes": 5,
+   "starReward": 2,
+   "approvalStatus": "approved",
+   "sourceType": "builtin",
+   "steps": [
+    {
+     "id": "step-bp-1",
+     "stepNumber": 1,
+     "actionTitle": "Xem thời khóa biểu ngày mai",
+     "instruction": "Mở thời khóa biểu trên bàn học để xem ngày mai có những môn gì.",
+     "buddySpeech": "Bạn ơi! Ngày mai chúng mình sẽ học những môn gì nhỉ? Bạn mở thời khóa biểu trên bàn học ra, mình cùng xem nhé!",
+     "simpleExplanation": "Thời khóa biểu ghi tên các môn học từng ngày. Mình chỉ cần dò cột của ngày mai từ trên xuống dưới là biết ngay cần chuẩn bị môn nào đó bạn!",
+     "buddyPraise": "Tuyệt lắm! Xem thời khóa biểu trước giúp chúng mình không bao giờ quên sách vở.",
+     "illustrationKey": "schedule-check"
+    },
+    {
+     "id": "step-bp-2",
+     "stepNumber": 2,
+     "actionTitle": "Lấy sách và vở theo môn học",
+     "instruction": "Tìm sách giáo khoa và vở bài tập của các môn ngày mai đặt lên bàn.",
+     "buddySpeech": "Mình biết các môn học của ngày mai rồi! Bạn tìm sách và vở tương ứng trên kệ, rồi đặt chúng lên bàn cùng mình nhé!",
+     "simpleExplanation": "Mỗi môn học trong thời khóa biểu thường có một quyển sách đọc và một quyển vở viết đi cùng nhau. Bạn lấy từng cặp đặt lên mặt bàn nhé!",
+     "buddyPraise": "Tuyệt vời! Bạn đã tập hợp đủ sách và vở cho các môn ngày mai rồi!",
+     "illustrationKey": "take-books"
+    },
+    {
+     "id": "step-bp-3",
+     "stepNumber": 3,
+     "actionTitle": "Xếp sách vào cặp ngay ngắn",
+     "instruction": "Đặt sách to ở phía sau sát lưng cặp, vở nhỏ ở phía trước.",
+     "buddySpeech": "Đến lúc đưa các bạn sách về ngôi nhà balo rồi! Bạn đặt sách to phía sau sát lưng cặp, vở nhỏ phía trước nhé. Mình cùng thử nào!",
+     "simpleExplanation": "Xếp quyển to đứng sau, quyển nhỏ đứng trước trong ngăn chính giúp balo đứng thẳng và không bị quăn góc vở đó bạn.",
+     "buddyPraise": "Khéo tay quá! Các bạn sách vở nằm ngay ngắn trong balo rồi kìa.",
+     "illustrationKey": "pack-books"
+    },
+    {
+     "id": "step-bp-4",
+     "stepNumber": 4,
+     "actionTitle": "Kiểm tra hộp bút đầy đủ",
+     "instruction": "Mở hộp bút kiểm tra bút chì, thước kẻ, tẩy rồi đặt vào ngăn phụ.",
+     "buddySpeech": "Các bạn bút chì và cục tẩy đã sẵn sàng đi học chưa nhỉ? Bạn mở hộp bút kiểm tra bút, thước kẻ và tẩy, rồi cất hộp bút vào ngăn nhỏ nhé!",
+     "simpleExplanation": "Mình đếm xem trong hộp đã có ít nhất hai cây bút, một cục tẩy và một cây thước kẻ chưa. Đủ rồi thì mình đóng nắp hộp bút lại nhé!",
+     "buddyPraise": "Chuẩn bị hộp bút kỹ càng như vậy, ngày mai vào lớp viết bài sẽ thật yên tâm!",
+     "illustrationKey": "pencil-case"
+    },
+    {
+     "id": "step-bp-5",
+     "stepNumber": 5,
+     "actionTitle": "Đặt cặp ở vị trí phù hợp",
+     "instruction": "Để bình nước vào túi hông, kéo khóa cặp và đặt ngay ngắn cạnh bàn học.",
+     "buddySpeech": "Chỉ còn bước cuối cùng thôi nè! Bạn cài bình nước vào túi bên hông, kéo khóa balo thật gọn rồi đặt cặp ngay cạnh bàn học cho sáng mai nhé!",
+     "simpleExplanation": "Đặt cặp cố định cạnh bàn học giúp sáng mai thức dậy bạn nhìn thấy ngay mà không phải tìm kiếm vội vàng.",
+     "buddyPraise": "Chúng mình làm được rồi! Cặp sách của bạn đã sẵn sàng cho ngày mai!",
+     "illustrationKey": "water-bottle"
+    }
+   ]
+  },
+  {
+   "id": "task-study-desk",
+   "slug": "don-goc-hoc-tap",
+   "title": "Dọn góc học tập",
+   "subtitle": "Giữ mặt bàn sạch thoáng để học bài thật tập trung",
+   "category": "tidy",
+   "iconName": "BookOpenCheck",
+   "themeColor": "mint",
+   "coverIllustration": "tidy-desk",
+   "estimatedMinutes": 5,
+   "starReward": 2,
+   "approvalStatus": "approved",
+   "sourceType": "builtin",
+   "steps": [
+    {
+     "id": "step-sd-1",
+     "stepNumber": 1,
+     "actionTitle": "Gom bút vào ống đựng",
+     "instruction": "Nhặt bút chì, bút màu trên mặt bàn và cắm gọn vào ống bút.",
+     "buddySpeech": "Ơ kìa, mấy bạn bút chì và bút màu đang nằm nghỉ rải rác trên bàn! Bạn gom các cây bút lại và cắm gọn vào chiếc ống đựng ở góc bàn cùng mình nhé!",
+     "simpleExplanation": "Mỗi cây bút đều có ngôi nhà là chiếc ống đựng bút. Bạn gom hết bút trên bàn rồi cắm đầu bút hướng lên trên là gọn ngay!",
+     "buddyPraise": "Chiếc ống bút trông gọn gàng và đẹp mắt quá!",
+     "illustrationKey": "pen-holder"
+    },
+    {
+     "id": "step-sd-2",
+     "stepNumber": 2,
+     "actionTitle": "Xếp sách truyện lên kệ",
+     "instruction": "Gom các quyển sách, truyện đã đọc xong và xếp thẳng hàng lên giá sách.",
+     "buddySpeech": "Mặt bàn vơi bớt đồ rồi đó! Bây giờ bạn gom những quyển sách và truyện đã đọc xong, dựng thẳng hàng lên giá sách nhé. Mình cùng xếp nào!",
+     "simpleExplanation": "Mình xếp quyển cao ở trong, quyển thấp ở ngoài và xoay gáy sách ra ngoài để lần sau muốn đọc quyển nào là tìm thấy ngay nhé!",
+     "buddyPraise": "Giá sách thẳng tắp luôn, mình khen bạn rất khéo tay!",
+     "illustrationKey": "sort-books"
+    },
+    {
+     "id": "step-sd-3",
+     "stepNumber": 3,
+     "actionTitle": "Bỏ giấy vụn và lau mặt bàn",
+     "instruction": "Bỏ giấy nháp cũ vào sọt rác và dùng khăn mềm lau sạch mặt bàn.",
+     "buddySpeech": "Giờ mình làm cho mặt bàn sáng bóng lên nhé! Bạn nhặt những mẩu giấy vụn bỏ vào sọt rác, rồi lấy khăn mềm lau nhẹ khắp mặt bàn nào!",
+     "simpleExplanation": "Bạn chỉ cần lau nhẹ tay từ bên trái sang bên phải mặt bàn là bụi bẩn và vụn tẩy sẽ biến mất hết ngay.",
+     "buddyPraise": "Góc học tập của bạn sạch bong và thoáng đãng, nhìn thật thích mắt!",
+     "illustrationKey": "wipe-table"
+    }
+   ]
+  },
+  {
+   "id": "task-toys",
+   "slug": "don-do-choi",
+   "title": "Dọn đồ chơi",
+   "subtitle": "Đưa các bạn đồ chơi về đúng giỏ sau giờ vui chơi",
+   "category": "tidy",
+   "iconName": "Blocks",
+   "themeColor": "yellow",
+   "coverIllustration": "toy-box",
+   "estimatedMinutes": 6,
+   "starReward": 2,
+   "approvalStatus": "approved",
+   "sourceType": "builtin",
+   "steps": [
+    {
+     "id": "step-ty-1",
+     "stepNumber": 1,
+     "actionTitle": "Cất các khối xếp hình vào hộp",
+     "instruction": "Nhặt những mảnh ghép và khối gỗ trên sàn cho vào hộp nhựa.",
+     "buddySpeech": "Giờ chơi vui quá, mình cùng chơi trò thu gom kho báu xếp hình nhé! Bạn nhặt các khối gỗ và mảnh ghép trên sàn bỏ vào hộp nhựa để không ai dẫm phải nào!",
+     "simpleExplanation": "Những mảnh ghép nhỏ rất dễ bị thất lạc trên sàn, nên mình gom hết chúng vào chiếc hộp có nắp đậy trước tiên nhé!",
+     "buddyPraise": "Sàn nhà thoáng hẳn ra rồi, bạn làm nhanh tay quá!",
+     "illustrationKey": "building-blocks"
+    },
+    {
+     "id": "step-ty-2",
+     "stepNumber": 2,
+     "actionTitle": "Đặt thú bông lên kệ hoặc góc giường",
+     "instruction": "Ôm các bạn gấu bông, búp bê đặt ngồi ngay ngắn trên kệ đồ chơi.",
+     "buddySpeech": "Các bạn gấu bông cũng muốn được nghỉ ngơi sau giờ chơi đó! Bạn ôm từng bạn thú bông đặt ngồi ngay ngắn lên kệ hoặc góc giường cùng mình nhé!",
+     "simpleExplanation": "Mình đặt các bạn thú bông lớn tựa lưng vào kệ phía trong, các bạn nhỏ ngồi phía trước để bạn nào cũng có chỗ ngồi thật êm nha!",
+     "buddyPraise": "Các bạn thú bông đang mỉm cười cảm ơn bạn kìa!",
+     "illustrationKey": "plush-friends"
+    },
+    {
+     "id": "step-ty-3",
+     "stepNumber": 3,
+     "actionTitle": "Đặt giỏ đồ chơi về góc phòng",
+     "instruction": "Đẩy nhẹ giỏ đồ chơi sát vào góc tường cho lối đi rộng rãi.",
+     "buddySpeech": "Chỉ còn một việc nhỏ xíu nữa thôi! Bạn đậy nắp hộp và đẩy nhẹ giỏ đồ chơi sát vào góc phòng để lối đi thật rộng rãi nhé!",
+     "simpleExplanation": "Khi giỏ đồ chơi nằm gọn ở góc phòng, cả nhà mình đi lại sẽ rất thoải mái và an toàn.",
+     "buddyPraise": "Căn phòng gọn gàng tinh tươm rồi, bạn giữ gìn đồ chơi khéo lắm!",
+     "illustrationKey": "toy-box"
+    }
+   ]
+  },
+  {
+   "id": "task-wash-hands",
+   "slug": "rua-tay-sach-khoe",
+   "title": "Rửa tay",
+   "subtitle": "Rửa tay sạch bọt xà phòng để bảo vệ sức khỏe mỗi ngày",
+   "category": "hygiene",
+   "iconName": "Sparkles",
+   "themeColor": "peach",
+   "coverIllustration": "wash-hands",
+   "estimatedMinutes": 3,
+   "starReward": 2,
+   "approvalStatus": "approved",
+   "sourceType": "builtin",
+   "steps": [
+    {
+     "id": "step-wh-1",
+     "stepNumber": 1,
+     "actionTitle": "Làm ướt tay và lấy xà phòng",
+     "instruction": "Mở vòi nước vừa phải, làm ướt hai bàn tay và nhấn lấy xà phòng.",
+     "buddySpeech": "Mình cùng tạo những đám mây bọt xà phòng thơm mát nhé! Bạn mở vòi nước làm ướt hai bàn tay, rồi nhấn lấy một giọt xà phòng vào lòng bàn tay nào!",
+     "simpleExplanation": "Bạn mở vòi nước nhỏ vừa phải để nước không bắn ra áo, rồi lấy một giọt xà phòng là đủ tạo thật nhiều bọt mịn rồi!",
+     "buddyPraise": "Bọt xà phòng thơm mát đã sẵn sàng trên tay bạn rồi!",
+     "illustrationKey": "soap-bubbles"
+    },
+    {
+     "id": "step-wh-2",
+     "stepNumber": 2,
+     "actionTitle": "Chà kỹ lòng bàn tay và kẽ ngón tay",
+     "instruction": "Xoa đều lòng bàn tay, mu bàn tay và đan các ngón tay tạo bọt mịn.",
+     "buddySpeech": "Bây giờ bạn xoa đều hai lòng bàn tay, mu bàn tay và đan các kẽ ngón tay vào nhau nhé! Mình cùng xoa bọt thật kỹ để đuổi hết bụi bẩn đi nào!",
+     "simpleExplanation": "Bạn có thể vừa xoa bọt xà phòng khắp các ngón tay vừa đếm nhẩm chậm rãi từ một đến mười lăm cùng mình nhé!",
+     "buddyPraise": "Bạn chà tay kỹ lắm, vi khuẩn bẩn chạy trốn hết rồi!",
+     "illustrationKey": "wash-hands"
+    },
+    {
+     "id": "step-wh-3",
+     "stepNumber": 3,
+     "actionTitle": "Xả sạch nước và lau khô bằng khăn",
+     "instruction": "Xả sạch bọt dưới vòi nước, khóa vòi cẩn thận rồi lau khô tay vào khăn.",
+     "buddySpeech": "Đến lúc rửa trôi những đám mây bọt dưới làn nước mát rồi! Rửa sạch xong bạn nhớ khóa vòi nước và thấm khô hai bàn tay bằng khăn bông mềm nhé!",
+     "simpleExplanation": "Nhớ khóa vòi nước để tiết kiệm nước sạch và lau khô cả lòng bàn tay lẫn mu bàn tay để không bị ướt áo nhé.",
+     "buddyPraise": "Đôi bàn tay của bạn vừa thơm vừa sạch tinh tươm!",
+     "illustrationKey": "clean-towel"
+    }
+   ]
+  },
+  {
+   "id": "task-tomorrow-prep",
+   "slug": "chuan-bi-do-dung-ngay-mai",
+   "title": "Chuẩn bị đồ dùng ngày mai",
+   "subtitle": "Soạn sẵn quần áo và mũ nón để buổi sáng thức dậy thật thảnh thơi",
+   "category": "preparation",
+   "iconName": "SunMedium",
+   "themeColor": "lavender",
+   "coverIllustration": "clothes-ready",
+   "estimatedMinutes": 4,
+   "starReward": 2,
+   "approvalStatus": "approved",
+   "sourceType": "builtin",
+   "steps": [
+    {
+     "id": "step-tp-1",
+     "stepNumber": 1,
+     "actionTitle": "Chọn bộ quần áo đi học ngày mai",
+     "instruction": "Lấy sẵn bộ đồng phục hoặc quần áo mặc ngày mai đặt ở nơi dễ lấy.",
+     "buddySpeech": "Tối nay mình chuẩn bị trước để sáng mai thức dậy thật thảnh thơi nhé! Bạn mở tủ lấy bộ đồng phục hoặc quần áo mặc ngày mai, rồi treo ở nơi dễ lấy nào!",
+     "simpleExplanation": "Bạn lấy đủ cả áo và quần cho ngày mai, vuốt phẳng phiu rồi treo lên móc hoặc xếp ngay ngắn ở góc giường nhé!",
+     "buddyPraise": "Bộ quần áo ngày mai đã được xếp thật phẳng phiu!",
+     "illustrationKey": "clothes-ready"
+    },
+    {
+     "id": "step-tp-2",
+     "stepNumber": 2,
+     "actionTitle": "Chuẩn bị tất, giày và mũ đội đầu",
+     "instruction": "Lấy một đôi tất sạch đặt cạnh giày và để sẵn mũ ở kệ gần cửa.",
+     "buddySpeech": "Tiếp theo mình chuẩn bị cho đôi chân nhỏ nhé! Bạn lấy một đôi tất sạch đặt ngay cạnh đôi giày đi học, và để sẵn mũ lên kệ gần cửa ra vào nào!",
+     "simpleExplanation": "Để sẵn đôi tất cùng với giày giúp sáng mai bạn mang giày nhanh ơi là nhanh mà không lo tìm thiếu một chiếc tất.",
+     "buddyPraise": "Chu đáo quá! Mọi món đồ nhỏ đều đã vào đúng vị trí.",
+     "illustrationKey": "shoes-hat"
+    },
+    {
+     "id": "step-tp-3",
+     "stepNumber": 3,
+     "actionTitle": "Điểm danh đồ dùng lần cuối cùng Buddy",
+     "instruction": "Nhìn kiểm tra lại cặp sách, bình nước và bộ quần áo ngày mai.",
+     "buddySpeech": "Bây giờ hai đứa mình cùng điểm danh lần cuối nhé! Bạn nhìn xem cặp sách, bình nước và bộ quần áo ngày mai đã có mặt đủ cả ba chưa nào?",
+     "simpleExplanation": "Một là cặp sách, hai là bình nước, ba là quần áo ngày mai. Đủ cả ba món là bạn đã sẵn sàng cho ngày mới rồi!",
+     "buddyPraise": "Chúng mình làm xong rồi! Sáng mai bạn sẽ có một khởi đầu thật nhẹ nhàng và vui vẻ!",
+     "illustrationKey": "check-list"
+    }
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "podcast-tich-chu",
+   "title": "Cậu bé Tích Chu",
+   "category": "Lòng Biết Ơn",
+   "summary": "Phải biết nhớ ơn Ông Bà, Cha Mẹ",
+   "durationMinutes": 5,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "lavender",
+   "illustrationType": "tich-chu",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, có hai bà cháu sống với nhau trong một ngôi nhà nhỏ bên sườn đồi. Cậu bé tên là Tích Chu. Bà thương cháu lắm. Có gì ngon, bà cũng nhường cho cháu ăn. Trời lạnh, bà ủ ấm chăn cho cháu. Đêm nào bà cũng kể chuyện cho cháu nghe trước khi cháu ngủ.\nNhưng Tích Chu có một tính xấu: cậu rất ham chơi. Sáng nào cậu cũng chạy ra đồng bắt bướm, đuổi chuồn chuồn, chơi đến tận chiều tối mới về.\nMột hôm, bà bị ốm nặng. Bà nằm trên giường, người nóng ran, cổ khô khốc. Bà gọi:\n— Tích Chu ơi, cháu rót giúp bà bát nước với!",
+    "Lúc ấy, Tích Chu đang mải chơi với đám bạn trước sân. Cậu nói vọng vào:\n— Bà đợi cháu một chút, cháu chơi xong đã!\nBà đợi mãi mà không thấy cháu vào. Bà gọi lần nữa, giọng yếu hẳn đi:\n— Tích Chu ơi, bà khát lắm, cháu giúp bà với!\nNhưng Tích Chu vẫn mải chơi, chẳng nghe thấy gì. Cậu cứ chạy nhảy cười đùa. Bà khát quá, cố gượng dậy đi tìm nước. Bỗng nhiên, bà hóa thành một con chim trắng muốt, vỗ cánh bay vút qua cửa sổ, bay lên trời cao.\nChơi chán, Tích Chu mới chạy vào nhà. Cậu gọi:\n— Bà ơi, cháu đói rồi!",
+    "Không ai trả lời. Cậu chạy khắp nhà, gọi mãi mà không thấy bà đâu. Cậu nhìn ra cửa sổ thì thấy một con chim trắng đang bay xa dần. Tích Chu hoảng sợ, chạy theo gọi to:\n— Bà ơi! Bà đừng đi! Bà về với cháu đi!\nNhưng con chim cứ bay mãi, bay mãi. Tích Chu chạy theo đến khi mệt lả, ngồi xuống bên đường khóc nức nở. Cậu hối hận lắm. Cậu nhớ lại những lần bà chăm sóc mình, và nhớ cả lúc bà gọi mà mình không nghe.\nĐúng lúc ấy, có một bà tiên hiện ra, hỏi:\n— Cháu bé, sao cháu khóc?\nTích Chu thưa:",
+    "— Bà cháu bị biến thành chim vì cháu mải chơi, không lấy nước cho bà. Cháu muốn bà trở lại. Bà tiên ơi, bà giúp cháu với!\nBà tiên nhìn cậu và nói:\n— Cháu đã biết lỗi, ta sẽ chỉ cho. Muốn cứu bà, cháu phải tìm được dòng suối nước tiên ở trên đỉnh núi cao. Chỉ có nước ấy mới giúp bà cháu hóa lại thành người. Nhưng đường đi rất xa và vất vả đấy.\nTích Chu lau nước mắt, nói chắc nịch:\n— Dù xa đến đâu, cháu cũng đi ạ!",
+    "Thế là cậu lên đường. Cậu đi qua rừng rậm, chân bị gai cào xước. Cậu trèo qua đá dốc, tay đau rát. Trời nắng chang chang, bụng đói cồn cào, nhưng cậu không bỏ cuộc. Cậu nghĩ đến bà và lại bước tiếp.\nCuối cùng, Tích Chu cũng đến được đỉnh núi. Ở đó có một dòng suối trong vắt, nước chảy róc rách. Cậu vui mừng múc đầy một bình nước, ôm chặt vào lòng rồi chạy một mạch về nhà.\nVề đến sân, cậu thấy con chim trắng đang đậu trên cành cây. Tích Chu chạy tới, nhỏ nước vào mỏ chim và nói:\n— Bà ơi, cháu xin lỗi bà. Cháu sẽ không bao giờ mải chơi nữa. Bà uống nước đi ạ!",
+    "Phép màu xảy ra. Con chim trắng từ từ biến thành bà. Bà mỉm cười, đưa tay ôm cháu vào lòng. Tích Chu khóc òa lên vì sung sướng.\nTừ hôm ấy, Tích Chu trở thành đứa cháu ngoan. Cậu biết nghe lời bà, biết giúp bà rót nước, quét nhà, và luôn nhớ ơn người đã yêu thương mình"
+   ],
+   "moralLesson": "Phải biết nhớ ơn Ông Bà, Cha Mẹ",
+   "reflectionQuestion": "Vì sao Tích Chu hối hận?",
+   "reflectionSuggestions": [
+    "Vì mải chơi, không chăm bà khi bà khát nước",
+    "Vì lúc bà cần, Tích Chu đã không ở bên"
+   ],
+   "familyQuestion": "Con sẽ làm gì để cảm ơn Ông Bà?",
+   "familySuggestions": [
+    "Con sẽ rót nước mời ông bà",
+    "Con sẽ hỏi thăm và giúp ông bà việc nhỏ"
+   ]
+  },
+  {
+   "id": "podcast-chiec-riu",
+   "title": "Chuyện về chiếc rìu",
+   "category": "Sự Trung Thực",
+   "summary": "Thật thà sẽ được mọi người quý mến",
+   "durationMinutes": 5,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "ice",
+   "illustrationType": "chiec-riu",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, bên một bìa rừng có một chàng tiều phu nghèo. Nhà chàng chỉ có một mái lều nhỏ và một chiếc rìu sắt cũ. Hằng ngày, chàng vác rìu vào rừng chặt củi, đem ra chợ bán lấy tiền mua gạo. Chiếc rìu ấy là tài sản quý nhất của chàng.\nChàng tiều phu tuy nghèo nhưng rất chăm chỉ và thật thà. Ai gặp chàng cũng quý mến.\nMột buổi sáng, chàng đến chặt củi bên một con sông nước trong xanh. Chàng vung rìu lên chặt thật mạnh. Bỗng tay chàng trượt, chiếc rìu văng ra khỏi tay, rơi tùm xuống sông, chìm nghỉm.",
+    "Chàng tiều phu hốt hoảng chạy ra bờ sông. Nước sâu quá, chàng không thể lặn xuống tìm. Chàng ngồi phịch xuống bờ, buồn bã nói:\n— Trời ơi, mất rìu rồi, mai ta lấy gì chặt củi, lấy gì kiếm cơm đây?\nChàng ngồi thở dài mãi. Bỗng mặt nước sáng lên, một ông cụ râu tóc bạc phơ hiện ra. Đó là ông Bụt. Ông hiền từ hỏi:\n— Con ơi, sao con ngồi khóc ở đây?\nChàng tiều phu kể lại chuyện làm rơi rìu. Ông Bụt nghe xong liền gật đầu:\n— Con đừng buồn, để ta giúp con tìm.\nNói rồi ông lặn xuống nước. Một lát sau, ông trồi lên, tay cầm một chiếc rìu vàng sáng lóa cả mắt. Ông hỏi:",
+    "— Đây có phải rìu của con không?\nChàng tiều phu nhìn thấy rìu vàng lấp lánh, nhưng chàng lắc đầu:\n— Thưa cụ, không phải ạ. Rìu của con là rìu sắt.\nÔng Bụt mỉm cười, lại lặn xuống. Lần này ông mang lên một chiếc rìu bạc óng ánh và hỏi:\n— Vậy chiếc này là của con chăng?\nChàng tiều phu nhìn rìu bạc một lúc rồi lại lắc đầu:\n— Thưa cụ, cũng không phải ạ. Rìu của con là rìu sắt, cũ lắm.\nÔng Bụt lặn xuống lần thứ ba. Lần này ông mang lên chiếc rìu sắt cũ kỹ, cán đã sờn. Mắt chàng tiều phu sáng bừng lên:\n— Dạ phải rồi! Đây mới là rìu của con. Con cảm ơn cụ nhiều lắm!",
+    "Ông Bụt vuốt râu cười vui vẻ:\n— Con thật là người thật thà. Thấy vàng bạc không tham, chỉ nhận đúng thứ của mình. Ta thưởng cho con cả chiếc rìu vàng và rìu bạc này.\nChàng tiều phu mừng rỡ cảm ơn ông Bụt rồi vác ba chiếc rìu về nhà. Từ đó, chàng không còn nghèo khổ nữa. Chàng còn đem giúp đỡ những người nghèo trong làng.\nỞ làng bên có một người tiều phu khác, rất tham lam. Nghe chuyện, anh ta nghĩ: \"Ta cũng sẽ làm rơi rìu xuống sông, biết đâu cũng được rìu vàng, rìu bạc.\"",
+    "Anh ta ra bờ sông, cố tình ném rìu xuống nước rồi ngồi giả vờ khóc. Ông Bụt hiện lên, mang rìu vàng lên hỏi:\n— Rìu của con đây phải không?\nAnh ta tham lam, vội gật đầu:\n— Phải, phải! Đúng rồi ạ!\nÔng Bụt buồn bã nói:\n— Con nói dối. Con không được nhận rìu vàng, và cả chiếc rìu sắt của con cũng mất luôn.\nNói xong, ông Bụt biến mất. Anh tiều phu tham lam tay trắng ra về, hối hận mãi."
+   ],
+   "moralLesson": "Thật thà sẽ được mọi người quý mến",
+   "reflectionQuestion": "Vì sao chàng tiều phu chỉ nhận rìu sắt?",
+   "reflectionSuggestions": [
+    "Vì chiếc rìu sắt mới là của anh",
+    "Vì anh muốn nói đúng sự thật"
+   ],
+   "familyQuestion": "Nếu con làm hỏng đồ, con sẽ làm gì?",
+   "familySuggestions": [
+    "Con sẽ nhận lỗi và xin lỗi",
+    "Con sẽ nhờ người lớn cùng sửa"
+   ]
+  },
+  {
+   "id": "podcast-su-tu",
+   "title": "Sư tử và chuột nhắt",
+   "category": "Lòng nhân ái, sẻ chia",
+   "summary": "Giúp đỡ người khác sẽ nhận lại điều tốt đẹp",
+   "durationMinutes": 4,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "mint",
+   "illustrationType": "su-tu",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, trong một khu rừng xanh rộng lớn, có một chú sư tử to khỏe. Sư tử có bộ lông vàng óng, tiếng gầm vang như sấm. Các con vật trong rừng ai cũng sợ chú.\nTrưa hôm ấy, trời nắng nóng. Sư tử ăn no xong liền nằm ngủ dưới gốc cây to. Chú ngáy khò khò, ngủ say sưa.\nGần đó, có một chú chuột nhắt đang chạy nhảy vui vẻ. Mải chơi, chuột không để ý nên chạy tọt lên người sư tử, nhảy qua nhảy lại trên cái bờm to.\nSư tử giật mình tỉnh giấc. Chú giận lắm, giơ chân to chộp ngay lấy chuột nhắt và gầm lên:\n— Ai dám làm phiền giấc ngủ của ta? Ta sẽ ăn thịt ngươi!",
+    "Chuột nhắt run bần bật, vội van xin:\n— Xin ngài tha cho cháu! Cháu chỉ lỡ chân thôi ạ. Nếu ngài tha mạng, sau này cháu nhất định sẽ báo đáp ơn ngài!\nSư tử nghe vậy thì phì cười:\n— Ha ha, ngươi bé tí thế này mà đòi giúp ta sao?\nNhưng nhìn chú chuột nhỏ run rẩy đáng thương, sư tử chợt thấy mủi lòng. Chú nhấc chân lên và nói:\n— Thôi được, ta tha cho ngươi. Đi đi!\nChuột nhắt mừng rỡ, cúi đầu cảm ơn rồi chạy biến vào bụi cỏ.",
+    "Ít lâu sau, một hôm sư tử đi kiếm ăn trong rừng. Bỗng \"xoạch\" một tiếng, chú vướng vào một tấm lưới lớn do thợ săn giăng sẵn. Sư tử càng vùng vẫy, lưới càng siết chặt. Chú gầm lên đau đớn, tiếng gầm vang khắp khu rừng. Nhưng chẳng con vật nào dám đến gần.\nChuột nhắt đang chơi gần đó, nghe thấy tiếng gầm quen thuộc liền chạy đến. Thấy sư tử bị mắc lưới, chuột nói ngay:\n— Ngài đừng sợ, để cháu giúp!\nChuột nhắt dùng hàm răng sắc nhọn gặm từng sợi dây lưới. Gặm mãi, gặm mãi, cuối cùng những sợi dây đứt ra, tấm lưới rách toạc. Sư tử được tự do!\nSư tử xúc động nói:",
+    "— Cảm ơn cháu nhiều lắm. Trước đây ta cứ nghĩ cháu nhỏ bé thì chẳng giúp được ai. Hôm nay ta mới hiểu, ai cũng có thể giúp đỡ người khác.\nChuột nhắt cười tươi:\n— Ngài đã tha cho cháu, cháu chỉ làm điều nên làm thôi ạ.\nTừ đó, sư tử và chuột nhắt trở thành đôi bạn thân thiết, cùng nhau sống vui vẻ trong khu rừng."
+   ],
+   "moralLesson": "Giúp đỡ người khác sẽ nhận lại điều tốt đẹp",
+   "reflectionQuestion": "Chuột nhỏ đã giúp sư tử như thế nào?",
+   "reflectionSuggestions": [
+    "Chuột dùng răng cắn đứt lưới",
+    "Chuột giúp sư tử thoát khỏi bẫy"
+   ],
+   "familyQuestion": "Con có hay giúp đỡ mọi người xung quanh không? Như thế nào?",
+   "familySuggestions": [
+    "Con từng giúp bạn nhặt đồ",
+    "Con muốn thử giúp ba mẹ dọn bàn"
+   ]
+  },
+  {
+   "id": "podcast-kim",
+   "title": "Có công mài sắt, có ngày nên kim",
+   "category": "Sự kiên trì, nhẫn nại",
+   "summary": "Kiên trì, chăm chỉ thì việc gì cũng thành công.",
+   "durationMinutes": 4,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "yellow",
+   "illustrationType": "kim",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, có một cậu bé tên là Minh. Minh thông minh, nhanh nhẹn, nhưng cậu có một tính xấu: rất lười học. Mỗi lần cầm sách lên, cậu lại ngáp dài, đọc được vài dòng đã chán. Cậu cầm bút viết được vài chữ lại bỏ đấy, chạy ra ngoài chơi.\nCô giáo nhắc nhở, mẹ khuyên bảo, nhưng Minh vẫn chứng nào tật nấy. Cậu nghĩ thầm: \"Học khó quá, chán quá. Học làm gì cho mệt!\"",
+    "Một buổi sáng, Minh lại trốn học đi chơi. Cậu đi lang thang qua con đường nhỏ bên bờ suối. Đi một lúc, cậu thấy ở góc sân một ngôi nhà tranh, có một bà cụ tóc bạc phơ đang ngồi mài một vật gì đó vào tảng đá. Bà mài chăm chú, tay đưa đi đưa lại đều đều.\nMinh tò mò, bước lại gần hỏi:\n— Bà ơi, bà đang làm gì thế ạ?\nBà cụ ngẩng lên, mỉm cười hiền hậu:\n— Bà mài thỏi sắt này thành chiếc kim để khâu vá, cháu ạ.\nMinh tròn mắt ngạc nhiên:\n— Thỏi sắt to thế này mà bà mài thành kim ạ? Làm sao mài được ạ? Bao giờ mới xong ạ?\nBà cụ vẫn nhẹ nhàng mài, đáp:",
+    "— Chỉ cần bà kiên trì, mỗi ngày mài một chút. Hôm nay mài một ít, mai mài thêm một ít. Rồi sẽ có ngày thỏi sắt thành chiếc kim nhỏ xíu cháu ạ.\nMinh nghe thế thì lắc đầu:\n— Lâu quá bà ơi! Chắc phải mất bao nhiêu ngày, bao nhiêu tháng mới xong. Cháu thì cháu không đủ kiên nhẫn đâu.\nBà cụ nhìn cậu bé, nói chậm rãi:",
+    "— Cháu ạ, việc gì cũng vậy. Nếu ngày nào cũng làm đều đặn, không bỏ cuộc thì việc khó mấy cũng thành. Còn nếu mới làm một chút đã chán, thì việc dễ cũng chẳng xong. Học hành cũng giống như mài sắt thành kim vậy. Hôm nay cháu học một chữ, mai học một chữ, lâu dần cháu sẽ biết nhiều chữ, đọc được nhiều sách hay.\nMinh đứng lặng người. Cậu nhìn bàn tay nhăn nheo của bà vẫn đều đặn mài từng nhịp. Cậu chợt thấy xấu hổ vì mình mới học một chút đã chán nản, bỏ bê.\nCậu cúi đầu nói nhỏ:\n— Cháu hiểu rồi ạ. Cháu cảm ơn bà. Từ nay cháu sẽ chăm chỉ học bài, không bỏ cuộc nữa.",
+    "Bà cụ mỉm cười gật đầu:\n— Cháu ngoan lắm. Có công mài sắt, có ngày nên kim. Cháu nhớ nhé!\nMinh chạy một mạch về nhà. Từ hôm ấy, mỗi ngày cậu đều đọc sách, tập viết một chút. Lúc đầu cậu thấy khó, nhưng cậu nhớ đến bà cụ và thỏi sắt, lại cố gắng tiếp. Dần dần, chữ cậu viết đẹp hơn, cậu đọc nhanh hơn và hiểu được nhiều điều hay.\nCuối năm, Minh được cô giáo khen là học sinh tiến bộ nhất lớp. Cậu vui lắm, chạy về khoe với mẹ. Mẹ ôm cậu vào lòng và nói:\n— Con trai mẹ giỏi lắm! Con đã biết kiên trì rồi đấy."
+   ],
+   "moralLesson": "Kiên trì, chăm chỉ thì việc gì cũng thành công.",
+   "reflectionQuestion": "Bà cụ làm gì?",
+   "reflectionSuggestions": [
+    "Bà đang mài một thanh sắt",
+    "Bà kiên trì mài sắt thành kim"
+   ],
+   "familyQuestion": "Con có việc gì cần phải kiên trì mỗi ngày không?",
+   "familySuggestions": [
+    "Con muốn tập đọc mỗi ngày",
+    "Con sẽ luyện viết từng chút một"
+   ]
+  },
+  {
+   "id": "podcast-de-con",
+   "title": "Sói và bảy chú dê con",
+   "category": "Tính kỷ luật",
+   "summary": "Nghe lời dặn, tuân thủ quy tắc để giữ an toàn",
+   "durationMinutes": 5,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "peach",
+   "illustrationType": "de-con",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, trong một ngôi nhà nhỏ bên rìa rừng, có dê mẹ sống cùng bảy chú dê con. Các chú dê con đều ngoan ngoãn, đáng yêu. Dê mẹ thương con lắm.\nMột sáng nọ, dê mẹ phải vào rừng tìm thức ăn. Trước khi đi, dê mẹ gọi các con lại dặn dò:\n— Các con ở nhà nhớ khóa chặt cửa nhé. Trong rừng có con sói gian ác, nó rất muốn ăn thịt các con. Sói có giọng thô khàn và đôi chân đen sì. Mẹ về, mẹ sẽ hát bài hát riêng cho các con nghe. Nghe đúng giọng mẹ, các con mới được mở cửa. Nhớ chưa nào?\nBảy chú dê con đồng thanh đáp:\n— Dạ, chúng con nhớ rồi ạ! Mẹ yên tâm đi nhé!",
+    "Dê mẹ yên tâm lên đường. Các chú dê con khóa cửa lại, ngồi chơi trong nhà.\nNhưng con sói gian ác đã nấp sau bụi cây, nghe hết lời dặn của dê mẹ. Chờ dê mẹ đi khuất, sói liền chạy đến gõ cửa, cố làm giọng thật dịu dàng:\n— Các con ơi, mẹ về rồi đây. Mở cửa cho mẹ nào!\nDê con nghe thấy, liền nói:\n— Không phải giọng mẹ! Giọng mẹ nhẹ nhàng, còn giọng bác thô khàn lắm. Bác là sói, chúng cháu không mở cửa đâu!\nSói tức giận bỏ đi. Nó chạy đến nhà bác thợ rèn, xin ăn một cục phấn to để giọng nhẹ nhàng hơn. Rồi sói quay lại, gõ cửa:\n— Các con ơi, mẹ về rồi đây. Mở cửa cho mẹ nào!",
+    "Lần này giọng nghe êm ái hơn. Nhưng chú dê nhỏ nhất vẫn nhớ lời mẹ dặn, nói:\n— Chúng cháu phải nhìn thấy chân mới biết có phải mẹ không!\nSói đặt chân lên bậu cửa sổ. Bảy chú dê con nhìn thấy chân đen sì, liền hét lên:\n— Chân đen thế kia, bác là sói! Chúng cháu không mở cửa!\nSói lại bỏ đi. Lần này nó chạy đến tiệm bánh, nhúng chân vào bột mì cho trắng toát. Rồi nó quay lại gõ cửa lần thứ ba, giọng nhẹ nhàng, chân trắng muốt:\n— Các con ơi, mẹ về rồi, mở cửa cho mẹ!",
+    "Các chú dê con nhìn chân thấy trắng, nghe giọng thấy giống mẹ. Nhưng chú dê nhỏ nhất vẫn nhớ lời dặn: mẹ sẽ hát bài hát riêng. Chú nói:\n— Mẹ hãy hát bài hát của chúng ta đi, chúng con mới mở cửa!\nSói không biết bài hát nên đứng im, không đáp được. Các chú dê con liền hiểu ra:\n— Bác là sói! Chúng cháu không mở cửa đâu! Bác đi đi!\nSói tức quá, giơ chân đạp mạnh vào cửa. Nhưng cánh cửa đã được khóa chặt, sói đạp mãi, đạp mãi mà cửa vẫn không mở. Cuối cùng, sói mệt lử, ôm bụng đói bỏ vào rừng, không dám quay lại nữa.",
+    "Chiều đến, dê mẹ trở về, hát bài hát quen thuộc. Bảy chú dê con nhận ra giọng mẹ, vui mừng mở cửa ra, ôm chầm lấy mẹ và kể lại chuyện con sói gian ác.\nDê mẹ ôm các con vào lòng, xúc động nói:\n— Các con của mẹ giỏi lắm! Các con đã nhớ lời mẹ dặn nên mới được bình an.\nTừ đó, bảy chú dê con luôn nhớ: không bao giờ mở cửa cho người lạ khi ở nhà một mình"
+   ],
+   "moralLesson": "Nghe lời dặn, tuân thủ quy tắc để giữ an toàn",
+   "reflectionQuestion": "Vì sao dê con không mở cửa?",
+   "reflectionSuggestions": [
+    "Vì sói không hát được bài hát riêng",
+    "Vì các bạn nhớ lời mẹ dặn"
+   ],
+   "familyQuestion": "Ở nhà, con cần tuân theo những quy tắc gì?",
+   "familySuggestions": [
+    "Con không mở cửa cho người lạ",
+    "Con hỏi người lớn khi chưa chắc chắn"
+   ]
+  },
+  {
+   "id": "podcast-bo-dua",
+   "title": "Câu chuyện bó đũa",
+   "category": "Đoàn kết",
+   "summary": "Đoàn kết, yêu thương nhau luôn tạo ra sức mạnh",
+   "durationMinutes": 3,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "mint",
+   "illustrationType": "bo-dua",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xưa, có một ông cụ sống cùng bốn người con trai. Ông cụ chăm chỉ làm lụng, nuôi các con khôn lớn. Nhưng bốn anh em lại hay cãi nhau. Anh cả bảo em út vụng về, em hai chê anh ba lười biếng. Chuyện nhỏ cũng thành chuyện to, ngày nào trong nhà cũng ồn ào.\nÔng cụ nhìn các con mà buồn lắm. Ông khuyên bảo nhiều lần, nhưng các con chẳng chịu nghe.\nMột hôm, ông cụ ốm nặng. Ông gọi các con đến bên giường, bảo:\n— Các con đi tìm cho cha một bó đũa và một sợi dây nhé.\nBốn anh em ngạc nhiên nhưng vẫn làm theo. Họ mang đến một bó đũa, buộc chặt bằng sợi dây. Ông cụ nói:",
+    "— Cha có một điều muốn thử. Ai bẻ gãy được bó đũa này, cha sẽ thưởng cho.\nAnh cả khỏe nhất, cầm bó đũa lên, gồng hết sức bẻ. Mặt anh đỏ bừng nhưng bó đũa vẫn không gãy. Anh hai thử, anh ba thử, em út cũng thử. Cả bốn người đều cố hết sức mà bó đũa vẫn nguyên vẹn.\nÔng cụ mỉm cười, bảo:\n— Bây giờ các con cởi dây ra, rồi bẻ từng chiếc một xem sao.\nBốn anh em cởi dây, mỗi người cầm một chiếc đũa. Chỉ nhẹ nhàng một cái, \"rắc\", chiếc đũa đã gãy làm đôi. Cả bốn chiếc đũa đều gãy dễ dàng.\nÔng cụ nhìn các con, nói chậm rãi:",
+    "— Các con thấy chưa? Một chiếc đũa thì dễ bẻ, nhưng cả bó đũa thì không ai bẻ nổi. Anh em cũng vậy. Nếu các con thương yêu, đoàn kết với nhau thì không ai làm hại được. Còn nếu cãi nhau, chia rẽ, mỗi người một nơi, thì ai cũng có thể bắt nạt các con.\nBốn anh em nghe xong, ai nấy đều cúi đầu xấu hổ. Anh cả nắm tay em út, nói nhỏ:\n— Cha ơi, chúng con hiểu rồi. Từ nay chúng con sẽ yêu thương, giúp đỡ lẫn nhau.",
+    "Ông cụ rưng rưng nước mắt, gật đầu hài lòng. Từ hôm ấy, bốn anh em sống hòa thuận. Anh lớn nhường em nhỏ, em nhỏ nghe lời anh. Có việc gì khó, cả bốn cùng nhau làm. Cả nhà lúc nào cũng vui vẻ, ấm áp."
+   ],
+   "moralLesson": "Đoàn kết, yêu thương nhau luôn tạo ra sức mạnh",
+   "reflectionQuestion": "Vì sao không bẻ được cả bó đũa?",
+   "reflectionSuggestions": [
+    "Vì các chiếc đũa ở sát nhau nên khó bẻ",
+    "Vì cả bó chắc hơn một chiếc riêng lẻ"
+   ],
+   "familyQuestion": "Con có bao giờ cãi nhau với anh chị  trong nhà không?",
+   "familySuggestions": [
+    "Có, con sẽ thử lắng nghe và làm hòa",
+    "Con muốn cùng người thân chia việc"
+   ]
+  },
+  {
+   "id": "podcast-rua-tho",
+   "title": "Rùa và Thỏ",
+   "category": "Khiêm tốn",
+   "summary": "Không kiêu ngạo và không coi thường người khác",
+   "durationMinutes": 3,
+   "ageRecommendation": "6–10 tuổi",
+   "coverTheme": "ice",
+   "illustrationType": "rua-tho",
+   "approvedByParent": true,
+   "askQuestionAfterStory": true,
+   "sourceType": "builtin",
+   "paragraphs": [
+    "Ngày xửa ngày xưa, trong một khu rừng nọ, có một chú thỏ chạy rất nhanh. Thỏ có bộ lông trắng muốt, đôi chân khỏe, nhảy một cái là đi được rất xa. Vì thế, thỏ rất kiêu ngạo, hay khoe khoang với mọi người.\nCũng trong khu rừng ấy, có một chú rùa hiền lành, chậm chạp. Rùa đi từng bước nhỏ, từ tốn, nhưng chưa bao giờ bỏ cuộc giữa chừng.\nMột buổi sáng, thỏ thấy rùa đang bò chậm rãi trên đường, liền cười lớn:\n— Ha ha, rùa ơi, sao bạn đi chậm thế? Chắc đến tối bạn cũng chưa đi hết con đường này!\nRùa bình tĩnh đáp:\n— Tôi đi chậm nhưng tôi đi đều bước, bạn ạ.\nThỏ cười khoái chí:",
+    "— Nếu bạn dám, tôi thách bạn chạy thi với tôi. Xem ai về đích trước nào!\nRùa suy nghĩ một lúc rồi gật đầu:\n— Được thôi, tôi nhận lời.\nCác con vật trong rừng nghe tin liền kéo đến xem. Cáo làm trọng tài, đứng ở vạch xuất phát. Cáo hô to:\n— Một, hai, ba, chạy!\nThỏ phóng vút đi như một cơn gió, chỉ chốc lát đã bỏ xa rùa. Còn rùa thì cứ chầm chậm bò từng bước, từng bước một.\nChạy được một đoạn dài, thỏ ngoái lại nhìn, không thấy rùa đâu. Thỏ cười thầm: \"Rùa chậm thế kia, ta cứ nghỉ một lát cũng thắng chắc rồi!\"",
+    "Thỏ nằm xuống dưới gốc cây to, gió mát hiu hiu. Chẳng mấy chốc, thỏ ngủ say sưa.\nTrong khi đó, rùa vẫn kiên trì bò. Trời nắng, rùa không dừng. Đường dốc, rùa không bỏ cuộc. Rùa đi qua chỗ thỏ đang ngủ, nhưng không gọi, cũng không dừng lại, vẫn tiếp tục bước đều đều về phía trước.\nKhi thỏ tỉnh dậy thì trời đã xế chiều. Thỏ giật mình, vội vã phóng thật nhanh về đích. Nhưng khi đến nơi, thỏ thấy rùa đã ở đó từ lúc nào, và các con vật đang reo hò chúc mừng rùa.\nThỏ xấu hổ cúi đầu, nói nhỏ:\n— Xin lỗi rùa. Tôi đã coi thường bạn. Bạn thắng xứng đáng lắm.\nRùa mỉm cười hiền hậu:",
+    "— Không sao đâu. Chúng ta làm bạn nhé!\nTừ hôm ấy, thỏ không bao giờ kiêu ngạo, chê bai người khác nữa."
+   ],
+   "moralLesson": "Không kiêu ngạo và không coi thường người khác",
+   "reflectionQuestion": "Vì sao thỏ thua cuộc?",
+   "reflectionSuggestions": [
+    "Vì thỏ chủ quan và ngủ quên",
+    "Vì thỏ coi thường rùa và dừng lại"
+   ],
+   "familyQuestion": "Có nên chê bai bạn bè xung quanh không?",
+   "familySuggestions": [
+    "Không, vì lời chê có thể làm bạn buồn",
+    "Con sẽ tôn trọng và cổ vũ bạn"
+   ]
+  }
+ ],
+ "growthTopics": [
+  {
+   "id": "journey-gratitude",
+   "slug": "gratitude",
+   "stageOrder": 1,
+   "title": "Lòng biết ơn",
+   "subtitle": "Nhận ra và trân trọng những điều ấm áp quanh bạn mỗi ngày",
+   "landmarkName": "Chặng 1 · Khu vườn Hướng Dương",
+   "themeColor": "yellow",
+   "illustrationKey": "schedule-check",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-gratitude-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Tách trà ấm mời bà và mẹ",
+     "promptOrStory": "Chiều đi học về, bà và mẹ vừa nấu xong bữa cơm thơm phức. Bạn nhỏ lễ phép bưng tách trà ấm bằng hai tay mời bà và mẹ. Nhìn nụ cười hiền từ của bà, bạn nghĩ trong lòng bà đang cảm thấy thế nào nhỉ?",
+     "buddySpeech": "Bạn nhìn bức tranh xem kìa! Chiều đi học về, bà và mẹ vừa chuẩn bị xong bữa cơm tối thơm lừng cho cả nhà. Bạn nhỏ lễ phép bưng tách trà ấm bằng hai tay mời bà cùng mẹ và nói lời cảm ơn. Khi nhìn ánh mắt lấp lánh của bà, bạn đoán xem bà đang cảm thấy thế nào nhỉ?",
+     "buddyWarmFeedback": "Khi mình nhận ra sự chăm sóc của ông bà, ba mẹ và đáp lại bằng lời cảm ơn chân thành, cả ngôi nhà sẽ tràn ngập niềm vui đó bạn!"
+    },
+    {
+     "id": "exp-gratitude-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Khi được người thân chuẩn bị món ngon, bạn sẽ làm gì?",
+     "promptOrStory": "Nếu mẹ hoặc bà vừa nấu cho bạn một món ăn thật ngon sau giờ học, bạn sẽ chọn cách nào dưới đây?",
+     "buddySpeech": "Khi mẹ hoặc bà vừa vất vả chuẩn bị món ăn ngon cho bạn, theo bạn mình làm cách nào sẽ khiến người thân ấm lòng nhất nhỉ? Bạn thử chọn một cách nhé!",
+     "choices": [
+      "Bưng bằng hai tay, nhìn bà và mẹ mỉm cười nói lời cảm ơn",
+      "Cứ thế ngồi ăn ngay rồi chạy đi chơi đồ chơi luôn",
+      "Mời cả nhà ăn cơm và phụ mẹ xếp bát đũa lên bàn"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt quá! Ánh mắt tươi vui và lời cảm ơn của bạn làm bà và mẹ quên hết mệt mỏi ngay đó!",
+      "Ừm, nếu mình ăn xong rồi chạy đi ngay thì bà và mẹ có thể hơi chạnh lòng đó. Mình thử chọn cách thể hiện sự quan tâm ấm áp hơn nhé!",
+      "Đáng yêu lắm! Vừa biết mời người lớn vừa phụ giúp việc nhỏ làm bữa cơm gia đình vui gấp đôi luôn!"
+     ],
+     "buddyWarmFeedback": "Tuyệt vời! Mỗi lời cảm ơn hay cử chỉ quan tâm nhỏ đều làm người thân thấy hạnh phúc hơn."
+    },
+    {
+     "id": "exp-gratitude-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Trao lời cảm ơn và cốc nước mát hôm nay",
+     "promptOrStory": "Hôm nay, bạn hãy tự tay rót một cốc nước mát mời ông bà hoặc ba mẹ và nói lời cảm ơn vì đã chăm sóc bạn nhé!",
+     "buddySpeech": "Hôm nay chúng mình cùng biến lòng biết ơn thành một hành động nhỏ nhé! Khi ông bà hoặc ba mẹ đi làm về hay sau bữa cơm, bạn hãy rót một cốc nước mát mời bằng hai tay và nói lời cảm ơn nha. Mình tin bạn làm được!",
+     "actionSuggestion": "Rót nước mời ông bà/ba mẹ bằng hai tay và nói lời cảm ơn",
+     "buddyWarmFeedback": "Yay! Chúng mình làm được rồi! Cử chỉ lễ phép và ấm áp của bạn chắc chắn đã mang lại nụ cười thật tươi cho cả nhà!"
+    },
+    {
+     "id": "exp-gratitude-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Cảm xúc của bạn khi nói lời cảm ơn",
+     "promptOrStory": "Khi bạn mời nước hoặc nói lời cảm ơn người thân, bạn cảm thấy trong lòng thế nào? Chạm vào biểu tượng cảm xúc để kể cho mình nghe nhé!",
+     "buddySpeech": "Khi bạn nói lời cảm ơn hoặc mời nước ông bà, ba mẹ hôm nay, bạn thấy nét mặt của mọi người thế nào và trong lòng bạn cảm thấy ra sao? Mình đang lắng nghe bạn đây!",
+     "choices": [
+      "Ông bà, ba mẹ cười rất tươi và xoa đầu mình",
+      "Trong lòng mình thấy vui và ấm áp lắm",
+      "Mình muốn làm thêm nhiều việc nhỏ giúp gia đình"
+     ],
+     "buddyWarmFeedback": "Cảm ơn bạn đã chia sẻ khoảnh khắc thật đẹp! Mình rất vui khi được lắng nghe bạn."
+    }
+   ]
+  },
+  {
+   "id": "journey-honesty",
+   "slug": "honesty",
+   "stageOrder": 2,
+   "title": "Tính trung thực",
+   "subtitle": "Dũng cảm nói lời chân thật để tâm hồn luôn nhẹ nhõm",
+   "landmarkName": "Chặng 2 · Suối Pha Lê Trong Vắt",
+   "themeColor": "ice",
+   "illustrationKey": "pencil-case",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-honesty-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Chiếc cốc nước bị đổ trên bàn",
+     "promptOrStory": "Ối! Bạn nhỏ vô tình làm đổ cốc nước chảy lênh láng trên bàn. Bạn ấy hơi lo vì sợ mẹ buồn nhưng đã quyết định nói thật. Nếu đang ở đó, bạn sẽ giúp bạn ấy thế nào nhỉ?",
+     "buddySpeech": "Ối! Chiếc cốc nước bị đổ mất rồi! Nước chảy lênh láng trên mặt bàn gỗ. Bạn nhỏ hơi lo vì sợ mẹ buồn, nhưng vẫn dũng cảm quyết định nói thật với mẹ. Nếu đang ở đó, bạn sẽ giúp bạn ấy nói với mẹ thế nào nhỉ?",
+     "buddyWarmFeedback": "Nếu bạn làm đổ cốc nước, bạn sẽ nói gì với mẹ nhỉ? Khi mình dũng cảm nói thật, lòng mình sẽ nhẹ nhõm và ấm áp lắm đó!"
+    },
+    {
+     "id": "exp-honesty-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Nếu bạn vô tình làm đổ nước, bạn sẽ nói gì với mẹ?",
+     "promptOrStory": "Khi chẳng may làm đổ nước ra bàn học, bạn sẽ chọn cách ứng xử nào dưới đây?",
+     "buddySpeech": "Nếu bạn vô tình làm đổ cốc nước trên bàn, bạn sẽ chọn cách nào nhỉ? Mình cùng suy nghĩ và thử chọn một cách nhé!",
+     "choices": [
+      "Nói thật với mẹ ngay và lấy khăn khô cùng mẹ lau sạch bàn",
+      "Lặng lẽ bỏ đi chỗ khác và giả vờ như không biết chuyện gì",
+      "Nhận lỗi với mẹ và nhờ mẹ hướng dẫn cách cất sách vở khỏi ướt"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt quá! Khi bạn nói thật và chủ động lấy khăn lau bàn, mẹ sẽ rất tự hào về sự trung thực của bạn!",
+      "Ừm, cách đó có thể khiến nước thấm ướt sách vở và mọi người chưa biết chuyện gì xảy ra. Mình thử nghĩ thêm một cách khác nhé!",
+      "Đúng rồi đó bạn! Nói thật và nhờ mẹ hướng dẫn giúp bạn xử lý mọi việc thật nhanh và an toàn!"
+     ],
+     "buddyWarmFeedback": "Đúng rồi đó bạn! Khi mình thành thật nhận lỗi và tìm cách khắc phục, mọi người sẽ càng tin tưởng và yêu quý bạn hơn."
+    },
+    {
+     "id": "exp-honesty-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Nói thật lòng cùng người thân hôm nay",
+     "promptOrStory": "Hôm nay, nếu bạn quên một việc nhỏ hoặc làm điều gì chưa khéo, hãy thử dũng cảm nói thật với ba mẹ nhé. Mình tin bạn làm được!",
+     "buddySpeech": "Hôm nay, khi ba mẹ hỏi về việc học hay việc nhà, hoặc nếu bạn lỡ làm điều gì chưa đúng, hãy thử nói thật với ba mẹ nhé! Mình tin bạn làm được và ba mẹ sẽ luôn lắng nghe bạn!",
+     "actionSuggestion": "Trả lời trung thực với ba mẹ về việc mình đã làm hoặc cần giúp đỡ",
+     "buddyWarmFeedback": "Yay! Bạn thật dũng cảm! Nói lời chân thật giúp trái tim mình nhẹ nhõm và đáng tin cậy biết bao!"
+    },
+    {
+     "id": "exp-honesty-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Cảm nhận sau khi bạn nói thật",
+     "promptOrStory": "Khi bạn thử nói thật, bạn cảm thấy thế nào? Nhẹ nhõm hơn, vui hơn hay vẫn hơi lo một chút? Mình đang lắng nghe bạn đây!",
+     "buddySpeech": "Khi bạn thử nói thật hôm nay, bạn cảm thấy thế nào? Nhẹ nhõm hơn, vui hơn hay lúc đầu vẫn hơi hồi hộp một chút? Bạn chạm chọn cảm xúc để kể cho mình nghe nhé!",
+     "choices": [
+      "Nói thật xong mình thấy trong lòng nhẹ nhõm hơn rất nhiều",
+      "Ba mẹ không mắng mà còn chỉ cho mình cách làm tốt hơn",
+      "Lúc đầu hơi run nhưng nói ra rồi mình thấy rất vui"
+     ],
+     "buddyWarmFeedback": "Cảm ơn bạn đã tâm sự thật lòng cùng mình! Mình rất tự hào khi có một người bạn trung thực như bạn."
+    }
+   ]
+  },
+  {
+   "id": "journey-courage",
+   "slug": "courage",
+   "stageOrder": 3,
+   "title": "Lòng dũng cảm",
+   "subtitle": "Dám thử điều mới, dám đặt câu hỏi và vượt qua nỗi sợ nhỏ",
+   "landmarkName": "Chặng 3 · Cây Cầu Ánh Sao",
+   "themeColor": "peach",
+   "illustrationKey": "take-books",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-courage-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Bước qua con đường đá nhỏ trong công viên",
+     "promptOrStory": "Trước mặt bạn nhỏ là hàng đá cuội bắc qua bãi cỏ trong công viên. Tim bạn ấy đập thình thịch vì hơi run, nhưng có mình đứng bên cạnh vẫy tay cổ vũ. Theo bạn, điều gì sẽ giúp bạn nhỏ dám bước bước đầu tiên nhỉ?",
+     "buddySpeech": "Bạn nhìn xem kìa! Trong công viên có một lối đi bằng những viên đá nhỏ thật thú vị. Bạn nhỏ đứng ở vạch xuất phát, tim đập thình thịch vì hơi hồi hộp chưa dám bước qua. Mình đang đứng bên cạnh cổ vũ bạn ấy đó! Theo bạn, làm thế nào để bạn nhỏ tự tin bước viên đá đầu tiên nhỉ?",
+     "buddyWarmFeedback": "Dũng cảm không phải là không bao giờ hồi hộp, mà là dù hơi run nhưng vẫn dám hít thở sâu và bước thử bước đầu tiên đó bạn!"
+    },
+    {
+     "id": "exp-courage-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Khi gặp một việc mới hơi hồi hộp, bạn sẽ làm gì?",
+     "promptOrStory": "Khi đứng trước một thử thách mới mẻ mà bạn hơi ngại hoặc sợ sai, bạn sẽ chọn cách nào?",
+     "buddySpeech": "Khi gặp một trò chơi mới hoặc một câu hỏi trên lớp làm bạn hơi hồi hộp, bạn nghĩ cách nào sẽ tiếp thêm sức mạnh cho mình nhỉ? Thử chọn một cách nhé!",
+     "choices": [
+      "Hít một hơi thật sâu, nhìn thẳng và thử từng bước nhỏ một",
+      "Quay lưng bỏ cuộc ngay vì sợ mình làm chưa giỏi",
+      "Nhờ ba mẹ hoặc cô giáo đứng gần cổ vũ rồi tự tin thử sức"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt vời! Chỉ cần hít thở sâu và bước từng bước nhỏ, nỗi sợ sẽ nhỏ xíu lại ngay!",
+      "Ừm, nếu mình bỏ cuộc ngay thì tiếc lắm vì chưa biết trò đó vui thế nào. Mình thử tìm một cách giúp mình tự tin hơn nhé!",
+      "Rất thông minh! Khi có người lớn đáng tin cậy cổ vũ bên cạnh, chúng mình sẽ có thêm thật nhiều dũng khí đó!"
+     ],
+     "buddyWarmFeedback": "Suy nghĩ tích cực và dám thử từng bước nhỏ chính là chiếc chìa khóa mở ra lòng dũng cảm của bạn!"
+    },
+    {
+     "id": "exp-courage-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Thử một việc mới mẻ trong hôm nay",
+     "promptOrStory": "Hôm nay, bạn hãy thử giơ tay phát biểu trên lớp, hỏi lại điều mình chưa hiểu, hoặc tập một trò vận động mới ở sân chơi nhé!",
+     "buddySpeech": "Hôm nay chúng mình cùng thử một việc dũng cảm nho nhỏ nhé! Bạn có thể giơ tay phát biểu ý kiến trên lớp, chủ động chào một người bạn mới, hoặc hỏi người lớn khi có điều chưa hiểu. Mình luôn cổ vũ bạn!",
+     "actionSuggestion": "Giơ tay phát biểu, đặt câu hỏi hoặc thử một hoạt động mới mẻ",
+     "buddyWarmFeedback": "Yay! Mỗi lần bạn dám bước qua sự rụt rè là bạn đã dũng cảm và lớn khôn thêm thật nhiều đó!"
+    },
+    {
+     "id": "exp-courage-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Khoảnh khắc dũng cảm của bạn hôm nay",
+     "promptOrStory": "Sau khi dám thử làm điều mới mẻ hôm nay, bạn cảm thấy trong người thế nào? Chọn biểu tượng cảm xúc kể cho mình nghe nhé!",
+     "buddySpeech": "Lúc bạn lấy hết dũng khí để thử điều mới hôm nay, trước và sau khi làm xong bạn cảm thấy thế nào? Kể cho mình nghe với nhé!",
+     "choices": [
+      "Lúc đầu hơi hồi hộp nhưng làm xong mình thấy vui ơi là vui",
+      "Hóa ra việc đó thú vị chứ không đáng sợ như mình tưởng",
+      "Lần tới mình sẽ lại tự tin thử sức tiếp"
+     ],
+     "buddyWarmFeedback": "Mình vỗ tay hoan hô tinh thần dũng cảm của bạn nhé! Bạn đã cố gắng thật tuyệt vời!"
+    }
+   ]
+  },
+  {
+   "id": "journey-sharing",
+   "slug": "sharing",
+   "stageOrder": 4,
+   "title": "Sự sẻ chia",
+   "subtitle": "Chia sẻ niềm vui, đồ dùng và sự quan tâm với mọi người",
+   "landmarkName": "Chặng 4 · Đồi Cỏ Xanh Mát",
+   "themeColor": "mint",
+   "illustrationKey": "plush-friends",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-sharing-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Hộp bút màu vẽ chung hai bức tranh",
+     "promptOrStory": "Giờ vẽ tranh, bạn ngồi cạnh quên mang hộp màu nên buồn thiu nhìn tờ giấy trắng. Bạn nhỏ liền đẩy hộp màu 12 cây ra giữa bàn để hai bạn cùng tô. Bạn đoán xem bức tranh hôm ấy sẽ thế nào nhỉ?",
+     "buddySpeech": "Trong giờ mỹ thuật, bạn ngồi cạnh quên mang hộp bút màu nên cứ nhìn tờ giấy trắng buồn thiu. Bạn nhỏ có hộp mười hai màu rực rỡ liền mỉm cười đặt hộp màu ra giữa bàn để hai đứa cùng tô chung. Theo bạn, chuyện gì sẽ xảy ra tiếp theo nhỉ?",
+     "buddyWarmFeedback": "Khi mình chia sẻ món đồ nhỏ với bạn, niềm vui trong lớp học sẽ nhân đôi ngay lập tức đó bạn!"
+    },
+    {
+     "id": "exp-sharing-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Nếu bạn cùng bàn quên mang bút màu, bạn sẽ làm gì?",
+     "promptOrStory": "Khi thấy bạn bên cạnh thiếu đồ dùng học tập hoặc đồ chơi mà mình đang có sẵn, bạn sẽ chọn cách nào?",
+     "buddySpeech": "Nếu bạn ngồi cạnh quên mang bút màu trong giờ vẽ, bạn nghĩ mình nên làm thế nào để cả hai cùng có giờ học vui vẻ nhỉ? Bạn thử chọn một cách nhé!",
+     "choices": [
+      "Đặt hộp màu ở giữa bàn và rủ bạn cùng chọn màu tô tranh",
+      "Che hộp màu lại dùng một mình vì sợ bút màu của mình bị mòn",
+      "Cho bạn mượn cây màu bạn đang cần rồi tô luân phiên cùng nhau"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt quá! Đặt hộp màu ở giữa bàn giúp cả hai bạn đều có bức tranh rực rỡ và thêm thân thiết!",
+      "Ừm, nếu giữ khư khư một mình thì bạn bên cạnh sẽ không tô được tranh và buồn lắm. Mình thử nghĩ cách vui hơn cho cả hai nhé!",
+      "Cách tô luân phiên thông minh lắm! Không ai phải chờ lâu mà cả hai bức tranh đều đẹp!"
+     ],
+     "buddyWarmFeedback": "Chính xác! Niềm vui khi được sẻ chia cùng bạn bè luôn lớn hơn rất nhiều."
+    },
+    {
+     "id": "exp-sharing-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Chia sẻ món ngon hoặc đồ dùng cùng mọi người",
+     "promptOrStory": "Hôm nay, bạn hãy thử mời người thân phần trái cây, bánh ngon bạn thích, hoặc rủ bạn bè cùng chơi chung một món đồ chơi nhé!",
+     "buddySpeech": "Hôm nay mình cùng gieo niềm vui sẻ chia nhé! Bạn có thể mời ông bà, ba mẹ miếng trái cây ngọt mát, hoặc chia sẻ đồ chơi, bút màu cùng bạn bè. Làm xong bạn quay lại bấm nút báo cho mình biết nha!",
+     "actionSuggestion": "Chia sẻ đồ ăn ngon, bút màu hoặc đồ chơi cùng người thân và bạn bè",
+     "buddyWarmFeedback": "Yay! Trái tim biết sẻ chia của bạn làm mọi người xung quanh vui lây đó!"
+    },
+    {
+     "id": "exp-sharing-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Cảm giác khi trao đi niềm vui",
+     "promptOrStory": "Khi bạn chia sẻ đồ dùng hoặc món ngon với người khác, bạn cảm thấy thế nào? Chọn biểu tượng cảm xúc bên dưới nhé!",
+     "buddySpeech": "Lúc bạn chia sẻ món đồ chơi hay phần bánh ngon với mọi người hôm nay, bạn thấy nụ cười của người nhận thế nào? Hãy kể cảm xúc của bạn cho mình nghe nhé!",
+     "choices": [
+      "Mọi người cùng thưởng thức và trò chuyện rộn ràng lắm",
+      "Bạn chơi chung với mình rất hào hứng và vui vẻ",
+      "Mình nhận ra trao đi niềm vui cũng thích như khi được nhận quà"
+     ],
+     "buddyWarmFeedback": "Trái tim ấm áp biết sẻ chia của bạn thật đáng quý! Mình rất vui khi nghe câu chuyện của bạn."
+    }
+   ]
+  },
+  {
+   "id": "journey-responsibility",
+   "slug": "responsibility",
+   "stageOrder": 5,
+   "title": "Tính trách nhiệm",
+   "subtitle": "Hoàn thành phần việc của mình và giữ gìn đồ dùng ngăn nắp",
+   "landmarkName": "Chặng 5 · Ngọn Hải Đăng Tin Cậy",
+   "themeColor": "ice",
+   "illustrationKey": "pack-books",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-resp-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Chậu hoa hướng dương và chiếc cặp ngăn nắp",
+     "promptOrStory": "Bạn nhỏ đã nhận nhiệm vụ mỗi chiều tưới nước cho chậu hoa hướng dương và xếp gọn cặp sách. Nhờ được chăm sóc đều đặn, bông hoa nở vàng rực rỡ! Bạn nghĩ điều gì sẽ xảy ra nếu mình quên tưới cây nhiều ngày nhỉ?",
+     "buddySpeech": "Bạn nhìn bức tranh xem kìa! Bạn nhỏ đang tự giác tưới nước cho chậu hoa hướng dương ngoài hiên và đã xếp chiếc cặp sách ngay ngắn bên cạnh. Nhờ bạn ấy nhớ lời hứa mỗi ngày, bông hoa hướng dương nở vàng tươi rực rỡ! Bạn thử tưởng tượng xem, nếu mình mải chơi mà quên bẵng nhiệm vụ thì chậu hoa và cặp sách sẽ ra sao nhỉ?",
+     "buddyWarmFeedback": "Nhớ lời hứa và làm trọn vẹn phần việc của mình chính là phép màu giúp cây nở hoa và mọi việc luôn suôn sẻ đó bạn!"
+    },
+    {
+     "id": "exp-resp-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Khi đang xem hoạt hình mà tới giờ soạn cặp sách, bạn sẽ làm gì?",
+     "promptOrStory": "Đã tới giờ hẹn chuẩn bị cặp sách cho ngày mai nhưng bộ phim hoạt hình vẫn đang vui, bạn sẽ chọn cách nào?",
+     "buddySpeech": "Giả sử đồng hồ báo đã tới giờ chuẩn bị cặp sách và tưới cây, nhưng bạn vẫn đang muốn chơi thêm một chút nữa. Bạn sẽ chọn cách nào nhỉ?",
+     "choices": [
+      "Tạm dừng cuộc chơi, hoàn thành xong cặp sách đã rồi mới thư giãn tiếp",
+      "Đợi ba mẹ phải làm hộ vì mình đang bận chơi",
+      "Hẹn cùng Buddy làm từng bước thật gọn trong 5 phút cho xong việc"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Rất chững chạc! Làm xong phần việc của mình trước sẽ giúp bạn nghỉ ngơi thoải mái mà không lo quên bài!",
+      "Ừm, đó là cặp sách đi học của chính mình mà. Nếu để ba mẹ làm thay thì sáng mai mình sẽ khó nhớ sách vở để ở ngăn nào. Mình thử cách khác nhé!",
+      "Tuyệt vời! Rủ mình cùng soạn cặp 5 phút là xong vèo ngay, vừa vui vừa giữ đúng lời hứa!"
+     ],
+     "buddyWarmFeedback": "Tuyệt vời! Tinh thần trách nhiệm giúp cả bạn và ba mẹ có mỗi ngày thật nhẹ nhàng và yên tâm."
+    },
+    {
+     "id": "exp-resp-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Tự giác hoàn thành 1 nhiệm vụ không đợi nhắc",
+     "promptOrStory": "Hôm nay, bạn hãy chủ động hoàn thành việc chuẩn bị cặp sách, dọn góc học tập hoặc tưới cây trước khi ba mẹ nhắc nhé!",
+     "buddySpeech": "Hôm nay chúng mình cùng thử làm người bạn nhỏ có trách nhiệm nhé! Bạn hãy tự nhớ và hoàn thành một việc quen thuộc như chuẩn bị cặp sách, thu dọn đồ chơi hoặc chăm sóc cây nhỏ trước khi ba mẹ nhắc nha!",
+     "actionSuggestion": "Tự giác soạn cặp sách, dọn bàn học hoặc tưới cây đúng giờ hẹn",
+     "buddyWarmFeedback": "Yay! Bạn đã hoàn thành phần việc của mình thật tự giác! Mình rất tự hào về bạn!"
+    },
+    {
+     "id": "exp-resp-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Cảm giác khi tự làm chủ công việc của mình",
+     "promptOrStory": "Khi tự nhớ và hoàn thành xong việc trước khi ba mẹ nhắc, bạn cảm thấy thế nào? Chọn cảm xúc kể cho mình nghe nhé!",
+     "buddySpeech": "Khi bạn tự nhớ và làm xong việc của mình mà không cần ai nhắc nhở, bạn cảm thấy trong lòng thế nào? Ba mẹ có bất ngờ không? Kể cho mình nghe với nhé!",
+     "choices": [
+      "Ba mẹ rất bất ngờ và khen mình biết giữ lời hứa",
+      "Mình thấy tự tin vì làm chủ được đồ dùng của mình",
+      "Sáng hôm sau đi học mình rất thảnh thơi, không lo quên đồ"
+     ],
+     "buddyWarmFeedback": "Mình rất ấn tượng với sự tự giác và đáng tin cậy của bạn!"
+    }
+   ]
+  },
+  {
+   "id": "journey-perseverance",
+   "slug": "perseverance",
+   "stageOrder": 6,
+   "title": "Lòng kiên trì",
+   "subtitle": "Bình tĩnh chia nhỏ việc khó và làm từng bước tới cùng",
+   "landmarkName": "Chặng 6 · Đỉnh Đồi Kiến Nhỏ",
+   "themeColor": "lavender",
+   "illustrationKey": "building-blocks",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-pers-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Tháp gỗ cao chạm tới ngôi sao vàng",
+     "promptOrStory": "Bạn nhỏ đang xếp ngọn tháp gỗ thật cao thì khối gỗ trên cùng bị nghiêng rồi đổ xuống. Thay vì nản lòng, bạn ấy bình tĩnh xếp lại phần chân tháp thật vững. Bạn đoán xem lần này ngọn tháp có chạm tới ngôi sao không nhỉ?",
+     "buddySpeech": "Bạn nhìn bức tranh xem kìa! Bạn nhỏ đang chăm chú xếp từng khối gỗ màu sắc để xây ngọn tháp vươn tới ngôi sao vàng trên đỉnh. Lúc nãy ngọn tháp suýt bị nghiêng, nhưng bạn ấy không hề bỏ cuộc mà bình tĩnh đặt lại từng khối gỗ từ dưới lên trên thật chắc chắn. Theo bạn, điều gì đã giúp bạn nhỏ xây được ngọn tháp cao đến vậy nhỉ?",
+     "buddyWarmFeedback": "Giống như chú Kiến Nhỏ tha hạt gạo, kiên nhẫn thử lại từng bước nhỏ luôn dẫn bạn tới thành quả đáng tự hào đó!"
+    },
+    {
+     "id": "exp-pers-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Khi đang xếp hình hoặc làm bài mà gặp chỗ khó, bạn sẽ làm gì?",
+     "promptOrStory": "Nếu một mô hình xếp hình hoặc bài tập nhìn hơi khó làm bạn muốn bỏ dở, bạn sẽ chọn cách nào?",
+     "buddySpeech": "Nếu bạn đang lắp một mô hình hay làm một bài tập hơi khó mà chưa làm được ngay lần đầu, bạn sẽ chọn cách nào nhỉ? Thử chọn một cách nhé!",
+     "choices": [
+      "Hít thở sâu, chia thành từng bước nhỏ và thử làm lại từ bước đầu",
+      "Hất tung đồ chơi hoặc gấp vở lại không thèm làm nữa",
+      "Nghỉ một nhịp ngắn rồi nhờ ba mẹ hoặc Buddy gợi ý chỗ chưa hiểu"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Bí quyết tuyệt vời! Chia việc lớn thành từng bước nhỏ giúp việc khó đến mấy cũng trở nên dễ dàng hơn!",
+      "Ừm, nếu mình giận dỗi bỏ ngang thì công sức nãy giờ sẽ uổng phí mất. Mình thử hít thở sâu và chọn một cách bình tĩnh hơn nhé!",
+      "Rất khôn ngoan! Biết nghỉ lấy sức và hỏi gợi ý khi gặp chỗ khó cũng là cách của người kiên trì đó bạn!"
+     ],
+     "buddyWarmFeedback": "Cách chia nhỏ từng bước và kiên nhẫn thử lại chính là bí quyết của mọi nhà khám phá!"
+    },
+    {
+     "id": "exp-pers-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Hoàn thành trọn vẹn một việc đến bước cuối cùng",
+     "promptOrStory": "Hôm nay, bạn hãy chọn một bức tranh đang tô dở, một mô hình lắp ghép hoặc một bài học hơi khó và kiên nhẫn làm tới bước cuối cùng nhé!",
+     "buddySpeech": "Hôm nay hai đứa mình cùng rèn luyện lòng kiên trì nhé! Bạn hãy chọn một việc cần sự tỉ mỉ như tô kín một bức tranh, lắp xong một mô hình hoặc hoàn thành trọn vẹn chuỗi nhiệm vụ hôm nay đến bước cuối cùng nha!",
+     "actionSuggestion": "Kiên nhẫn hoàn thành trọn vẹn một bức tranh, mô hình hoặc bài tập",
+     "buddyWarmFeedback": "Yay! Chúng mình làm được rồi! Bạn đã kiên trì đi tới tận bước cuối cùng mà không bỏ cuộc!"
+    },
+    {
+     "id": "exp-pers-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Cảm giác khi chinh phục thử thách khó",
+     "promptOrStory": "Khi kiên nhẫn làm xong việc mà lúc đầu bạn tưởng là khó, bạn cảm thấy ra sao? Chọn biểu tượng cảm xúc chia sẻ với mình nhé!",
+     "buddySpeech": "Lúc hoàn thành xong công việc mà ban đầu bạn nghĩ là hơi khó, cảm giác của bạn thế nào? Tự hào, vui sướng hay nhẹ nhõm? Kể cho mình nghe nhé!",
+     "choices": [
+      "Mình thấy rất vui và tự hào vì đã không bỏ cuộc giữa chừng",
+      "Hóa ra cứ làm từng bước nhỏ thì việc khó cũng thành dễ",
+      "Mình muốn khoe thành quả ngay với ba mẹ và Buddy"
+     ],
+     "buddyWarmFeedback": "Chúc mừng bạn đã chinh phục thêm một đỉnh đồi kiên trì! Sự cố gắng của bạn thật đáng khen!"
+    }
+   ]
+  },
+  {
+   "id": "journey-kindness",
+   "slug": "kindness",
+   "stageOrder": 7,
+   "title": "Sự tử tế",
+   "subtitle": "Trao lời nói dịu dàng và cử chỉ ân cần mỗi ngày",
+   "landmarkName": "Chặng 7 · Thung Lũng Nắng Ấm",
+   "themeColor": "peach",
+   "illustrationKey": "sort-books",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-kind-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Chiếc ô nhỏ che mưa và giỏ trái cây giúp bà",
+     "promptOrStory": "Trời bất chợt lất phất mưa, bà cụ hàng xóm đang xách giỏ trái cây nặng bước chậm trên đường. Bạn nhỏ liền nghiêng chiếc ô che cho bà và xin phụ đỡ giỏ quà. Theo bạn, cử chỉ ấy mang lại điều kỳ diệu gì nhỉ?",
+     "buddySpeech": "Bạn nhìn bức tranh ấm áp này xem! Trời đang lất phất mưa mà bà cụ hàng xóm phải xách giỏ trái cây khá nặng. Bạn nhỏ đi ngang qua liền mỉm cười, giơ cao chiếc ô che cho bà khỏi ướt và lễ phép đưa tay đỡ phụ giỏ trái cây. Theo bạn, một hành động tử tế nhỏ như vậy sẽ làm ngày hôm ấy thay đổi thế nào nhỉ?",
+     "buddyWarmFeedback": "Một cử chỉ ân cần hay lời hỏi thăm dịu dàng tuy nhỏ bé nhưng có thể làm ấm lòng người khác suốt cả ngày đó bạn!"
+    },
+    {
+     "id": "exp-kind-2",
+     "typeLabel": "Hiểu",
+     "type": "understand",
+     "title": "Khi thấy người thân hoặc bạn bè đang xách đồ nặng hay làm rơi đồ, bạn sẽ làm gì?",
+     "promptOrStory": "Nếu thấy bà, mẹ đang xách túi đồ hoặc một người bạn vô tình làm rơi đồ dùng, bạn sẽ chọn cách nào?",
+     "buddySpeech": "Khi nhìn thấy người thân xách đồ về nhà hoặc bạn bè lỡ tay làm rơi đồ dùng xuống sàn, bạn sẽ chọn cách ứng xử nào nhỉ? Thử chọn một cách nhé!",
+     "choices": [
+      "Chạy lại mở cửa, nhặt giúp đồ rơi hoặc đỡ phụ món đồ vừa sức",
+      "Đứng nhìn rồi đi qua luôn vì nghĩ đó không phải việc của mình",
+      "Nói lời hỏi thăm dịu dàng và hỏi xem mình có thể giúp gì không"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt quá! Đôi tay nhanh nhẹn giúp đỡ đúng lúc của bạn thật ấm áp và đáng quý!",
+      "Ừm, nếu mình thờ ơ đi qua thì người đang vất vả sẽ thấy tủi thân lắm. Mình thử chọn một cử chỉ quan tâm tử tế hơn nhé!",
+      "Dịu dàng lắm! Một lời hỏi thăm chân thành và sẵn lòng giúp đỡ luôn làm mọi người mỉm cười!"
+     ],
+     "buddyWarmFeedback": "Mỗi cử chỉ ấm áp và lời nói dịu dàng của bạn đều gieo những hạt mầm tử tế quanh mình."
+    },
+    {
+     "id": "exp-kind-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Làm 1 việc tử tế ấm áp trong hôm nay",
+     "promptOrStory": "Hôm nay, bạn hãy thử làm một việc tử tế vừa sức: giữ cửa, xách phụ món đồ nhỏ cho ông bà/ba mẹ, hoặc nói lời động viên một người bạn nhé!",
+     "buddySpeech": "Hôm nay chúng mình cùng lan tỏa sự tử tế nhé! Bạn hãy chọn một việc nhỏ vừa sức như mở cửa đón ba mẹ, phụ ông bà cầm món đồ nhẹ, nhặt giúp đồ bị rơi hoặc nói một lời khen dịu dàng với bạn bè nha!",
+     "actionSuggestion": "Phụ đỡ đồ nhẹ, giữ cửa hoặc nói lời dịu dàng động viên người thân/bạn bè",
+     "buddyWarmFeedback": "Yay! Sự tử tế và lòng tốt của bạn đã làm thế giới quanh mình rực rỡ như nắng ấm!"
+    },
+    {
+     "id": "exp-kind-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Niềm vui từ hành động tử tế của bạn",
+     "promptOrStory": "Sau khi làm một việc tử tế cho người khác hôm nay, trong lòng bạn cảm thấy thế nào? Chọn cảm xúc kể cho mình nghe nhé!",
+     "buddySpeech": "Khi bạn trao đi một cử chỉ tử tế hôm nay, bạn nhận lại được ánh mắt hay nụ cười như thế nào? Hãy chọn cảm xúc để chia sẻ cùng mình nhé!",
+     "choices": [
+      "Mình đã giúp đỡ người khác và nhận lại nụ cười thật tươi",
+      "Hôm nay cũng có người đối xử rất dịu dàng và tốt bụng với mình",
+      "Mình rất thích cảm giác mọi người quan tâm và yêu thương nhau"
+     ],
+     "buddyWarmFeedback": "Mình cảm nhận được hơi ấm thật đẹp từ câu chuyện tử tế của bạn!"
+    }
+   ]
+  },
+  {
+   "id": "journey-independence",
+   "slug": "independence",
+   "stageOrder": 8,
+   "title": "Tính tự lập",
+   "subtitle": "Chủ động chăm sóc bản thân và chuẩn bị cho ngày mới",
+   "landmarkName": "Chặng 8 · Ngôi Nhà Trên Cây Tự Chủ",
+   "themeColor": "mint",
+   "illustrationKey": "clothes-ready",
+   "starRewardPerExperience": 1,
+   "approvalStatus": "approved",
+   "experiences": [
+    {
+     "id": "exp-ind-1",
+     "type": "explore",
+     "typeLabel": "Khám phá",
+     "title": "Buổi sáng tự mặc đồng phục và buộc dây giày",
+     "promptOrStory": "Nắng sớm vừa chiếu qua khung cửa, bạn nhỏ đã tự mặc bộ đồng phục gọn gàng và cúi xuống tự thắt nút dây giày thật khéo. Bạn thấy bạn nhỏ trong tranh có ra dáng một anh chị lớn tự lập không nào?",
+     "buddySpeech": "Bạn nhìn bức tranh buổi sáng tươi vui này xem! Nắng sớm vừa gõ cửa, bạn nhỏ đã tự giác mặc bộ đồng phục phẳng phiu và ngồi thắt nút dây giày đi học bằng chính đôi tay của mình mà không cần đợi ba mẹ làm giúp. Bạn thử nghĩ xem, khi tự làm được những việc cá nhân như vậy, bạn nhỏ sẽ cảm thấy thế nào nhỉ?",
+     "buddyWarmFeedback": "Tự chăm sóc bản thân mỗi sáng chính là bước tiến tuyệt vời trên hành trình lớn khôn của bạn đó!"
+    },
+    {
+     "id": "exp-ind-2",
+     "type": "understand",
+     "typeLabel": "Hiểu",
+     "title": "Buổi sáng trước giờ đi học, cách nào thể hiện tính tự lập?",
+     "promptOrStory": "Khi thức dậy vào buổi sáng đi học, bạn sẽ chọn cách nào để khởi đầu ngày mới thật tự chủ?",
+     "buddySpeech": "Vào buổi sáng trước giờ đến trường, theo bạn cách nào dưới đây thể hiện mình là một người bạn nhỏ tự lập và khéo léo nhỉ? Bạn thử chọn một cách nhé!",
+     "choices": [
+      "Tự đánh răng rửa mặt, mặc quần áo và tự mang tất giày gọn gàng",
+      "Nằm ì trên giường đợi ba mẹ phải mặc quần áo và đi giày hộ",
+      "Tự kiểm tra lại bình nước và đeo cặp sách sẵn sàng ra cửa đúng giờ"
+     ],
+     "recommendedChoiceIndices": [
+      0,
+      2
+     ],
+     "choiceFeedbacks": [
+      "Tuyệt vời! Tự vệ sinh cá nhân và tự mang giày giúp đôi tay bạn ngày càng khéo léo và tự chủ!",
+      "Ừm, mình đã lớn hơn mỗi ngày rồi, nếu cứ đợi ba mẹ làm hộ hết thì mình sẽ mất cơ hội rèn đôi tay khéo léo đó. Mình thử cách khác nhé!",
+      "Chuẩn luôn! Tự kiểm tra đồ dùng và sẵn sàng đúng giờ giúp cả nhà có buổi sáng thật vui vẻ!"
+     ],
+     "buddyWarmFeedback": "Đúng vậy! Tự lập giúp bạn ngày càng vững vàng, khéo léo và làm chủ thời gian của mình."
+    },
+    {
+     "id": "exp-ind-3",
+     "type": "practice",
+     "typeLabel": "Thực hành",
+     "title": "Tự chuẩn bị trang phục và mang giày đi học",
+     "promptOrStory": "Hôm nay, bạn hãy tự tay soạn sẵn quần áo, tự mặc đồ và tự xỏ tất, mang giày mà không đợi ba mẹ làm giúp nhé!",
+     "buddySpeech": "Hôm nay chúng mình cùng thực hành tính tự lập nhé! Bạn hãy tự tay chuẩn bị bộ quần áo của mình, tự mặc đồ và tự xỏ tất mang giày thật gọn gàng nha. Mình tin đôi tay khéo léo của bạn sẽ làm rất tốt!",
+     "actionSuggestion": "Tự soạn quần áo, tự mặc đồ và tự mang tất giày gọn gàng",
+     "buddyWarmFeedback": "Yay! Chúng mình làm được rồi! Bạn đã tự chăm sóc bản thân thật khéo léo và chững chạc!"
+    },
+    {
+     "id": "exp-ind-4",
+     "type": "share",
+     "typeLabel": "Chia sẻ",
+     "title": "Kể về việc bạn đã tự làm thành thạo",
+     "promptOrStory": "Khi tự tay mặc đồ, mang giày hoặc chuẩn bị đồ dùng một mình, bạn cảm thấy thế nào? Chọn biểu tượng cảm xúc kể cho mình nghe nhé!",
+     "buddySpeech": "Việc nào trước đây bạn cần ba mẹ giúp nhưng bây giờ bạn đã tự làm được một mình rồi? Khi tự làm xong, bạn cảm thấy tự hào thế nào? Kể cho mình nghe với nhé!",
+     "choices": [
+      "Mình đã tự mặc đồng phục và tự mang giày tất mỗi buổi sáng",
+      "Mình tự chuẩn bị cặp sách theo thời khóa biểu mỗi tối",
+      "Mình tự dọn gọn góc học tập và đồ chơi sau khi dùng xong"
+     ],
+     "buddyWarmFeedback": "Bạn đã tiến một bước thật dài trên bản đồ Hành trình! Mình luôn vui và tự hào được đồng hành cùng bạn."
+    }
+   ]
+  }
+ ],
+ "routines": [
+  {
+   "id": "routine-morning-wash",
+   "title": "Rửa tay & vệ sinh cá nhân buổi sáng",
+   "period": "morning",
+   "dueTime": "06:45",
+   "linkedTaskId": "task-wash-hands",
+   "reminderEnabled": true,
+   "approvedByParent": true
+  },
+  {
+   "id": "routine-afterschool-toys",
+   "title": "Dọn đồ chơi gọn gàng sau giờ chơi",
+   "period": "after_school",
+   "dueTime": "17:15",
+   "linkedTaskId": "task-toys",
+   "reminderEnabled": true,
+   "approvedByParent": true
+  },
+  {
+   "id": "routine-afterschool-desk",
+   "title": "Dọn góc học tập sạch thoáng",
+   "period": "after_school",
+   "dueTime": "18:00",
+   "linkedTaskId": "task-study-desk",
+   "reminderEnabled": true,
+   "approvedByParent": true
+  },
+  {
+   "id": "routine-evening-backpack",
+   "title": "Chuẩn bị cặp sách cho ngày mai",
+   "period": "evening",
+   "dueTime": "19:45",
+   "linkedTaskId": "task-backpack",
+   "reminderEnabled": true,
+   "approvedByParent": true
+  },
+  {
+   "id": "routine-evening-clothes",
+   "title": "Chuẩn bị đồ dùng ngày mai",
+   "period": "evening",
+   "dueTime": "20:15",
+   "linkedTaskId": "task-tomorrow-prep",
+   "reminderEnabled": true,
+   "approvedByParent": true
+  }
+ ],
+ "rewards": [
+  {
+   "id": "reward-park",
+   "title": "Đi công viên cuối tuần cùng ba mẹ",
+   "description": "Cả nhà cùng đạp xe, dạo mát và chơi trò vận động ngoài trời ở công viên.",
+   "iconName": "Trees",
+   "colorTheme": "mint",
+   "approvedByParent": true,
+   "active": true
+  },
+  {
+   "id": "reward-book",
+   "title": "Chọn & đọc 1 cuốn truyện tranh mới cùng mẹ",
+   "description": "Bạn được chọn một cuốn sách thiếu nhi yêu thích và đọc cùng ba mẹ tối cuối tuần.",
+   "iconName": "BookHeart",
+   "colorTheme": "ice",
+   "approvedByParent": true,
+   "active": true
+  },
+  {
+   "id": "reward-baking",
+   "title": "Làm bánh quy thơm lừng cùng gia đình",
+   "description": "Cùng vào bếp nhào bột, tạo hình ngôi sao và nướng bánh quy bơ sữa.",
+   "iconName": "Cookie",
+   "colorTheme": "yellow",
+   "approvedByParent": true,
+   "active": true
+  },
+  {
+   "id": "reward-boardgame",
+   "title": "Đêm hội Board-game cả nhà",
+   "description": "Tối thứ Bảy cả nhà cùng chơi cờ cá ngựa, Uno hoặc ghép hình lớn.",
+   "iconName": "Gamepad2",
+   "colorTheme": "lavender",
+   "approvedByParent": true,
+   "active": true
+  },
+  {
+   "id": "reward-picnic",
+   "title": "Bữa sáng dã ngoại đặc biệt",
+   "description": "Chuẩn bị trái cây, bánh mì kẹp và thưởng thức bữa sáng cuối tuần ngoài sân.",
+   "iconName": "Sun",
+   "colorTheme": "peach",
+   "approvedByParent": true,
+   "active": true
+  },
+  {
+   "id": "reward-craft",
+   "title": "Góc thủ công làm lồng đèn giấy",
+   "description": "Cả nhà mình cùng cắt dán và trang trí đồ thủ công nhiều màu sắc.",
+   "iconName": "Palette",
+   "colorTheme": "ice",
+   "approvedByParent": true,
+   "active": true
+  }
+ ],
+ "pointsPolicy": {
+  "taskCompletionStars": 2,
+  "routineBonusStars": 1,
+  "storyReflectionStars": 1,
+  "parentPraiseStars": 2,
+  "monthlyWheelThresholdStars": 50,
+  "maxDailyTaskAwardsPerTask": 1
+ },
+ "schoolSchedule": {
+  "cycleType": "weekly",
+  "prepReminderTime": "19:45",
+  "reminderEnabled": true,
+  "weeklyDays": [
+   {
+    "dayOfWeek": 1,
+    "dayLabel": "Thứ Hai",
+    "subjects": [
+     "Chào cờ",
+     "Tiếng Việt",
+     "Toán",
+     "Đạo đức"
+    ],
+    "supplies": [
+     "Sách Tiếng Việt",
+     "Sách Toán",
+     "Vở ô ly",
+     "Khăn quàng / Đồng phục chính khóa"
+    ],
+    "note": "Đầu tuần bạn nhớ mặc đồng phục chỉnh tề nhé!"
+   },
+   {
+    "dayOfWeek": 2,
+    "dayLabel": "Thứ Ba",
+    "subjects": [
+     "Toán",
+     "Tiếng Việt",
+     "Tiếng Anh",
+     "Mỹ thuật"
+    ],
+    "supplies": [
+     "Sách Toán & Tiếng Việt",
+     "Sách Tiếng Anh",
+     "Giấy vẽ A4",
+     "Hộp bút sáp màu"
+    ],
+    "note": "Nhớ mang đủ hộp bút màu cho giờ Mỹ thuật."
+   },
+   {
+    "dayOfWeek": 3,
+    "dayLabel": "Thứ Tư",
+    "subjects": [
+     "Tiếng Việt",
+     "Toán",
+     "Tự nhiên & Xã hội",
+     "Âm nhạc"
+    ],
+    "supplies": [
+     "Sách Tiếng Việt",
+     "Sách Toán",
+     "Sách Tự nhiên & Xã hội",
+     "Thanh phách âm nhạc"
+    ],
+    "note": "Kiểm tra thước kẻ và bút chì trong hộp bút."
+   },
+   {
+    "dayOfWeek": 4,
+    "dayLabel": "Thứ Năm",
+    "subjects": [
+     "Toán",
+     "Tiếng Anh",
+     "Tin học",
+     "Thể dục"
+    ],
+    "supplies": [
+     "Sách Toán",
+     "Sách Tiếng Anh",
+     "Đồng phục Thể dục",
+     "Giày thể thao & Bình nước"
+    ],
+    "note": "Thứ Năm có tiết Thể dục, bạn nhớ chuẩn bị giày thể thao nhé!"
+   },
+   {
+    "dayOfWeek": 5,
+    "dayLabel": "Thứ Sáu",
+    "subjects": [
+     "Tiếng Việt",
+     "Toán",
+     "Hoạt động trải nghiệm",
+     "Sinh hoạt lớp"
+    ],
+    "supplies": [
+     "Sách Tiếng Việt & Toán",
+     "Vở bài tập",
+     "Sổ liên lạc / Phiếu khen"
+    ],
+    "note": "Cuối tuần mang bình nước và hộp bút về vệ sinh sạch sẽ."
+   },
+   {
+    "dayOfWeek": 6,
+    "dayLabel": "Thứ Bảy",
+    "subjects": [
+     "Câu Lạc Bộ Vẽ sáng tạo",
+     "Đọc sách thư viện gia đình"
+    ],
+    "supplies": [
+     "Tập vẽ phác thảo",
+     "Bút chì màu",
+     "Cuốn truyện yêu thích"
+    ],
+    "note": "Ngày cuối tuần vui học nhẹ nhàng."
+   },
+   {
+    "dayOfWeek": 0,
+    "dayLabel": "Chủ Nhật",
+    "subjects": [
+     "Dã ngoại gia đình",
+     "Ôn bài nhẹ nhàng"
+    ],
+    "supplies": [
+     "Mũ rộng vành",
+     "Bình nước cá nhân"
+    ],
+    "note": "Tối Chủ Nhật nhớ soạn cặp cho sáng Thứ Hai nhé!"
+   }
+  ]
+ }
+}

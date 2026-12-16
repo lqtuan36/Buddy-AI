@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026-12-v2.6",
+  "voiceId": "Leda",
+  "voiceVersion": "leda-v1.0",
+  "generatedAt": "2026-12-16T14:15:34.251Z",
+  "entries": [
+    {
+      "id": "audition-celebration",
+      "kind": "audition",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "celebration",
+      "contentHash": "d8f0af3e438f82e55de3310fd7690f3202716100c96499e6d917fc205166ca1e",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Tuyệt vời quá! Chiếc cặp sách của bạn đã gọn gàng sẵn sàng cho ngày mai rồi, mình tặng bạn ngôi sao lấp lánh nhé!",
+      "lookupKeys": [
+        "Tuyệt vời quá! Chiếc cặp sách của bạn đã gọn gàng sẵn sàng cho ngày mai rồi, mình tặng bạn ngôi sao lấp lánh nhé!"
+      ],
+      "url": "/audio/clips/audition-celebration.d8f0af3e438f.wav",
+      "mimeType": "audio/wav",
+      "bytes": 310124,
+      "durationSec": 6.46,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:31.807Z"
+    },
+    {
+      "id": "audition-greeting",
+      "kind": "audition",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "greeting",
+      "contentHash": "25210a818bb27d7326a0de6b6dec6d04a343dabed23423b68874958f6d595ffe",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chào bạn nhỏ! Hôm nay trời nắng ấm lắm, chúng mình cùng chuẩn bị một ngày thật vui nhé!",
+      "lookupKeys": [
+        "Chào bạn nhỏ! Hôm nay trời nắng ấm lắm, chúng mình cùng chuẩn bị một ngày thật vui nhé!"
+      ],
+      "url": "/audio/clips/audition-greeting.25210a818bb2.wav",
+      "mimeType": "audio/wav",
+      "bytes": 271244,
+      "durationSec": 5.65,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:31:25.489Z"
+    },
+    {
+      "id": "audition-storytelling",
+      "kind": "audition",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "9566bf1631c04538dc59dbf4a37b08779c1bf95cb33451b5928b992a062cd801",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Ngày xửa ngày xưa, trong khu rừng nhỏ rợp bóng cây sồi, có một chú sóc nâu luôn biết nói lời cảm ơn dịu dàng với mọi người.",
+      "lookupKeys": [
+        "Ngày xửa ngày xưa, trong khu rừng nhỏ rợp bóng cây sồi, có một chú sóc nâu luôn biết nói lời cảm ơn dịu dàng với mọi người."
+      ],
+      "url": "/audio/clips/audition-storytelling.9566bf1631c0.wav",
+      "mimeType": "audio/wav",
+      "bytes": 442124,
+      "durationSec": 9.21,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:28.507Z"
+    },
+    {
+      "id": "podcast-bo-dua",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "4dd054a3cf98ffd29f44044d5bd5c21ceb37b122b80132f2cc188a8f2f40ea13",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Câu chuyện bó đũa. Ngày xưa, có một ông cụ sống cùng bốn người con trai. Ông cụ chăm chỉ làm lụng, nuôi các con khôn lớn. Nhưng bốn anh em lại hay cãi nhau. Anh cả bảo em út vụng về, em hai chê anh ba lười biếng. Chuyện nhỏ cũng thành chuyện to, ngày nào trong nhà cũng ồn ào. Ông cụ nhìn các con mà buồn lắm. Ông khuyên bảo nhiều lần, nhưng các con chẳng chịu nghe. Một hôm, ông cụ ốm nặng. Ông gọi các con đến bên giường, bảo:. — Các con đi tìm cho cha một bó đũa và một sợi dây nhé. Bốn anh em ngạc nhiên nhưng vẫn làm theo. Họ mang đến một bó đũa, buộc chặt bằng sợi dây. Ông cụ nói: — Cha có một điều muốn thử. Ai bẻ gãy được bó đũa này, cha sẽ thưởng cho. Anh cả khỏe nhất, cầm bó đũa lên, gồng hết sức bẻ. Mặt anh đỏ bừng nhưng bó đũa vẫn không gãy. Anh hai thử, anh ba thử, em út cũng thử. Cả bốn người đều cố hết sức mà bó đũa vẫn nguyên vẹn. Ông cụ mỉm cười, bảo:. — Bây giờ các con cởi dây ra, rồi bẻ từng chiếc một xem sao. Bốn anh em cởi dây, mỗi người cầm một chiếc đũa. Chỉ nhẹ nhàng một cái, \"rắc\", chiếc đũa đã gãy làm đôi. Cả bốn chiếc đũa đều gãy dễ dàng. Ông cụ nhìn các con, nói chậm rãi: — Các con thấy chưa? Một chiếc đũa thì dễ bẻ, nhưng cả bó đũa thì không ai bẻ nổi. Anh em cũng vậy. Nếu các con thương yêu, đoàn kết với nhau thì không ai làm hại được. Còn nếu cãi nhau, chia rẽ, mỗi người một nơi, thì ai cũng có thể bắt nạt các con. Bốn anh em nghe xong, ai nấy đều cúi đầu xấu hổ. Anh cả nắm tay em út, nói nhỏ:. — Cha ơi, chúng con hiểu rồi. Từ nay chúng con sẽ yêu thương, giúp đỡ lẫn nhau. Ông cụ rưng rưng nước mắt, gật đầu hài lòng. Từ hôm ấy, bốn anh em sống hòa thuận. Anh lớn nhường em nhỏ, em nhỏ nghe lời anh. Có việc gì khó, cả bốn cùng nhau làm. Cả nhà lúc nào cũng vui vẻ, ấm áp. Bài học ấm áp của câu chuyện là: Đoàn kết, yêu thương nhau luôn tạo ra sức mạnh",
+      "lookupKeys": [
+        "Câu chuyện bó đũa"
+      ],
+      "url": "/audio/podcasts/podcast-bo-dua.4dd054a3cf98.wav",
+      "mimeType": "audio/wav",
+      "bytes": 7183724,
+      "durationSec": 149.66,
+      "sampleRate": 24000,
+      "storyId": "podcast-bo-dua",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 49.13,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xưa, có một ông cụ sống cùng bốn người con trai. Ông cụ chăm chỉ làm lụng, nuôi các...",
+          "mood": "curious"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 49.13,
+          "endTimeSec": 94.21,
+          "imageUrl": "",
+          "caption": "Cảnh 2: — Cha có một điều muốn thử. Ai bẻ gãy được bó đũa này, cha sẽ thưởng cho.\nAnh cả khỏe nh...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 94.21,
+          "endTimeSec": 125.56,
+          "imageUrl": "",
+          "caption": "Cảnh 3: — Các con thấy chưa? Một chiếc đũa thì dễ bẻ, nhưng cả bó đũa thì không ai bẻ nổi. Anh e...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 125.56,
+          "endTimeSec": 149.66,
+          "imageUrl": "",
+          "caption": "Cảnh 4: Ông cụ rưng rưng nước mắt, gật đầu hài lòng. Từ hôm ấy, bốn anh em sống hòa thuận. Anh l...",
+          "mood": "joyful"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:28:24.534Z"
+    },
+    {
+      "id": "podcast-chiec-riu",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "d5010528abf6146e38e9b10516017dc1164e07cc60cc1d1164b8934943854f81",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chuyện về chiếc rìu. Ngày xửa ngày xưa, bên một bìa rừng có một chàng tiều phu nghèo. Nhà chàng chỉ có một mái lều nhỏ và một chiếc rìu sắt cũ. Hằng ngày, chàng vác rìu vào rừng chặt củi, đem ra chợ bán lấy tiền mua gạo. Chiếc rìu ấy là tài sản quý nhất của chàng. Chàng tiều phu tuy nghèo nhưng rất chăm chỉ và thật thà. Ai gặp chàng cũng quý mến. Một buổi sáng, chàng đến chặt củi bên một con sông nước trong xanh. Chàng vung rìu lên chặt thật mạnh. Bỗng tay chàng trượt, chiếc rìu văng ra khỏi tay, rơi tùm xuống sông, chìm nghỉm. Chàng tiều phu hốt hoảng chạy ra bờ sông. Nước sâu quá, chàng không thể lặn xuống tìm. Chàng ngồi phịch xuống bờ, buồn bã nói:. — Trời ơi, mất rìu rồi, mai ta lấy gì chặt củi, lấy gì kiếm cơm đây?. Chàng ngồi thở dài mãi. Bỗng mặt nước sáng lên, một ông cụ râu tóc bạc phơ hiện ra. Đó là ông Bụt. Ông hiền từ hỏi:. — Con ơi, sao con ngồi khóc ở đây?. Chàng tiều phu kể lại chuyện làm rơi rìu. Ông Bụt nghe xong liền gật đầu:. — Con đừng buồn, để ta giúp con tìm. Nói rồi ông lặn xuống nước. Một lát sau, ông trồi lên, tay cầm một chiếc rìu vàng sáng lóa cả mắt. Ông hỏi: — Đây có phải rìu của con không?. Chàng tiều phu nhìn thấy rìu vàng lấp lánh, nhưng chàng lắc đầu:. — Thưa cụ, không phải ạ. Rìu của con là rìu sắt. Ông Bụt mỉm cười, lại lặn xuống. Lần này ông mang lên một chiếc rìu bạc óng ánh và hỏi:. — Vậy chiếc này là của con chăng?. Chàng tiều phu nhìn rìu bạc một lúc rồi lại lắc đầu:. — Thưa cụ, cũng không phải ạ. Rìu của con là rìu sắt, cũ lắm. Ông Bụt lặn xuống lần thứ ba. Lần này ông mang lên chiếc rìu sắt cũ kỹ, cán đã sờn. Mắt chàng tiều phu sáng bừng lên:. — Dạ phải rồi! Đây mới là rìu của con. Con cảm ơn cụ nhiều lắm! Ông Bụt vuốt râu cười vui vẻ:. — Con thật là người thật thà. Thấy vàng bạc không tham, chỉ nhận đúng thứ của mình. Ta thưởng cho con cả chiếc rìu vàng và rìu bạc này. Chàng tiều phu mừng rỡ cảm ơn ông Bụt rồi vác ba chiếc rìu về nhà. Từ đó, chàng không còn nghèo khổ nữa. Chàng còn đem giúp đỡ những người nghèo trong làng. Ở làng bên có một người tiều phu khác, rất tham lam. Nghe chuyện, anh ta nghĩ: \"Ta cũng sẽ làm rơi rìu xuống sông, biết đâu cũng được rìu vàng, rìu bạc.\" Anh ta ra bờ sông, cố tình ném rìu xuống nước rồi ngồi giả vờ khóc. Ông Bụt hiện lên, mang rìu vàng lên hỏi:. — Rìu của con đây phải không?. Anh ta tham lam, vội gật đầu:. — Phải, phải! Đúng rồi ạ!. Ông Bụt buồn bã nói:. — Con nói dối. Con không được nhận rìu vàng, và cả chiếc rìu sắt của con cũng mất luôn. Nói xong, ông Bụt biến mất. Anh tiều phu tham lam tay trắng ra về, hối hận mãi. Bài học ấm áp của câu chuyện là: Thật thà sẽ được mọi người quý mến",
+      "lookupKeys": [
+        "Chuyện về chiếc rìu"
+      ],
+      "url": "/audio/podcasts/podcast-chiec-riu.d5010528abf6.wav",
+      "mimeType": "audio/wav",
+      "bytes": 10165484,
+      "durationSec": 211.78,
+      "sampleRate": 24000,
+      "storyId": "podcast-chiec-riu",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 43.7,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xửa ngày xưa, bên một bìa rừng có một chàng tiều phu nghèo. Nhà chàng chỉ có một má...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 43.7,
+          "endTimeSec": 92.69,
+          "imageUrl": "",
+          "caption": "Cảnh 2: Chàng tiều phu hốt hoảng chạy ra bờ sông. Nước sâu quá, chàng không thể lặn xuống tìm. C...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 92.69,
+          "endTimeSec": 138.47,
+          "imageUrl": "",
+          "caption": "Cảnh 3: — Đây có phải rìu của con không?\nChàng tiều phu nhìn thấy rìu vàng lấp lánh, nhưng chàng...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 138.47,
+          "endTimeSec": 174.69,
+          "imageUrl": "",
+          "caption": "Cảnh 4: Ông Bụt vuốt râu cười vui vẻ:\n— Con thật là người thật thà. Thấy vàng bạc không tham, ch...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 4,
+          "paragraphIndex": 4,
+          "startTimeSec": 174.69,
+          "endTimeSec": 211.78,
+          "imageUrl": "",
+          "caption": "Cảnh 5: Anh ta ra bờ sông, cố tình ném rìu xuống nước rồi ngồi giả vờ khóc. Ông Bụt hiện lên, ma...",
+          "mood": "bedtime-calm"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:23:33.129Z"
+    },
+    {
+      "id": "podcast-de-con",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "c1599ccc54e86a52dd9bf9f4c082f18ffdd5caa8bd7bc1b2fde0a39f35ef5725",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Sói và bảy chú dê con. Ngày xửa ngày xưa, trong một ngôi nhà nhỏ bên rìa rừng, có dê mẹ sống cùng bảy chú dê con. Các chú dê con đều ngoan ngoãn, đáng yêu. Dê mẹ thương con lắm. Một sáng nọ, dê mẹ phải vào rừng tìm thức ăn. Trước khi đi, dê mẹ gọi các con lại dặn dò:. — Các con ở nhà nhớ khóa chặt cửa nhé. Trong rừng có con sói gian ác, nó rất muốn ăn thịt các con. Sói có giọng thô khàn và đôi chân đen sì. Mẹ về, mẹ sẽ hát bài hát riêng cho các con nghe. Nghe đúng giọng mẹ, các con mới được mở cửa. Nhớ chưa nào?. Bảy chú dê con đồng thanh đáp:. — Dạ, chúng con nhớ rồi ạ! Mẹ yên tâm đi nhé! Dê mẹ yên tâm lên đường. Các chú dê con khóa cửa lại, ngồi chơi trong nhà. Nhưng con sói gian ác đã nấp sau bụi cây, nghe hết lời dặn của dê mẹ. Chờ dê mẹ đi khuất, sói liền chạy đến gõ cửa, cố làm giọng thật dịu dàng:. — Các con ơi, mẹ về rồi đây. Mở cửa cho mẹ nào!. Dê con nghe thấy, liền nói:. — Không phải giọng mẹ! Giọng mẹ nhẹ nhàng, còn giọng bác thô khàn lắm. Bác là sói, chúng cháu không mở cửa đâu!. Sói tức giận bỏ đi. Nó chạy đến nhà bác thợ rèn, xin ăn một cục phấn to để giọng nhẹ nhàng hơn. Rồi sói quay lại, gõ cửa:. — Các con ơi, mẹ về rồi đây. Mở cửa cho mẹ nào! Lần này giọng nghe êm ái hơn. Nhưng chú dê nhỏ nhất vẫn nhớ lời mẹ dặn, nói:. — Chúng cháu phải nhìn thấy chân mới biết có phải mẹ không!. Sói đặt chân lên bậu cửa sổ. Bảy chú dê con nhìn thấy chân đen sì, liền hét lên:. — Chân đen thế kia, bác là sói! Chúng cháu không mở cửa!. Sói lại bỏ đi. Lần này nó chạy đến tiệm bánh, nhúng chân vào bột mì cho trắng toát. Rồi nó quay lại gõ cửa lần thứ ba, giọng nhẹ nhàng, chân trắng muốt:. — Các con ơi, mẹ về rồi, mở cửa cho mẹ! Các chú dê con nhìn chân thấy trắng, nghe giọng thấy giống mẹ. Nhưng chú dê nhỏ nhất vẫn nhớ lời dặn: mẹ sẽ hát bài hát riêng. Chú nói:. — Mẹ hãy hát bài hát của chúng ta đi, chúng con mới mở cửa!. Sói không biết bài hát nên đứng im, không đáp được. Các chú dê con liền hiểu ra:. — Bác là sói! Chúng cháu không mở cửa đâu! Bác đi đi!. Sói tức quá, giơ chân đạp mạnh vào cửa. Nhưng cánh cửa đã được khóa chặt, sói đạp mãi, đạp mãi mà cửa vẫn không mở. Cuối cùng, sói mệt lử, ôm bụng đói bỏ vào rừng, không dám quay lại nữa. Chiều đến, dê mẹ trở về, hát bài hát quen thuộc. Bảy chú dê con nhận ra giọng mẹ, vui mừng mở cửa ra, ôm chầm lấy mẹ và kể lại chuyện con sói gian ác. Dê mẹ ôm các con vào lòng, xúc động nói:. — Các con của mẹ giỏi lắm! Các con đã nhớ lời mẹ dặn nên mới được bình an. Từ đó, bảy chú dê con luôn nhớ: không bao giờ mở cửa cho người lạ khi ở nhà một mình Bài học ấm áp của câu chuyện là: Nghe lời dặn, tuân thủ quy tắc để giữ an toàn",
+      "lookupKeys": [
+        "Sói và bảy chú dê con"
+      ],
+      "url": "/audio/podcasts/podcast-de-con.c1599ccc54e8.wav",
+      "mimeType": "audio/wav",
+      "bytes": 10175564,
+      "durationSec": 211.99,
+      "sampleRate": 24000,
+      "storyId": "podcast-de-con",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 48.35,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xửa ngày xưa, trong một ngôi nhà nhỏ bên rìa rừng, có dê mẹ sống cùng bảy chú dê co...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 48.35,
+          "endTimeSec": 95.11,
+          "imageUrl": "",
+          "caption": "Cảnh 2: Dê mẹ yên tâm lên đường. Các chú dê con khóa cửa lại, ngồi chơi trong nhà.\nNhưng con sói...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 95.11,
+          "endTimeSec": 134.26,
+          "imageUrl": "",
+          "caption": "Cảnh 3: Lần này giọng nghe êm ái hơn. Nhưng chú dê nhỏ nhất vẫn nhớ lời mẹ dặn, nói:\n— Chúng chá...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 134.26,
+          "endTimeSec": 177.47,
+          "imageUrl": "",
+          "caption": "Cảnh 4: Các chú dê con nhìn chân thấy trắng, nghe giọng thấy giống mẹ. Nhưng chú dê nhỏ nhất vẫn...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 4,
+          "paragraphIndex": 4,
+          "startTimeSec": 177.47,
+          "endTimeSec": 211.99,
+          "imageUrl": "",
+          "caption": "Cảnh 5: Chiều đến, dê mẹ trở về, hát bài hát quen thuộc. Bảy chú dê con nhận ra giọng mẹ, vui mừ...",
+          "mood": "joyful"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:27:57.401Z"
+    },
+    {
+      "id": "podcast-kim",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "7cfd61c1eb037776224f5c6d70017629c0a2932341035bbd15a571b9c63558dc",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Có công mài sắt, có ngày nên kim. Ngày xửa ngày xưa, có một cậu bé tên là Minh. Minh thông minh, nhanh nhẹn, nhưng cậu có một tính xấu: rất lười học. Mỗi lần cầm sách lên, cậu lại ngáp dài, đọc được vài dòng đã chán. Cậu cầm bút viết được vài chữ lại bỏ đấy, chạy ra ngoài chơi. Cô giáo nhắc nhở, mẹ khuyên bảo, nhưng Minh vẫn chứng nào tật nấy. Cậu nghĩ thầm: \"Học khó quá, chán quá. Học làm gì cho mệt!\" Một buổi sáng, Minh lại trốn học đi chơi. Cậu đi lang thang qua con đường nhỏ bên bờ suối. Đi một lúc, cậu thấy ở góc sân một ngôi nhà tranh, có một bà cụ tóc bạc phơ đang ngồi mài một vật gì đó vào tảng đá. Bà mài chăm chú, tay đưa đi đưa lại đều đều. Minh tò mò, bước lại gần hỏi:. — Bà ơi, bà đang làm gì thế ạ?. Bà cụ ngẩng lên, mỉm cười hiền hậu:. — Bà mài thỏi sắt này thành chiếc kim để khâu vá, cháu ạ. Minh tròn mắt ngạc nhiên:. — Thỏi sắt to thế này mà bà mài thành kim ạ? Làm sao mài được ạ? Bao giờ mới xong ạ?. Bà cụ vẫn nhẹ nhàng mài, đáp: — Chỉ cần bà kiên trì, mỗi ngày mài một chút. Hôm nay mài một ít, mai mài thêm một ít. Rồi sẽ có ngày thỏi sắt thành chiếc kim nhỏ xíu cháu ạ. Minh nghe thế thì lắc đầu:. — Lâu quá bà ơi! Chắc phải mất bao nhiêu ngày, bao nhiêu tháng mới xong. Cháu thì cháu không đủ kiên nhẫn đâu. Bà cụ nhìn cậu bé, nói chậm rãi: — Cháu ạ, việc gì cũng vậy. Nếu ngày nào cũng làm đều đặn, không bỏ cuộc thì việc khó mấy cũng thành. Còn nếu mới làm một chút đã chán, thì việc dễ cũng chẳng xong. Học hành cũng giống như mài sắt thành kim vậy. Hôm nay cháu học một chữ, mai học một chữ, lâu dần cháu sẽ biết nhiều chữ, đọc được nhiều sách hay. Minh đứng lặng người. Cậu nhìn bàn tay nhăn nheo của bà vẫn đều đặn mài từng nhịp. Cậu chợt thấy xấu hổ vì mình mới học một chút đã chán nản, bỏ bê. Cậu cúi đầu nói nhỏ:. — Cháu hiểu rồi ạ. Cháu cảm ơn bà. Từ nay cháu sẽ chăm chỉ học bài, không bỏ cuộc nữa. Bà cụ mỉm cười gật đầu:. — Cháu ngoan lắm. Có công mài sắt, có ngày nên kim. Cháu nhớ nhé!. Minh chạy một mạch về nhà. Từ hôm ấy, mỗi ngày cậu đều đọc sách, tập viết một chút. Lúc đầu cậu thấy khó, nhưng cậu nhớ đến bà cụ và thỏi sắt, lại cố gắng tiếp. Dần dần, chữ cậu viết đẹp hơn, cậu đọc nhanh hơn và hiểu được nhiều điều hay. Cuối năm, Minh được cô giáo khen là học sinh tiến bộ nhất lớp. Cậu vui lắm, chạy về khoe với mẹ. Mẹ ôm cậu vào lòng và nói:. — Con trai mẹ giỏi lắm! Con đã biết kiên trì rồi đấy. Bài học ấm áp của câu chuyện là: Kiên trì, chăm chỉ thì việc gì cũng thành công.",
+      "lookupKeys": [
+        "Có công mài sắt, có ngày nên kim"
+      ],
+      "url": "/audio/podcasts/podcast-kim.7cfd61c1eb03.wav",
+      "mimeType": "audio/wav",
+      "bytes": 9642284,
+      "durationSec": 200.88,
+      "sampleRate": 24000,
+      "storyId": "podcast-kim",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 35.78,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xửa ngày xưa, có một cậu bé tên là Minh. Minh thông minh, nhanh nhẹn, nhưng cậu có ...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 35.78,
+          "endTimeSec": 84.68,
+          "imageUrl": "",
+          "caption": "Cảnh 2: Một buổi sáng, Minh lại trốn học đi chơi. Cậu đi lang thang qua con đường nhỏ bên bờ suố...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 84.68,
+          "endTimeSec": 110.21,
+          "imageUrl": "",
+          "caption": "Cảnh 3: — Chỉ cần bà kiên trì, mỗi ngày mài một chút. Hôm nay mài một ít, mai mài thêm một ít. R...",
+          "mood": "hopeful"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 110.21,
+          "endTimeSec": 153.65,
+          "imageUrl": "",
+          "caption": "Cảnh 4: — Cháu ạ, việc gì cũng vậy. Nếu ngày nào cũng làm đều đặn, không bỏ cuộc thì việc khó mấ...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 4,
+          "paragraphIndex": 4,
+          "startTimeSec": 153.65,
+          "endTimeSec": 200.88,
+          "imageUrl": "",
+          "caption": "Cảnh 5: Bà cụ mỉm cười gật đầu:\n— Cháu ngoan lắm. Có công mài sắt, có ngày nên kim. Cháu nhớ nhé...",
+          "mood": "joyful"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:26:00.532Z"
+    },
+    {
+      "id": "podcast-su-tu",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "ff146b6040bb20157b4d7e43c31910cb8d5261097bb5bfe848a9b266e5f1ad5f",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Sư tử và chuột nhắt. Ngày xửa ngày xưa, trong một khu rừng xanh rộng lớn, có một chú sư tử to khỏe. Sư tử có bộ lông vàng óng, tiếng gầm vang như sấm. Các con vật trong rừng ai cũng sợ chú. Trưa hôm ấy, trời nắng nóng. Sư tử ăn no xong liền nằm ngủ dưới gốc cây to. Chú ngáy khò khò, ngủ say sưa. Gần đó, có một chú chuột nhắt đang chạy nhảy vui vẻ. Mải chơi, chuột không để ý nên chạy tọt lên người sư tử, nhảy qua nhảy lại trên cái bờm to. Sư tử giật mình tỉnh giấc. Chú giận lắm, giơ chân to chộp ngay lấy chuột nhắt và gầm lên:. — Ai dám làm phiền giấc ngủ của ta? Ta sẽ ăn thịt ngươi! Chuột nhắt run bần bật, vội van xin:. — Xin ngài tha cho cháu! Cháu chỉ lỡ chân thôi ạ. Nếu ngài tha mạng, sau này cháu nhất định sẽ báo đáp ơn ngài!. Sư tử nghe vậy thì phì cười:. — Ha ha, ngươi bé tí thế này mà đòi giúp ta sao?. Nhưng nhìn chú chuột nhỏ run rẩy đáng thương, sư tử chợt thấy mủi lòng. Chú nhấc chân lên và nói:. — Thôi được, ta tha cho ngươi. Đi đi!. Chuột nhắt mừng rỡ, cúi đầu cảm ơn rồi chạy biến vào bụi cỏ. Ít lâu sau, một hôm sư tử đi kiếm ăn trong rừng. Bỗng \"xoạch\" một tiếng, chú vướng vào một tấm lưới lớn do thợ săn giăng sẵn. Sư tử càng vùng vẫy, lưới càng siết chặt. Chú gầm lên đau đớn, tiếng gầm vang khắp khu rừng. Nhưng chẳng con vật nào dám đến gần. Chuột nhắt đang chơi gần đó, nghe thấy tiếng gầm quen thuộc liền chạy đến. Thấy sư tử bị mắc lưới, chuột nói ngay:. — Ngài đừng sợ, để cháu giúp!. Chuột nhắt dùng hàm răng sắc nhọn gặm từng sợi dây lưới. Gặm mãi, gặm mãi, cuối cùng những sợi dây đứt ra, tấm lưới rách toạc. Sư tử được tự do!. Sư tử xúc động nói: — Cảm ơn cháu nhiều lắm. Trước đây ta cứ nghĩ cháu nhỏ bé thì chẳng giúp được ai. Hôm nay ta mới hiểu, ai cũng có thể giúp đỡ người khác. Chuột nhắt cười tươi:. — Ngài đã tha cho cháu, cháu chỉ làm điều nên làm thôi ạ. Từ đó, sư tử và chuột nhắt trở thành đôi bạn thân thiết, cùng nhau sống vui vẻ trong khu rừng. Bài học ấm áp của câu chuyện là: Giúp đỡ người khác sẽ nhận lại điều tốt đẹp",
+      "lookupKeys": [
+        "Sư tử và chuột nhắt"
+      ],
+      "url": "/audio/podcasts/podcast-su-tu.ff146b6040bb.wav",
+      "mimeType": "audio/wav",
+      "bytes": 7644524,
+      "durationSec": 159.26,
+      "sampleRate": 24000,
+      "storyId": "podcast-su-tu",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 47.43,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xửa ngày xưa, trong một khu rừng xanh rộng lớn, có một chú sư tử to khỏe. Sư tử có ...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 47.43,
+          "endTimeSec": 81.29,
+          "imageUrl": "",
+          "caption": "Cảnh 2: Chuột nhắt run bần bật, vội van xin:\n— Xin ngài tha cho cháu! Cháu chỉ lỡ chân thôi ạ. N...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 81.29,
+          "endTimeSec": 129.84,
+          "imageUrl": "",
+          "caption": "Cảnh 3: Ít lâu sau, một hôm sư tử đi kiếm ăn trong rừng. Bỗng \"xoạch\" một tiếng, chú vướng vào m...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 129.84,
+          "endTimeSec": 159.26,
+          "imageUrl": "",
+          "caption": "Cảnh 4: — Cảm ơn cháu nhiều lắm. Trước đây ta cứ nghĩ cháu nhỏ bé thì chẳng giúp được ai. Hôm na...",
+          "mood": "joyful"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:24:40.249Z"
+    },
+    {
+      "id": "podcast-tich-chu",
+      "kind": "podcast_episode",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "e5ae62cabedf3dd652650a350c409fa8d8f7a83a72a5a836b91e329b75054306",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Cậu bé Tích Chu. Ngày xửa ngày xưa, có hai bà cháu sống với nhau trong một ngôi nhà nhỏ bên sườn đồi. Cậu bé tên là Tích Chu. Bà thương cháu lắm. Có gì ngon, bà cũng nhường cho cháu ăn. Trời lạnh, bà ủ ấm chăn cho cháu. Đêm nào bà cũng kể chuyện cho cháu nghe trước khi cháu ngủ. Nhưng Tích Chu có một tính xấu: cậu rất ham chơi. Sáng nào cậu cũng chạy ra đồng bắt bướm, đuổi chuồn chuồn, chơi đến tận chiều tối mới về. Một hôm, bà bị ốm nặng. Bà nằm trên giường, người nóng ran, cổ khô khốc. Bà gọi:. — Tích Chu ơi, cháu rót giúp bà bát nước với! Lúc ấy, Tích Chu đang mải chơi với đám bạn trước sân. Cậu nói vọng vào:. — Bà đợi cháu một chút, cháu chơi xong đã!. Bà đợi mãi mà không thấy cháu vào. Bà gọi lần nữa, giọng yếu hẳn đi:. — Tích Chu ơi, bà khát lắm, cháu giúp bà với!. Nhưng Tích Chu vẫn mải chơi, chẳng nghe thấy gì. Cậu cứ chạy nhảy cười đùa. Bà khát quá, cố gượng dậy đi tìm nước. Bỗng nhiên, bà hóa thành một con chim trắng muốt, vỗ cánh bay vút qua cửa sổ, bay lên trời cao. Chơi chán, Tích Chu mới chạy vào nhà. Cậu gọi:. — Bà ơi, cháu đói rồi! Không ai trả lời. Cậu chạy khắp nhà, gọi mãi mà không thấy bà đâu. Cậu nhìn ra cửa sổ thì thấy một con chim trắng đang bay xa dần. Tích Chu hoảng sợ, chạy theo gọi to:. — Bà ơi! Bà đừng đi! Bà về với cháu đi!. Nhưng con chim cứ bay mãi, bay mãi. Tích Chu chạy theo đến khi mệt lả, ngồi xuống bên đường khóc nức nở. Cậu hối hận lắm. Cậu nhớ lại những lần bà chăm sóc mình, và nhớ cả lúc bà gọi mà mình không nghe. Đúng lúc ấy, có một bà tiên hiện ra, hỏi:. — Cháu bé, sao cháu khóc?. Tích Chu thưa: — Bà cháu bị biến thành chim vì cháu mải chơi, không lấy nước cho bà. Cháu muốn bà trở lại. Bà tiên ơi, bà giúp cháu với!. Bà tiên nhìn cậu và nói:. — Cháu đã biết lỗi, ta sẽ chỉ cho. Muốn cứu bà, cháu phải tìm được dòng suối nước tiên ở trên đỉnh núi cao. Chỉ có nước ấy mới giúp bà cháu hóa lại thành người. Nhưng đường đi rất xa và vất vả đấy. Tích Chu lau nước mắt, nói chắc nịch:. — Dù xa đến đâu, cháu cũng đi ạ! Thế là cậu lên đường. Cậu đi qua rừng rậm, chân bị gai cào xước. Cậu trèo qua đá dốc, tay đau rát. Trời nắng chang chang, bụng đói cồn cào, nhưng cậu không bỏ cuộc. Cậu nghĩ đến bà và lại bước tiếp. Cuối cùng, Tích Chu cũng đến được đỉnh núi. Ở đó có một dòng suối trong vắt, nước chảy róc rách. Cậu vui mừng múc đầy một bình nước, ôm chặt vào lòng rồi chạy một mạch về nhà. Về đến sân, cậu thấy con chim trắng đang đậu trên cành cây. Tích Chu chạy tới, nhỏ nước vào mỏ chim và nói:. — Bà ơi, cháu xin lỗi bà. Cháu sẽ không bao giờ mải chơi nữa. Bà uống nước đi ạ! Phép màu xảy ra. Con chim trắng từ từ biến thành bà. Bà mỉm cười, đưa tay ôm cháu vào lòng. Tích Chu khóc òa lên vì sung sướng. Từ hôm ấy, Tích Chu trở thành đứa cháu ngoan. Cậu biết nghe lời bà, biết giúp bà rót nước, quét nhà, và luôn nhớ ơn người đã yêu thương mình Bài học ấm áp của câu chuyện là: Phải biết nhớ ơn Ông Bà, Cha Mẹ",
+      "lookupKeys": [
+        "Cậu bé Tích Chu"
+      ],
+      "url": "/audio/podcasts/podcast-tich-chu.e5ae62cabedf.wav",
+      "mimeType": "audio/wav",
+      "bytes": 11258444,
+      "durationSec": 234.55,
+      "sampleRate": 24000,
+      "storyId": "podcast-tich-chu",
+      "sceneTimeline": [
+        {
+          "sceneIndex": 0,
+          "paragraphIndex": 0,
+          "startTimeSec": 0,
+          "endTimeSec": 45.93,
+          "imageUrl": "",
+          "caption": "Cảnh 1: Ngày xửa ngày xưa, có hai bà cháu sống với nhau trong một ngôi nhà nhỏ bên sườn đồi. Cậu...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 1,
+          "paragraphIndex": 1,
+          "startTimeSec": 45.93,
+          "endTimeSec": 89.64,
+          "imageUrl": "",
+          "caption": "Cảnh 2: Lúc ấy, Tích Chu đang mải chơi với đám bạn trước sân. Cậu nói vọng vào:\n— Bà đợi cháu mộ...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 2,
+          "paragraphIndex": 2,
+          "startTimeSec": 89.64,
+          "endTimeSec": 130.34,
+          "imageUrl": "",
+          "caption": "Cảnh 3: Không ai trả lời. Cậu chạy khắp nhà, gọi mãi mà không thấy bà đâu. Cậu nhìn ra cửa sổ th...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 3,
+          "paragraphIndex": 3,
+          "startTimeSec": 130.34,
+          "endTimeSec": 165.95,
+          "imageUrl": "",
+          "caption": "Cảnh 4: — Bà cháu bị biến thành chim vì cháu mải chơi, không lấy nước cho bà. Cháu muốn bà trở l...",
+          "mood": "warm"
+        },
+        {
+          "sceneIndex": 4,
+          "paragraphIndex": 4,
+          "startTimeSec": 165.95,
+          "endTimeSec": 207.65,
+          "imageUrl": "",
+          "caption": "Cảnh 5: Thế là cậu lên đường. Cậu đi qua rừng rậm, chân bị gai cào xước. Cậu trèo qua đá dốc, ta...",
+          "mood": "joyful"
+        },
+        {
+          "sceneIndex": 5,
+          "paragraphIndex": 5,
+          "startTimeSec": 207.65,
+          "endTimeSec": 234.55,
+          "imageUrl": "",
+          "caption": "Cảnh 6: Phép màu xảy ra. Con chim trắng từ từ biến thành bà. Bà mỉm cười, đưa tay ôm cháu vào lò...",
+          "mood": "joyful"
+        }
+      ],
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:01.175Z"
+    },
+    {
+      "id": "task-backpack-step-2",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "guide",
+      "contentHash": "ded069f801fac3e3f58b7a9b716aad789634e9185e861c0f6d50497fd1516775",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Mình biết các môn học của ngày mai rồi! Bạn tìm từng quyển sách giáo khoa theo đúng thời khóa biểu và xếp gọn lên mặt bàn nhé!",
+      "lookupKeys": [
+        "Mình biết các môn học của ngày mai rồi! Bạn tìm từng quyển sách giáo khoa theo đúng thời khóa biểu và xếp gọn lên mặt bàn nhé!",
+        "Lựa chọn sách giáo khoa đúng theo các môn học của ngày mai đặt lên bàn."
+      ],
+      "url": "/audio/clips/task-backpack-step-2.ded069f801fa.wav",
+      "mimeType": "audio/wav",
+      "bytes": 311564,
+      "durationSec": 6.49,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-16T13:20:49.953Z"
+    },
+    {
+      "id": "task-pack-bag-step-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "guide",
+      "contentHash": "69cd979b107da2854307a604b69995de5498fd640e6e6a0092941c0dbfdf1ba9",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Bạn ơi! Ngày mai chúng mình sẽ học những môn gì nhỉ? Bạn mở thời khóa biểu trên bàn học ra, mình cùng xem nhé!",
+      "lookupKeys": [
+        "Bạn ơi! Ngày mai chúng mình sẽ học những môn gì nhỉ? Bạn mở thời khóa biểu trên bàn học ra, mình cùng xem nhé!",
+        "Mở thời khóa biểu trên bàn học để xem ngày mai có những môn gì.",
+        "Mình mở thời khóa biểu ra xem ngày mai có những môn học nào nhé! Tìm thấy rồi thì tụi mình lấy sách vở bỏ vào cặp thôi!"
+      ],
+      "url": "/audio/clips/task-pack-bag-step-1.69cd979b107d.wav",
+      "mimeType": "audio/wav",
+      "bytes": 313004,
+      "durationSec": 6.52,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:31:13.908Z"
+    },
+    {
+      "id": "utt-chat-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "chat",
+      "contentHash": "8b929b0ee4c9e799c8447eabee5ddeec5f4c383e0c0935d8572606f3b8fd0640",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Mình đang lắng nghe bạn đây! Bạn kể thêm cho Bắt-đi nghe nhé, chúng mình sẽ cùng nhau làm từng chút một thật vui!",
+      "lookupKeys": [
+        "Mình đang lắng nghe bạn đây! Bạn kể thêm cho Bắt-đi nghe nhé, chúng mình sẽ cùng nhau làm từng chút một thật vui!"
+      ],
+      "url": "/audio/clips/utt-chat-generic.8b929b0ee4c9.wav",
+      "mimeType": "audio/wav",
+      "bytes": 328844,
+      "durationSec": 6.85,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:42.157Z"
+    },
+    {
+      "id": "utt-explore-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "c41a784e38477579c91b7a6af7e3c29e4116adcee0553d1de4e249f054b358d3",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Hôm nay trên Hành trình của con có một điều thú vị lắm! Bạn cùng Bắt-đi khám phá và chia sẻ cảm nhận thật tự nhiên nhé!",
+      "lookupKeys": [
+        "Hôm nay trên Hành trình của con có một điều thú vị lắm! Bạn cùng Bắt-đi khám phá và chia sẻ cảm nhận thật tự nhiên nhé!"
+      ],
+      "url": "/audio/clips/utt-explore-generic.c41a784e3847.wav",
+      "mimeType": "audio/wav",
+      "bytes": 360524,
+      "durationSec": 7.51,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:34:33.861Z"
+    },
+    {
+      "id": "utt-goodnight-calm",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "goodnight",
+      "contentHash": "e5a4216dcb5f515bc0926e202c0db44885dc1b4aea046f446617ea0c926fcbab",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Câu chuyện tối nay khép lại thật êm rồi. Bạn nhỏ nhắm mắt lại, hít thở thật nhẹ và ngủ một giấc thật ngon nhé.",
+      "lookupKeys": [
+        "Câu chuyện tối nay khép lại thật êm rồi. Bạn nhỏ nhắm mắt lại, hít thở thật nhẹ và ngủ một giấc thật ngon nhé.",
+        "Mình rất thích những chia sẻ ấm áp của bạn nhỏ. Giờ thì nhắm mắt lại, mình chúc bạn ngủ thật ngon nhé!",
+        "Không sao đâu bạn nhỏ ơi! Giờ mình cùng nhắm mắt nghỉ ngơi nhé. Mình chúc bạn ngủ thật ngon và mơ đẹp!"
+      ],
+      "url": "/audio/clips/utt-goodnight-calm.e5a4216dcb5f.wav",
+      "mimeType": "audio/wav",
+      "bytes": 419564,
+      "durationSec": 8.74,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:31:19.866Z"
+    },
+    {
+      "id": "utt-greeting-afternoon",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "greeting",
+      "contentHash": "8e6d0ed5b7005d9d83f232705b725e31192c77ac35cec1b6e2f70e81b8159396",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chào buổi chiều bạn nhỏ! Đi học về chắc bạn có nhiều chuyện vui lắm. Nghỉ một chút rồi chúng mình cùng làm việc nhỏ nhé!",
+      "lookupKeys": [
+        "Chào buổi chiều bạn nhỏ! Đi học về chắc bạn có nhiều chuyện vui lắm. Nghỉ một chút rồi chúng mình cùng làm việc nhỏ nhé!",
+        "Chào buổi chiều bạn nhỏ! Đi học về có vui không? Mình cùng chuẩn bị gọn gàng rồi nghỉ ngơi nhé!"
+      ],
+      "url": "/audio/clips/utt-greeting-afternoon.8e6d0ed5b700.wav",
+      "mimeType": "audio/wav",
+      "bytes": 316364,
+      "durationSec": 6.59,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:35.595Z"
+    },
+    {
+      "id": "utt-greeting-evening",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "greeting",
+      "contentHash": "f5521a04254e3ac716c93c3b5405c353bddea00a0547a0dcd704e57e3488064e",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chào buổi tối bạn nhỏ! Cả ngày hôm nay bạn đã cố gắng thật nhiều. Tối nay tụi mình soạn cặp gọn gàng rồi nghe truyện ngủ ngon nhé!",
+      "lookupKeys": [
+        "Chào buổi tối bạn nhỏ! Cả ngày hôm nay bạn đã cố gắng thật nhiều. Tối nay tụi mình soạn cặp gọn gàng rồi nghe truyện ngủ ngon nhé!",
+        "Chào buổi tối bạn nhỏ! Tối nay mình cùng nghe một câu chuyện thật hay trước giờ đi ngủ nhé!"
+      ],
+      "url": "/audio/clips/utt-greeting-evening.f5521a04254e.wav",
+      "mimeType": "audio/wav",
+      "bytes": 423404,
+      "durationSec": 8.82,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:38.733Z"
+    },
+    {
+      "id": "utt-greeting-morning",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "greeting_morning",
+      "contentHash": "d9e2afee5ad467f9c4898a6628772f17afd496f18967ab7757e55de2b04c36b9",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chào buổi sáng bạn nhỏ! Mình là Bắt-đi đây. Hôm nay trời nắng ấm lắm, chúng mình cùng làm những việc thật vui nhé!",
+      "lookupKeys": [
+        "Chào buổi sáng bạn nhỏ! Mình là Bắt-đi đây. Hôm nay trời nắng ấm lắm, chúng mình cùng làm những việc thật vui nhé!",
+        "Chào buổi sáng bạn nhỏ! Mình là Buddy đây. Hôm nay bạn muốn tụi mình bắt đầu với việc gì nào?",
+        "Chào bạn nhỏ! Mình là Buddy đây. Hôm nay bạn có khỏe không?"
+      ],
+      "url": "/audio/clips/utt-greeting-morning.d9e2afee5ad4.wav",
+      "mimeType": "audio/wav",
+      "bytes": 363884,
+      "durationSec": 7.58,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:30:52.359Z"
+    },
+    {
+      "id": "utt-guide-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "guide",
+      "contentHash": "5c05881a0879c4ecccfe64df6aba872c480fda186aaa4ecc632136b177ee9211",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Tụi mình cứ làm từng bước nhỏ thật thong thả nhé! Xong bước này rồi bạn bấm Hoàn thành để mình cổ vũ bạn nha!",
+      "lookupKeys": [
+        "Tụi mình cứ làm từng bước nhỏ thật thong thả nhé! Xong bước này rồi bạn bấm Hoàn thành để mình cổ vũ bạn nha!"
+      ],
+      "url": "/audio/clips/utt-guide-generic.5c05881a0879.wav",
+      "mimeType": "audio/wav",
+      "bytes": 351884,
+      "durationSec": 7.33,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:49.472Z"
+    },
+    {
+      "id": "utt-help-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "c28bf83fb1c89d9c60d02c2eca51fdfaea879b91b118474d8b51346b65b32e30",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Không sao đâu, để mình giải thích chậm rãi và dễ hiểu hơn nhé! Bạn nhìn vào bức tranh gợi ý rồi làm từng bước nhỏ cùng mình nào.",
+      "lookupKeys": [
+        "Không sao đâu, để mình giải thích chậm rãi và dễ hiểu hơn nhé! Bạn nhìn vào bức tranh gợi ý rồi làm từng bước nhỏ cùng mình nào."
+      ],
+      "url": "/audio/clips/utt-help-generic.c28bf83fb1c8.wav",
+      "mimeType": "audio/wav",
+      "bytes": 371084,
+      "durationSec": 7.73,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:34:30.192Z"
+    },
+    {
+      "id": "utt-praise-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "celebration",
+      "contentHash": "0ae5f0872a7b5702ef37ae74b1491607ee3f65dd71e9406390eb7469969740ae",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Hoan hô! Bạn nhỏ làm giỏi lắm! Mình rất tự hào về sự cố gắng của bạn, tặng bạn một ngôi sao vàng lấp lánh nhé!",
+      "lookupKeys": [
+        "Hoan hô! Bạn nhỏ làm giỏi lắm! Mình rất tự hào về sự cố gắng của bạn, tặng bạn một ngôi sao vàng lấp lánh nhé!"
+      ],
+      "url": "/audio/clips/utt-praise-generic.0ae5f0872a7b.wav",
+      "mimeType": "audio/wav",
+      "bytes": 353804,
+      "durationSec": 7.37,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:34:37.362Z"
+    },
+    {
+      "id": "utt-reminder-generic",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "reminder",
+      "contentHash": "83b5c3fc8d260ebadd4685a02a24cc045953ad4cdd3f5988258f4f9abd3f90c9",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Đến giờ chuẩn bị đồ dùng cho ngày mai rồi nè! Chúng mình cùng kiểm tra nhẹ nhàng từng món để sáng mai thật thảnh thơi nhé!",
+      "lookupKeys": [
+        "Đến giờ chuẩn bị đồ dùng cho ngày mai rồi nè! Chúng mình cùng kiểm tra nhẹ nhàng từng món để sáng mai thật thảnh thơi nhé!"
+      ],
+      "url": "/audio/clips/utt-reminder-generic.83b5c3fc8d26.wav",
+      "mimeType": "audio/wav",
+      "bytes": 332204,
+      "durationSec": 6.92,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-15T17:33:45.774Z"
+    }
+  ]
+}

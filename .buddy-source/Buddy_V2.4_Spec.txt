@@ -1,0 +1,1500 @@
+Bạn đang tiếp tục phát triển dự án web app Buddy – AI Personal Buddy
+hiện có trong workspace Google AI Studio này.
+
+Hãy đóng vai trò đồng thời là:
+
+- Senior Full-stack Engineer.
+- Senior React & TypeScript Developer.
+- Chuyên gia thiết kế trải nghiệm người dùng cho trẻ em.
+- Chuyên gia giáo dục hành vi và phát triển phẩm chất trẻ em.
+- Chuyên gia thiết kế hình ảnh minh họa truyện thiếu nhi.
+- Chuyên gia phát triển hệ thống AI Voice và Audio Experience.
+
+NHIỆM VỤ LẦN NÀY:
+
+Nâng cấp phiên bản hiện tại thành BUDDY V2.4 bằng cách kiểm tra,
+sửa lỗi và hoàn thiện trực tiếp mã nguồn hiện có.
+
+Đây là yêu cầu triển khai thực tế. Hãy thực hiện chỉnh sửa code,
+dữ liệu, hình ảnh, audio, logic tương tác và kiểm thử.
+
+Không chỉ đưa ra kế hoạch hoặc hướng dẫn người dùng tự thực hiện.
+
+==================================================
+PHẦN 0. NGUYÊN TẮC BẢO TOÀN BUDDY GỐC
+==================================================
+
+Website tham chiếu giao diện và trải nghiệm:
+
+https://ai-buddy-fpt.web.app/
+
+Ưu tiên tuyệt đối mã nguồn đang có trong workspace hiện tại.
+
+Giữ nguyên:
+
+- Cấu trúc tổng thể ứng dụng.
+- Nhận diện thương hiệu Buddy.
+- Mascot Buddy hiện tại.
+- Màu sắc thương hiệu.
+- Typography.
+- Design System.
+- Navigation.
+- Giao diện trang chủ.
+- Cấu trúc các tab.
+- Hệ thống thẻ nội dung.
+- Giao diện dành cho ba mẹ.
+- Hệ thống sao và phần thưởng.
+- Hệ thống hồ sơ trẻ.
+- Responsive trên mobile, tablet và desktop.
+- Dữ liệu và tiến trình hiện có của người dùng.
+- Kiến trúc Firebase Hosting hiện tại.
+
+Không tự ý redesign toàn bộ giao diện.
+Không thay mascot bằng robot khác.
+Không thay đổi thương hiệu.
+Không tạo ứng dụng mới từ đầu.
+Không xóa các chức năng đang hoạt động tốt.
+Không thay đổi những module ngoài phạm vi yêu cầu nếu không cần thiết.
+
+Chỉ tập trung hoàn thiện 4 nhóm:
+
+01. Podcast – Nghe chuyện cùng Buddy.
+02. Hành trình của mình – Rèn luyện phẩm chất.
+03. Hoạt động – Rèn luyện thói quen hằng ngày.
+04. Hệ thống giọng nói Buddy xuyên suốt ứng dụng.
+
+==================================================
+PHẦN 1. AUDIT MÃ NGUỒN VÀ DỮ LIỆU HIỆN TẠI
+==================================================
+
+Trước khi sửa, hãy kiểm tra toàn bộ luồng dữ liệu liên quan,
+đặc biệt các file sau nếu chúng tồn tại:
+
+- src/data/podcast.ts
+- src/data/seedData.ts
+- src/components/BuddyStoryView.tsx
+- src/components/BuddyGrowthJourneyView.tsx
+- src/components/BuddyGuideAndRoutineView.tsx
+- src/components/BuddyIllustrations.tsx
+- src/components/DesignSystem.tsx
+- src/services/audioAssetStore.ts
+- scripts/audio-catalog.ts
+- scripts/audio-generate.ts
+- scripts/audio-import.ts
+- scripts/audio-verify.ts
+- scripts/audio-report.ts
+- public/audio/audio-manifest.json
+- audio-store/index.json
+- public/sw.js
+
+Kiểm tra cả những file, component, service và hook khác có liên quan.
+
+Các lỗi thực tế đã được phát hiện trong phiên bản hiện tại:
+
+1. Có đủ dữ liệu văn bản của 7 câu chuyện nhưng chỉ có
+   Cậu bé Tích Chu phát được âm thanh.
+
+2. Sáu câu chuyện còn lại chưa có đủ audio thực tế.
+
+3. Nhiều hình ảnh câu chuyện đang sử dụng icon, emoji,
+   hình minh họa thay thế hoặc đường dẫn chưa tồn tại.
+
+4. Một số câu chuyện, nội dung tương tác và hình ảnh trong
+   Hành trình của mình chưa đồng bộ.
+
+5. Có khả năng ghi nhận phương án đầu tiên khi trẻ chưa chọn.
+
+6. Một số bước rèn luyện thói quen đang tự chuyển sau khoảng
+   10 giây mà không chờ trẻ hoàn thành.
+
+7. Một số bước hoạt động dùng chung hình minh họa không phù hợp.
+
+8. Dữ liệu cũ trong localStorage, IndexedDB hoặc Service Worker
+   có thể khiến nội dung mới không hiển thị sau khi cập nhật.
+
+9. Một số nút nghe lại hoặc hướng dẫn có thể tham chiếu audio
+   chưa được tạo hoặc audio không khớp với nội dung.
+
+Hãy xác minh từng lỗi trên mã nguồn thực tế và xử lý tại nguyên nhân.
+
+Không chỉ thay đổi giao diện để che lỗi.
+
+==================================================
+PHẦN 2. NÂNG CẤP PODCAST – NGHE CHUYỆN CÙNG BUDDY
+==================================================
+
+2.1. NGUỒN DỮ LIỆU CHÍNH THỨC
+
+Google Sheet chứa nội dung câu chuyện:
+
+https://docs.google.com/spreadsheets/d/1-s45_s-axP1Yn_iRWa80qPCgIptAx0q4B42jG_Urpgw/edit
+
+Hãy đọc dữ liệu trong Google Sheet nếu có quyền truy cập.
+
+Đối chiếu với dữ liệu hiện có trong src/data/podcast.ts.
+
+Nếu không truy cập được Google Sheet, tiếp tục sử dụng đầy đủ
+nội dung 7 câu chuyện đang có trong mã nguồn hiện tại.
+
+Không tự sáng tác lại nội dung gốc của Google Sheet.
+Không rút gọn tùy ý.
+Không thay bằng nội dung demo.
+Không sử dụng Lorem Ipsum.
+Không bỏ mất các đoạn hội thoại.
+Không tự thay đổi bài học hoặc câu hỏi cuối truyện.
+
+Danh sách chính thức gồm:
+
+01. Cậu bé Tích Chu.
+02. Chuyện về chiếc rìu.
+03. Sư tử và chuột nhắt.
+04. Có công mài sắt, có ngày nên kim.
+05. Sói và bảy chú dê con.
+06. Câu chuyện bó đũa.
+07. Rùa và Thỏ.
+
+Giữ nguyên ID hiện có để tránh mất tiến trình.
+
+Phải có đầy đủ:
+
+- Tiêu đề.
+- Nhóm phẩm chất.
+- Mô tả ngắn.
+- Nội dung đầy đủ.
+- Các đoạn truyện.
+- Bài học.
+- Câu hỏi suy ngẫm.
+- Gợi ý phản hồi.
+- Tranh bìa.
+- Tranh hoạt cảnh.
+- Audio.
+- Trạng thái đã nghe.
+- Tiến trình nghe.
+
+==================================================
+2.2. THIẾT KẾ HÌNH ẢNH HOẠT CẢNH PODCAST
+==================================================
+
+Yêu cầu bắt buộc:
+
+Mỗi câu chuyện phải có bộ tranh minh họa riêng,
+tối thiểu 3 hoạt cảnh khác nhau.
+
+Tổng tối thiểu 21 tranh hoạt cảnh cho 7 câu chuyện.
+
+Nếu nội dung dài, ưu tiên 4–6 hoạt cảnh để thể hiện đầy đủ
+diễn biến và cảm xúc.
+
+Tranh hoạt cảnh là hình ảnh minh họa hoàn chỉnh gồm:
+
+- Nhân vật.
+- Bối cảnh.
+- Hành động.
+- Cảm xúc.
+- Không gian.
+- Ánh sáng.
+- Các chi tiết hỗ trợ kể chuyện.
+
+Không sử dụng icon hoặc emoji làm tranh minh họa chính.
+
+Không sử dụng một hình ảnh duy nhất cho toàn bộ câu chuyện.
+
+Không sử dụng hình ảnh stock ngẫu nhiên không liên quan.
+
+Không dùng SVG hình học đơn giản để giả lập tranh truyện.
+
+Không để placeholder hoặc đường dẫn ảnh không tồn tại.
+
+PHONG CÁCH HÌNH ẢNH THỐNG NHẤT:
+
+Premium children's storybook illustration.
+Soft cinematic lighting.
+Warm pastel colors.
+Hand-painted digital illustration.
+Gentle watercolor and gouache textures.
+Expressive child-friendly characters.
+Natural facial expressions.
+Rich environmental storytelling.
+Soft depth and dimensional composition.
+High-quality educational picture book.
+Emotionally warm and visually comforting.
+Consistent character design across scenes.
+No text, no typography, no watermark.
+No frightening imagery.
+No excessive visual effects.
+
+Ưu tiên tỷ lệ 16:9 cho hoạt cảnh.
+Tạo vùng an toàn để hiển thị trên mobile.
+Tối ưu định dạng WebP.
+Không làm méo nhân vật khi responsive.
+
+KỊCH BẢN HÌNH ẢNH TỪNG CÂU CHUYỆN:
+
+01. CẬU BÉ TÍCH CHU
+
+Cảnh 1:
+Tích Chu và người bà trong ngôi nhà nhỏ bên sườn đồi,
+bà chăm sóc cháu trong cuộc sống hằng ngày.
+
+Cảnh 2:
+Bà bị ốm, Tích Chu mải chơi, sau đó trở về và phát hiện
+bà đã biến thành chim.
+
+Cảnh 3:
+Tích Chu vượt qua khó khăn, mang nước về cho bà,
+hai bà cháu đoàn tụ trong hạnh phúc.
+
+02. CHUYỆN VỀ CHIẾC RÌU
+
+Cảnh 1:
+Người tiều phu nghèo đang đốn củi bên bờ suối,
+chiếc rìu sắt rơi xuống nước.
+
+Cảnh 2:
+Bụt xuất hiện, lần lượt đưa ra những chiếc rìu khác nhau,
+người tiều phu thành thật trả lời.
+
+Cảnh 3:
+Người tiều phu nhận lại chiếc rìu của mình
+và được ghi nhận vì lòng trung thực.
+
+03. SƯ TỬ VÀ CHUỘT NHẮT
+
+Cảnh 1:
+Chuột nhắt vô tình làm phiền sư tử đang ngủ.
+
+Cảnh 2:
+Sư tử tha cho chuột nhắt, sau đó gặp khó khăn
+khi mắc vào lưới.
+
+Cảnh 3:
+Chuột nhắt kiên trì cắn những sợi dây,
+giúp sư tử thoát ra an toàn.
+
+04. CÓ CÔNG MÀI SẮT, CÓ NGÀY NÊN KIM
+
+Cảnh 1:
+Cậu bé thiếu kiên nhẫn với việc học,
+bắt gặp bà cụ bên đường.
+
+Cảnh 2:
+Bà cụ chăm chú mài thanh sắt bên tảng đá.
+
+Cảnh 3:
+Cậu bé hiểu bài học về sự kiên trì
+và trở lại học tập chăm chỉ.
+
+05. SÓI VÀ BẢY CHÚ DÊ CON
+
+Cảnh 1:
+Dê mẹ căn dặn bảy chú dê con trước khi ra ngoài.
+
+Cảnh 2:
+Các chú dê con gặp tình huống với người lạ ngoài cửa.
+
+Cảnh 3:
+Dê mẹ trở về, các chú dê con được an toàn
+và hiểu bài học về sự cảnh giác.
+
+Không thể hiện hình ảnh bạo lực, máu me hoặc gây sợ hãi.
+
+06. CÂU CHUYỆN BÓ ĐŨA
+
+Cảnh 1:
+Các anh em trong gia đình xảy ra bất đồng.
+
+Cảnh 2:
+Người cha cho các con thử bẻ từng chiếc đũa
+và cả bó đũa.
+
+Cảnh 3:
+Các anh em hiểu được sức mạnh của sự đoàn kết
+và cùng nhau làm việc.
+
+07. RÙA VÀ THỎ
+
+Cảnh 1:
+Rùa và Thỏ bắt đầu cuộc đua trong khu rừng.
+
+Cảnh 2:
+Thỏ chủ quan nằm nghỉ dưới gốc cây,
+Rùa vẫn kiên trì tiến về phía trước.
+
+Cảnh 3:
+Rùa về đích trong sự cổ vũ của các bạn,
+Thỏ nhận ra bài học của mình.
+
+Các mô tả hình ảnh trên là định hướng.
+Luôn đối chiếu với nội dung truyện thực tế trước khi tạo ảnh.
+
+Nếu workspace có công cụ tạo hình ảnh, hãy sử dụng công cụ đó
+để tạo và lưu các file ảnh thực tế vào dự án.
+
+Nếu không có khả năng tạo ảnh thực tế, hãy sử dụng các tranh
+phù hợp đã tồn tại trong dự án, tạo danh mục các ảnh còn thiếu
+và báo cáo chính xác.
+
+Không được tuyên bố đã tạo ảnh nếu chỉ viết đường dẫn hoặc prompt.
+
+==================================================
+2.3. TRẢI NGHIỆM NGHE TRUYỆN
+==================================================
+
+Khi trẻ mở một câu chuyện:
+
+- Hiển thị tranh bìa đúng câu chuyện.
+- Hiển thị tiêu đề.
+- Hiển thị nút phát rõ ràng.
+- Khi nhấn phát, bắt đầu giọng đọc Buddy.
+- Tranh hoạt cảnh thay đổi theo diễn biến câu chuyện.
+- Hiển thị đoạn nội dung tương ứng.
+- Có thanh tiến trình.
+- Có thời gian hiện tại và tổng thời lượng thực tế.
+- Có Play/Pause.
+- Có nghe lại.
+- Có tua tới hoặc tua lui.
+- Có điều hướng về thư viện.
+- Có khả năng tiếp tục nghe từ vị trí trước đó.
+
+Khi chuyển cảnh sử dụng hiệu ứng nhẹ nhàng:
+
+- Crossfade 400–700ms.
+- Chuyển động zoom rất nhẹ nếu phù hợp.
+- Không rung lắc.
+- Không chuyển cảnh đột ngột.
+- Tôn trọng prefers-reduced-motion.
+
+Đồng bộ tranh với audio bằng dữ liệu thời gian thực tế
+của từng đoạn đọc hoặc từng audio segment.
+
+Không chia đều thời lượng một cách máy móc nếu độ dài
+các đoạn truyện khác nhau.
+
+Khi kết thúc câu chuyện:
+
+1. Buddy đưa ra lời kết nhẹ nhàng.
+2. Hiển thị bài học.
+3. Hiển thị câu hỏi suy ngẫm.
+4. Trẻ được lựa chọn phản hồi hoặc chia sẻ.
+5. Gợi ý một hành động nhỏ liên quan đến phẩm chất.
+6. Cho phép quay lại thư viện hoặc nghe tiếp.
+
+Không tự động ghi nhận trẻ đã hoàn thành khi chỉ vừa mở truyện.
+
+==================================================
+2.4. XỬ LÝ KHI AUDIO CHƯA SẴN SÀNG
+==================================================
+
+Khi audio chưa tồn tại hoặc tải thất bại:
+
+- Không để màn hình trống.
+- Không loading vô hạn.
+- Không sử dụng giọng đọc mặc định của trình duyệt.
+- Không tự động chuyển sang giọng khác.
+- Không hiển thị thông báo lỗi kỹ thuật cho trẻ.
+- Không phát nhầm audio của câu chuyện khác.
+
+Chuyển sang chế độ đọc truyện tranh có đầy đủ nội dung.
+
+Cho phép:
+
+- Xem tranh.
+- Đọc từng đoạn.
+- Chuyển trang.
+- Quay lại đoạn trước.
+- Thử tải lại âm thanh.
+- Hoàn thành câu chuyện bằng việc đọc.
+- Trả lời câu hỏi cuối truyện.
+
+Phân biệt rõ trạng thái nghe và đọc trong hệ thống dữ liệu.
+
+==================================================
+PHẦN 3. HÀNH TRÌNH CỦA MÌNH
+RÈN LUYỆN PHẨM CHẤT
+==================================================
+
+Mục tiêu giáo dục:
+
+Giúp trẻ nhận diện, thấu hiểu, lựa chọn, thực hành
+và dần hình thành những phẩm chất tích cực trong cuộc sống.
+
+Đối tượng chính là trẻ em 5–12 tuổi.
+
+Ngôn ngữ cần gần gũi, dễ hiểu, tích cực và có cảm xúc.
+
+Không sử dụng cách giảng đạo lý dài dòng.
+Không phán xét.
+Không gây cảm giác tội lỗi.
+Không so sánh trẻ với bạn khác.
+
+Giữ nguyên 8 phẩm chất:
+
+01. Lòng biết ơn.
+02. Trung thực.
+03. Dũng cảm.
+04. Chia sẻ.
+05. Trách nhiệm.
+06. Kiên trì.
+07. Nhân ái.
+08. Tự lập.
+
+Mỗi phẩm chất có 4 bước:
+
+BƯỚC 1. KHÁM PHÁ
+Một câu chuyện tình huống ngắn gắn với đời sống của trẻ.
+
+BƯỚC 2. HIỂU
+Một câu hỏi tình huống và 3 phương án lựa chọn.
+
+BƯỚC 3. THỰC HÀNH
+Một nhiệm vụ cụ thể mà trẻ có thể thực hiện trong ngày.
+
+BƯỚC 4. CHIA SẺ
+Trẻ chia sẻ việc mình đã làm, cảm xúc hoặc khó khăn gặp phải.
+
+Tổng cộng 8 phẩm chất và 32 bước trải nghiệm.
+
+Mỗi phẩm chất phải có tối thiểu một tranh hoạt cảnh chính riêng.
+
+Ưu tiên bổ sung tranh riêng cho từng bước khi có điều kiện.
+
+Không sử dụng icon trái tim, huy chương, ngôi sao hoặc emoji
+thay thế hình ảnh hoạt cảnh chính.
+
+==================================================
+3.1. LÒNG BIẾT ƠN
+==================================================
+
+Tên câu chuyện: Bữa cơm còn nóng.
+
+Nội dung:
+
+Linh về nhà, thấy bà vẫn ngồi chờ bên mâm cơm.
+Mẹ vừa xới cơm cho Linh, vừa xoa cổ tay mỏi.
+
+Linh định ăn ngay, rồi dừng lại.
+
+Em mời bà ăn cơm, kéo ghế cho bà và nói:
+
+“Con cảm ơn mẹ đã nấu cơm cho con.”
+
+Mẹ mỉm cười. Linh nhận ra có rất nhiều điều nhỏ bé
+mà người thân vẫn âm thầm làm cho mình mỗi ngày.
+
+Câu hỏi:
+
+Nếu là Linh, bạn muốn làm gì để bà và mẹ cảm thấy vui?
+
+Tạo 3 lựa chọn tự nhiên, có phản hồi riêng cho từng lựa chọn.
+
+Nhiệm vụ:
+
+Hôm nay, hãy cảm ơn một người đã giúp đỡ bạn
+và thử làm một việc nhỏ để giúp lại người ấy.
+
+Chia sẻ:
+
+Bạn đã cảm ơn ai? Người ấy cảm thấy thế nào?
+
+Hình ảnh:
+
+Một gia đình Việt Nam trong căn bếp ấm áp.
+Bé gái lễ phép bên bà và mẹ trong bữa cơm.
+Gương mặt gần gũi, thể hiện sự quan tâm và biết ơn.
+
+==================================================
+3.2. TRUNG THỰC
+==================================================
+
+Tên câu chuyện: Vệt nước trên bàn.
+
+Nội dung:
+
+Khi với lấy cây bút, An vô tình làm đổ cốc nước.
+Nước bắt đầu chảy về phía những cuốn sách.
+
+Mẹ bước vào.
+
+An định nói rằng chiếc cốc tự đổ,
+nhưng em dừng lại rồi nói:
+
+“Con làm đổ nước ạ. Con sẽ lau ngay.”
+
+Mẹ đưa cho An một chiếc khăn.
+Hai mẹ con cùng lau bàn và cứu những cuốn sách.
+
+Câu hỏi:
+
+Nếu vô tình làm hỏng hoặc làm đổ một món đồ,
+bạn sẽ làm gì?
+
+Nhiệm vụ:
+
+Hôm nay, nếu có điều gì chưa làm đúng,
+hãy thử nói thật và tìm cách sửa lại.
+
+Chia sẻ:
+
+Khi nói thật, bạn cảm thấy thế nào?
+
+Hình ảnh:
+
+Bé trai bên bàn học, cốc nước bị đổ,
+khăn mềm, sách vở và người mẹ nhẹ nhàng hỗ trợ.
+
+==================================================
+3.3. DŨNG CẢM
+==================================================
+
+Tên câu chuyện: Viên đá đầu tiên.
+
+Nội dung:
+
+Trong công viên, Na nhìn con đường lát những viên đá thấp.
+
+Na muốn bước qua nhưng lại lo mình sẽ bước hụt.
+
+Em nhờ bố đứng cạnh, thử đặt một chân lên viên đá đầu tiên.
+
+Rồi Na bước thêm một bước nữa.
+
+Khi sang đến bên kia, Na mỉm cười.
+Em vẫn từng thấy lo, nhưng đã biết thử từng chút một
+và nhờ người lớn hỗ trợ khi cần.
+
+Câu hỏi:
+
+Khi muốn thử một điều mới nhưng còn lo lắng,
+bạn có thể làm gì?
+
+Nhiệm vụ:
+
+Chọn một việc an toàn mà bạn vẫn còn hơi ngại.
+Thử thực hiện bước nhỏ đầu tiên với sự hỗ trợ phù hợp.
+
+Chia sẻ:
+
+Điều gì đã giúp bạn tự tin hơn?
+
+Hình ảnh:
+
+Bé gái đang thử bước trên lối đá thấp trong công viên,
+người bố đứng cạnh động viên.
+
+==================================================
+3.4. CHIA SẺ
+==================================================
+
+Tên câu chuyện: Một hộp màu, hai bức tranh.
+
+Nội dung:
+
+Vy và Nam cùng muốn tô bầu trời,
+nhưng trong hộp chỉ còn một cây bút màu xanh.
+
+Vy muốn tô hết bức tranh của mình trước.
+
+Thấy Nam đang ngồi chờ, Vy nghĩ một lúc rồi nói:
+
+“Chúng mình thay nhau tô nhé!”
+
+Trong khi Nam tô bầu trời, Vy chuyển sang tô những bông hoa.
+
+Chẳng bao lâu, cả hai bức tranh đều đầy màu sắc.
+
+Câu hỏi:
+
+Khi hai bạn cùng muốn sử dụng một món đồ,
+bạn sẽ làm gì?
+
+Nhiệm vụ:
+
+Thử chia sẻ hoặc thay phiên sử dụng một món đồ
+với người khác khi cả hai đều đồng ý.
+
+Chia sẻ:
+
+Bạn cảm thấy thế nào khi cùng chia sẻ với người khác?
+
+Hình ảnh:
+
+Hai bạn nhỏ ngồi cạnh nhau bên bàn vẽ,
+một hộp màu và hai bức tranh, vui vẻ hợp tác.
+
+==================================================
+3.5. TRÁCH NHIỆM
+==================================================
+
+Tên câu chuyện: Lời hẹn với hướng dương.
+
+Nội dung:
+
+Minh nhận nhiệm vụ chăm sóc một chậu hướng dương
+bên cửa sổ.
+
+Đến giờ chơi, Minh chợt nhớ lời hẹn của mình.
+
+Em kiểm tra đất trong chậu và thấy đất đã khô.
+
+Minh lấy bình nước, tưới vừa đủ rồi cất bình đúng chỗ.
+
+Sau đó, em mới vui vẻ chạy ra chơi cùng các bạn.
+
+Câu hỏi:
+
+Khi đã nhận một nhiệm vụ nhưng lại muốn đi chơi,
+bạn sẽ làm gì?
+
+Nhiệm vụ:
+
+Chọn một công việc bạn đã nhận và cố gắng hoàn thành
+trước thời gian đã hẹn.
+
+Chia sẻ:
+
+Bạn đã hoàn thành nhiệm vụ nào hôm nay?
+
+Hình ảnh:
+
+Bé trai chăm sóc chậu hướng dương bên cửa sổ,
+ánh nắng buổi sáng, bình tưới nước nhỏ.
+
+==================================================
+3.6. KIÊN TRÌ
+==================================================
+
+Tên câu chuyện: Tòa tháp nghiêng.
+
+Nội dung:
+
+Bông vừa đặt khối gỗ cuối cùng thì tòa tháp đổ xuống.
+
+Lần thứ hai, tòa tháp vẫn bị nghiêng.
+
+Bông hơi buồn nhưng em ngồi xuống quan sát.
+
+Em phát hiện một khối gỗ nhỏ nằm dưới đáy.
+
+Bông đổi vị trí các khối gỗ,
+đặt những khối lớn hơn ở phía dưới rồi thử lại.
+
+Lần này, tòa tháp đứng vững.
+
+Câu hỏi:
+
+Khi đã thử nhiều lần mà vẫn chưa thành công,
+bạn có thể làm gì tiếp theo?
+
+Nhiệm vụ:
+
+Chọn một việc bạn chưa làm được.
+Thử lại bằng một cách khác hoặc nhờ người khác gợi ý.
+
+Chia sẻ:
+
+Bạn đã thay đổi điều gì trong lần thử tiếp theo?
+
+Hình ảnh:
+
+Bé gái tập trung xây lại tòa tháp bằng các khối gỗ,
+có những khối gỗ đang nằm bên cạnh.
+
+==================================================
+3.7. NHÂN ÁI
+==================================================
+
+Tên câu chuyện: Đi chung dưới một chiếc ô.
+
+Nội dung:
+
+Trời vừa đổ mưa, Mai nhìn thấy một bà cụ
+đang đứng bên đường với giỏ trái cây.
+
+Mai đang đi cùng mẹ.
+
+Em hỏi bà:
+
+“Bà có muốn đi chung ô với cháu không ạ?”
+
+Bà mỉm cười và gật đầu.
+
+Mai và mẹ cùng che ô cho bà đến nơi có mái hiên.
+
+Câu hỏi:
+
+Khi thấy một người đang cần giúp đỡ,
+bạn có thể làm gì?
+
+Nhiệm vụ:
+
+Quan sát những người xung quanh và thực hiện
+một việc tốt phù hợp, an toàn trong khả năng của mình.
+
+Chia sẻ:
+
+Bạn đã giúp ai và người ấy phản ứng thế nào?
+
+Hình ảnh:
+
+Bé gái và mẹ che ô cho bà cụ cầm giỏ trái cây
+trên con đường nhỏ trong cơn mưa nhẹ.
+
+==================================================
+3.8. TỰ LẬP
+==================================================
+
+Tên câu chuyện: Đôi giày buổi sáng.
+
+Nội dung:
+
+Buổi sáng, Bin tự mang giày để chuẩn bị đi học.
+
+Một bên dây giày bị rối.
+
+Bin thử gỡ nhưng chưa được,
+em nhờ mẹ chỉ cho cách tìm đầu dây.
+
+Sau khi mẹ hướng dẫn,
+Bin tự kéo hai đầu dây và thử buộc lại.
+
+Cuối cùng, em tự hoàn thành đôi giày của mình.
+
+Câu hỏi:
+
+Khi gặp một việc chưa biết làm,
+bạn sẽ bắt đầu như thế nào?
+
+Nhiệm vụ:
+
+Hôm nay, hãy tự thực hiện một việc phù hợp với khả năng
+mà thường ngày người lớn vẫn làm giúp bạn.
+
+Chia sẻ:
+
+Việc nào bạn đã có thể tự làm tốt hơn?
+
+Hình ảnh:
+
+Bé trai ngồi trên ghế thấp gần cửa nhà,
+tập trung buộc dây giày trước khi đi học.
+
+==================================================
+3.9. LOGIC TƯƠNG TÁC PHẨM CHẤT
+==================================================
+
+Mỗi tình huống trong bước Hiểu phải có:
+
+- 3 phương án cụ thể.
+- Phản hồi riêng cho từng phương án.
+- Ít nhất một phương án tích cực.
+- Những phương án còn lại có tính thực tế.
+- Cho phép nhiều lựa chọn hợp lý khi phù hợp.
+- Không mặc định phương án A luôn đúng.
+- Không sử dụng phương án sai quá vô lý.
+
+Nếu trẻ lựa chọn chưa phù hợp:
+
+Buddy nhẹ nhàng gợi mở để trẻ suy nghĩ thêm.
+
+Ví dụ:
+
+“Bạn thử nghĩ xem, lúc ấy người bạn bên cạnh
+có thể cảm thấy thế nào nhỉ?”
+
+Không sử dụng:
+
+“Bạn sai rồi!”
+“Bạn không ngoan!”
+“Bạn phải làm thế này!”
+
+Yêu cầu kỹ thuật:
+
+- selectedChoice khởi tạo là null.
+- Không tự động lưu lựa chọn đầu tiên.
+- Chỉ lưu khi trẻ thực sự tương tác.
+- Không dùng selectedChoice || 0.
+- Không tự hoàn thành nhiệm vụ thực hành.
+- Cho phép trẻ chọn “Mình sẽ thử sau”.
+- Cho phép quay lại bước trước.
+- Không cộng sao trùng lặp.
+- Không mất tiến trình khi đóng popup.
+- Không hiển thị dữ liệu hoàn thành mẫu cho người dùng mới.
+- Nội dung bài học phải khớp với hình và lời đọc.
+- Không cắt mất nội dung vì giới hạn ký tự.
+- Cho phép cuộn khi nội dung dài trên điện thoại.
+
+==================================================
+PHẦN 4. HOẠT ĐỘNG
+RÈN LUYỆN THÓI QUEN HẰNG NGÀY
+==================================================
+
+Kiểm tra, sửa và hoàn thiện toàn bộ 5 thói quen hiện tại.
+
+Mỗi bước chỉ hướng dẫn một nhóm hành động rõ ràng.
+
+Mỗi bước phải có:
+
+- ID riêng.
+- Tên bước.
+- Mô tả ngắn.
+- Hình minh họa đúng hành động.
+- Lời hướng dẫn Buddy.
+- Lời hướng dẫn chi tiết khi trẻ chưa hiểu.
+- Trạng thái hoàn thành.
+- Điều hướng bước trước và bước tiếp theo.
+
+==================================================
+4.1. CHUẨN BỊ CẶP SÁCH
+==================================================
+
+Bước 1. Xem thời khóa biểu ngày mai.
+Hình ảnh bé đang xem thời khóa biểu.
+
+Bước 2. Chuẩn bị sách giáo khoa.
+Hình ảnh bé lựa chọn sách theo môn học.
+
+Bước 3. Chuẩn bị vở học.
+Hình ảnh bé sắp xếp các quyển vở cần thiết.
+
+Bước 4. Kiểm tra hộp bút và đồ dùng học tập.
+Hình ảnh bé kiểm tra bút, thước, tẩy và hộp bút.
+
+Bước 5. Xếp đồ vào cặp và kiểm tra lần cuối.
+Hình ảnh bé sắp xếp cặp gọn gàng và đóng khóa.
+
+==================================================
+4.2. DỌN GÓC HỌC TẬP
+==================================================
+
+Bước 1. Thu gom và phân loại sách vở.
+Hình ảnh bé gom sách vở trên bàn.
+
+Bước 2. Cất sách và đồ dùng đúng vị trí.
+Hình ảnh bé xếp sách lên giá và cất bút vào hộp.
+
+Bước 3. Lau sạch mặt bàn và kiểm tra lại.
+Hình ảnh bé sử dụng khăn mềm lau bàn học.
+
+==================================================
+4.3. CẤT ĐỒ CHƠI GỌN GÀNG
+==================================================
+
+Bước 1. Thu gom đồ chơi sau khi chơi.
+Hình ảnh bé nhặt đồ chơi đang nằm trên sàn.
+
+Bước 2. Phân loại đồ chơi.
+Hình ảnh bé phân loại khối lắp ráp, xe và thú bông.
+
+Bước 3. Cất đồ chơi đúng nơi quy định.
+Hình ảnh bé đặt hộp đồ chơi và thú bông lên kệ.
+
+==================================================
+4.4. RỬA TAY SẠCH SẼ
+==================================================
+
+Bước 1. Làm ướt tay và lấy xà phòng.
+Hình ảnh bé đứng bên bồn rửa tay.
+
+Bước 2. Xoa xà phòng và chà rửa các vùng của bàn tay.
+Hình ảnh bé rửa lòng bàn tay, mu bàn tay và kẽ ngón tay.
+
+Có thể bổ sung bộ đếm hỗ trợ 20 giây.
+Bộ đếm chỉ có tác dụng hướng dẫn.
+Không tự động xác nhận hoàn thành khi hết giờ.
+
+Bước 3. Xả sạch, khóa vòi nước và lau khô tay.
+Hình ảnh bé lau tay bằng khăn sạch.
+
+==================================================
+4.5. CHUẨN BỊ ĐỒ DÙNG NGÀY MAI
+==================================================
+
+Bước 1. Chọn quần áo phù hợp cho ngày mai.
+Hình ảnh bé chọn đồng phục hoặc quần áo.
+
+Bước 2. Chuẩn bị các vật dụng cá nhân.
+Hình ảnh bé kiểm tra bình nước, mũ và vật dụng cần thiết.
+
+Bước 3. Đặt mọi thứ vào vị trí dễ lấy.
+Hình ảnh quần áo và vật dụng được sắp xếp gọn gàng
+để sẵn sàng cho buổi sáng.
+
+==================================================
+4.6. LOGIC HOẠT ĐỘNG BẮT BUỘC
+==================================================
+
+Tổng cộng 5 thói quen và 17 bước hướng dẫn.
+
+Mỗi bước sử dụng hình ảnh hoạt cảnh riêng tương ứng.
+
+Loại bỏ hoàn toàn cơ chế tự động chuyển bước sau 10 giây
+hoặc sau khi audio kết thúc.
+
+Không sử dụng setTimeout hoặc setInterval để tự động
+đánh dấu hoàn thành nhiệm vụ.
+
+Nguyên tắc:
+
+Buddy hướng dẫn.
+Trẻ thực hiện.
+Trẻ xác nhận.
+Buddy ghi nhận.
+Buddy chuyển sang bước tiếp theo.
+
+Giao diện mỗi bước bao gồm:
+
+- Tên hoạt động.
+- Thanh tiến trình.
+- Số bước hiện tại trên tổng số bước.
+- Tranh hoạt cảnh.
+- Tên hành động.
+- Lời hướng dẫn ngắn.
+- Nút Nghe lại.
+- Nút Mình chưa hiểu.
+- Nút Bước trước.
+- Nút Xong bước này – Tiếp theo.
+
+Khi nhấn “Mình chưa hiểu”:
+
+- Hiển thị cách hướng dẫn cụ thể hơn.
+- Chia hành động thành các thao tác nhỏ.
+- Phát lời hướng dẫn chi tiết nếu có audio tương ứng.
+- Không chuyển sang bước tiếp theo.
+- Không phát lặp lại nguyên văn lời hướng dẫn trước đó
+  nếu trẻ đã báo chưa hiểu.
+
+Khi nhấn “Xong bước này”:
+
+- Lưu đúng stepId.
+- Ghi nhận hoàn thành.
+- Cập nhật thanh tiến trình.
+- Chuyển sang bước tiếp theo.
+- Dừng audio cũ.
+- Hiển thị tranh mới.
+- Phát hướng dẫn mới nếu được phép.
+
+Sau bước cuối:
+
+- Hiển thị lời chúc mừng phù hợp với hoạt động.
+- Ghi nhận hoàn thành.
+- Cộng sao đúng quy tắc hiện tại.
+- Chỉ cộng sao một lần cho cùng lượt hoàn thành.
+- Cho phép quay về trang chủ hoặc chọn hoạt động khác.
+
+Khi trẻ thoát giữa chừng:
+
+- Lưu tiến trình.
+- Cho phép tiếp tục từ bước đang thực hiện.
+- Không bắt trẻ làm lại toàn bộ.
+- Không tự động đánh dấu hoàn thành.
+
+==================================================
+PHẦN 5. HỆ THỐNG GIỌNG NÓI THƯƠNG HIỆU BUDDY
+==================================================
+
+5.1. BUDDY BRAND VOICE IDENTITY
+
+Toàn bộ ứng dụng chỉ sử dụng một giọng duy nhất:
+
+VOICE NAME: Leda
+LANGUAGE: Vietnamese
+ACCENT TARGET: Standard Northern Vietnamese – Hanoi
+VOICE IDENTITY: Buddy
+VOICE VERSION: leda-v1.0
+
+Giữ nguyên cấu hình thương hiệu đã tồn tại trong dự án
+nếu tương thích với những yêu cầu trên.
+
+Không sử dụng:
+
+- Nhiều giọng nhân vật khác nhau.
+- Giọng nam xen kẽ.
+- Giọng đọc mặc định của trình duyệt.
+- Giọng đọc hệ điều hành.
+- Web Speech API làm phương án thay thế.
+- Giọng robot máy móc.
+- Giọng quảng cáo.
+- Giọng đọc bản tin.
+- Giọng quá hoạt náo.
+- Giọng trẻ con giả tạo.
+
+Tính cách giọng nói:
+
+- Ấm áp.
+- Dịu dàng.
+- Trong sáng.
+- Tích cực.
+- Gần gũi.
+- Kiên nhẫn.
+- Có cảm xúc tự nhiên.
+- Tôn trọng trẻ.
+- Đồng hành cùng trẻ.
+- Rõ âm, rõ chữ.
+- Hạn chế âm sắc địa phương.
+
+Mục tiêu phát âm là tiếng Việt phổ thông miền Bắc.
+
+Phải nghe duyệt audio thực tế trước khi xác nhận đạt chuẩn.
+Không giả định việc chọn Leda đảm bảo tuyệt đối giọng Hà Nội.
+
+==================================================
+5.2. ĐIỀU CHỈNH NGỮ ĐIỆU THEO NGỮ CẢNH
+==================================================
+
+Giữ nguyên danh tính giọng Leda trong mọi ngữ cảnh.
+
+Lời chào:
+Tươi sáng, thân thiện, vui nhẹ, tạo cảm giác được chào đón.
+
+Hướng dẫn hoạt động:
+Rõ ràng, chậm vừa phải, nhấn vào động từ hành động,
+ngắt nghỉ sau từng yêu cầu.
+
+Hướng dẫn khi trẻ chưa hiểu:
+Chậm hơn, kiên nhẫn hơn, giải thích từng việc nhỏ.
+
+Kể chuyện:
+Ấm áp, giàu cảm xúc, có nhịp kể tự nhiên,
+thay đổi ngữ điệu nhẹ theo tình huống.
+Không thay đổi danh tính giọng giữa các nhân vật.
+
+Đặt câu hỏi:
+Tò mò, nhẹ nhàng, nâng giọng tự nhiên cuối câu hỏi,
+có khoảng nghỉ để trẻ suy nghĩ.
+
+Khuyến khích:
+Ấm áp, chân thành, tập trung ghi nhận sự cố gắng.
+
+Chúc mừng:
+Vui tươi hơn bình thường nhưng không hét hoặc quá phấn khích.
+
+Chia sẻ cuối ngày:
+Êm dịu, chậm hơn, mang cảm giác an toàn.
+
+Khoảng nghỉ định hướng khi tạo audio:
+
+- Giữa các cụm ý: 200–350ms.
+- Kết thúc câu: 400–650ms.
+- Chuyển đoạn truyện: 700–1000ms.
+- Trước câu hỏi suy ngẫm: 800–1200ms.
+
+Đây là hướng dẫn biểu cảm.
+Chỉ sử dụng các tham số được API hoặc công cụ tạo audio
+thực tế hỗ trợ.
+
+Không truyền tham số không tồn tại vào Gemini TTS.
+
+==================================================
+5.3. KIẾN TRÚC ÂM THANH
+==================================================
+
+Hiện tại dự án chưa thương mại hóa.
+Chưa kích hoạt Firebase Blaze.
+Không yêu cầu GitHub.
+Không yêu cầu Firebase Cloud Functions.
+Không bắt buộc Firebase Storage.
+Không bổ sung dịch vụ trả phí ngoài phạm vi hiện tại.
+
+Sử dụng kiến trúc:
+
+PRE-GENERATED LEDA AUDIO
++
+FIREBASE HOSTING
++
+INDEXEDDB LOCAL CACHE
++
+CONTENT VERSIONING
+
+Nguyên tắc:
+
+1. Audio được tạo trước khi phát hành nội dung.
+
+2. Chỉ tạo lại audio khi nội dung hoặc cấu hình giọng thay đổi.
+
+3. Audio được lưu dưới dạng tài nguyên tĩnh trong dự án.
+
+4. Khi phát hành, Firebase Hosting phân phối audio.
+
+5. Người dùng mở ứng dụng lần đầu sẽ tải audio cần thiết.
+
+6. Audio đã tải được lưu trong IndexedDB trên thiết bị.
+
+7. Lần nghe sau ưu tiên sử dụng cache hợp lệ.
+
+8. Khi nội dung thay đổi, chỉ tải lại các audio liên quan.
+
+9. Không gọi Gemini TTS trực tiếp từ trình duyệt của trẻ.
+
+10. Không đưa API key vào frontend, public directory
+    hoặc bundle JavaScript.
+
+11. Không tự động tạo âm thanh mỗi khi người dùng truy cập.
+
+12. Không phụ thuộc vào số lượng người dùng đồng thời
+    để tạo lại cùng một lời thoại.
+
+Tôn trọng giới hạn dung lượng và băng thông của Firebase Spark.
+Không tuyên bố hệ thống có dung lượng hoặc lưu lượng vô hạn.
+
+==================================================
+5.4. TẠO VÀ KIỂM TRA AUDIO THỰC TẾ
+==================================================
+
+Kiểm tra audio catalog hiện tại và bổ sung đầy đủ lời thoại cho:
+
+- Trang chủ.
+- Lời chào.
+- Điều hướng.
+- Lời giới thiệu.
+- 7 câu chuyện Podcast.
+- Bài học sau truyện.
+- Câu hỏi cuối truyện.
+- 8 phẩm chất.
+- 32 bước trải nghiệm phẩm chất.
+- 17 bước rèn luyện thói quen.
+- Lời hướng dẫn chi tiết.
+- Lời động viên.
+- Lời chúc mừng.
+- Lời phản hồi.
+- Trạng thái chưa hoàn thành.
+- Phần thưởng.
+
+Ưu tiên tạo audio còn thiếu theo thứ tự:
+
+P0. Sáu câu chuyện Podcast chưa có bản thu.
+P1. Giọng hướng dẫn 17 bước thói quen.
+P2. Giọng dẫn 32 bước phẩm chất.
+P3. Lời phản hồi, động viên và các lời dẫn còn thiếu.
+
+Kiểm tra các script audio hiện có.
+
+Nếu môi trường có quyền truy cập dịch vụ tạo Leda phù hợp
+và thông tin xác thực hợp lệ, hãy thực hiện tạo audio thực tế
+trong môi trường phát triển được phép.
+
+Phải tuân thủ điều kiện sử dụng của nhà cung cấp
+đối với ứng dụng dành cho trẻ em.
+
+Không tự ý kích hoạt thanh toán.
+Không tự ý nâng cấp Firebase Blaze.
+Không sử dụng API key không được cấp quyền.
+
+Nếu môi trường không cho phép tạo audio thực tế:
+
+- Hoàn thiện script tạo hoặc nhập audio.
+- Tạo đầy đủ danh sách kịch bản lời đọc.
+- Tạo danh sách audio còn thiếu.
+- Cung cấp cơ chế import bản thu Leda.
+- Giữ ứng dụng hoạt động bằng chế độ đọc văn bản.
+- Báo cáo chính xác giới hạn còn tồn tại.
+
+Tuyệt đối không:
+
+- Tạo file audio rỗng.
+- Tạo WAV giả.
+- Dùng âm thanh im lặng thay thế.
+- Dùng audio Tích Chu cho truyện khác.
+- Dùng lời chào chung thay cho hướng dẫn cụ thể.
+- Khai báo audio tồn tại trong manifest khi file chưa có.
+- Khẳng định hoàn thành audio khi chưa kiểm tra file thực tế.
+
+==================================================
+5.5. AUDIO MANIFEST VÀ QUẢN LÝ CACHE
+==================================================
+
+Mỗi audio asset cần quản lý tối thiểu:
+
+- id.
+- voiceId.
+- voiceVersion.
+- contentHash.
+- contentVersion.
+- context.
+- fileUrl.
+- duration.
+- mimeType.
+- textNormalized.
+- status.
+- reviewStatus.
+
+Sử dụng contentHash để xác định nội dung thay đổi.
+
+Cache key phải phân biệt được:
+
+voiceId + voiceVersion + contentHash + context
+
+Ưu tiên phát:
+
+1. Audio đang có trong bộ nhớ hợp lệ.
+2. IndexedDB cache hợp lệ.
+3. Audio tĩnh từ Firebase Hosting.
+4. Chế độ hiển thị văn bản và thử lại.
+
+Kiểm tra:
+
+- File HTTP 404.
+- File HTTP 403.
+- File trả về HTML thay vì âm thanh.
+- File âm thanh bị hỏng.
+- File âm thanh có dung lượng bằng 0.
+- File âm thanh không giải mã được.
+- Sai contentHash.
+- Sai voiceVersion.
+- Mất kết nối mạng.
+- IndexedDB không khả dụng.
+- Safari và iOS chặn autoplay.
+- Nhiều lần nhấn nút phát liên tiếp.
+- Hai audio phát chồng lên nhau.
+- Chuyển tab khi đang phát audio.
+- Đóng popup khi audio đang chạy.
+
+Chỉ cho phép một luồng lời thoại Buddy hoạt động tại một thời điểm.
+
+Không phát âm thanh cũ sau khi người dùng đã chuyển màn hình.
+
+==================================================
+PHẦN 6. CẬP NHẬT DỮ LIỆU CHO NGƯỜI DÙNG CŨ
+==================================================
+
+Đây là yêu cầu đặc biệt quan trọng.
+
+Không chỉ sửa seedData.ts rồi kết thúc.
+
+Kiểm tra dữ liệu thực tế được đọc từ đâu:
+
+- Seed data.
+- LocalStorage.
+- IndexedDB.
+- Service Worker.
+- Firebase.
+- State management.
+- Các lớp repository hoặc service hiện có.
+
+Bổ sung content version migration.
+
+Khi ứng dụng cập nhật:
+
+- Tự động cập nhật nội dung 7 câu chuyện.
+- Tự động cập nhật 8 phẩm chất.
+- Tự động cập nhật 17 bước thói quen.
+- Tự động cập nhật đường dẫn hình ảnh.
+- Tự động cập nhật audio manifest.
+- Làm mới đúng cache đã lỗi thời.
+
+Giữ nguyên:
+
+- Hồ sơ trẻ.
+- Tên trẻ.
+- Avatar.
+- Dữ liệu ba mẹ.
+- Sao đã tích lũy.
+- Phần thưởng.
+- Lịch sử hoạt động thực tế.
+- Tiến trình hợp lệ.
+- Các thiết lập cá nhân.
+- Nội dung tùy chỉnh do ba mẹ tạo.
+
+Dữ liệu nội dung mặc định mới phải được cập nhật theo ID ổn định.
+
+Tách riêng dữ liệu nội dung và dữ liệu tiến trình cá nhân.
+
+Không ghi đè toàn bộ đối tượng dữ liệu người dùng
+bằng seed data mới.
+
+Không yêu cầu người dùng xóa cache thủ công
+để nhìn thấy phiên bản nội dung mới.
+
+Không thực hiện localStorage.clear().
+
+Không xóa toàn bộ IndexedDB.
+
+Chỉ loại bỏ các cache đã lỗi thời hoặc không hợp lệ.
+
+==================================================
+PHẦN 7. QUY CHUẨN UI/UX
+==================================================
+
+Giữ nguyên ngôn ngữ thiết kế Buddy hiện tại.
+
+Ưu tiên trải nghiệm mobile-first.
+
+- Không làm giao diện trở nên dày đặc.
+- Không thêm quá nhiều nút.
+- Không tạo thanh cuộn ngang ngoài ý muốn.
+- Không để nội dung bị che bởi thanh điều hướng dưới.
+- Không để nút tiếp tục nằm ngoài màn hình không thể cuộn tới.
+- Không để hình ảnh bị méo.
+- Không để chữ bị cắt mất nội dung.
+- Không để popup vượt quá chiều cao màn hình.
+- Đảm bảo vùng chạm tối thiểu phù hợp với trẻ.
+- Ưu tiên nút hành động chính rõ ràng.
+- Hỗ trợ safe area trên iPhone.
+- Đảm bảo hoạt động tốt với màn hình nhỏ từ 360px.
+
+Icon chỉ sử dụng cho:
+
+- Điều hướng.
+- Trạng thái.
+- Điều khiển.
+- Hành động phụ trợ.
+
+Tranh minh họa là thành phần chính trong khu vực kể chuyện,
+phẩm chất và hướng dẫn hoạt động.
+
+==================================================
+PHẦN 8. KIỂM THỬ BẮT BUỘC
+==================================================
+
+Sau khi sửa code, hãy thực hiện kiểm thử thực tế.
+
+A. PODCAST
+
+- Mở đủ 7 câu chuyện.
+- Kiểm tra đúng tiêu đề từng truyện.
+- Kiểm tra đầy đủ nội dung.
+- Kiểm tra hình ảnh từng cảnh.
+- Kiểm tra chuyển cảnh.
+- Kiểm tra Play/Pause.
+- Kiểm tra nghe lại.
+- Kiểm tra tua.
+- Kiểm tra nội dung khi thiếu audio.
+- Kiểm tra câu hỏi cuối truyện.
+- Kiểm tra không phát nhầm audio.
+
+B. PHẨM CHẤT
+
+- Mở đủ 8 phẩm chất.
+- Kiểm tra đủ 32 bước.
+- Kiểm tra hình ảnh khớp với tình huống.
+- Kiểm tra tất cả phương án lựa chọn.
+- Kiểm tra khi chưa lựa chọn.
+- Kiểm tra phản hồi của Buddy.
+- Kiểm tra nhiệm vụ thực hành.
+- Kiểm tra lưu tiến trình.
+- Kiểm tra không cộng sao trùng.
+
+C. THÓI QUEN
+
+- Kiểm tra đủ 5 thói quen.
+- Kiểm tra đủ 17 bước.
+- Kiểm tra hình ảnh từng bước.
+- Chờ trên 30 giây để xác nhận không tự chuyển bước.
+- Kiểm tra Nghe lại.
+- Kiểm tra Mình chưa hiểu.
+- Kiểm tra Bước trước.
+- Kiểm tra hoàn thành.
+- Kiểm tra thoát giữa chừng và tiếp tục.
+- Kiểm tra phần thưởng.
+
+D. AUDIO
+
+- Kiểm tra từng file âm thanh thực sự tồn tại.
+- Kiểm tra khả năng phát và giải mã.
+- Kiểm tra manifest.
+- Kiểm tra cache.
+- Kiểm tra lần truy cập đầu tiên.
+- Kiểm tra lần truy cập lại.
+- Kiểm tra khi mất mạng.
+- Kiểm tra khi audio chưa được tạo.
+- Kiểm tra audio không phát chồng.
+
+E. DỮ LIỆU
+
+- Kiểm tra người dùng mới.
+- Kiểm tra người dùng đã có dữ liệu phiên bản cũ.
+- Kiểm tra migration.
+- Kiểm tra không mất tiến trình.
+- Kiểm tra nội dung mới hiển thị sau khi cập nhật.
+
+F. KỸ THUẬT
+
+Chạy các lệnh tương ứng với package.json hiện có:
+
+npm run lint
+npm test
+npm run build
+npm run audio:verify
+npm run audio:report
+
+Nếu script chưa tồn tại, bổ sung script phù hợp.
+
+Sửa các lỗi phát hiện được và chạy lại kiểm thử.
+
+Không sửa test chỉ để che lỗi sản phẩm.
+Chỉ cập nhật test khi yêu cầu nghiệp vụ đã thay đổi.
+
+==================================================
+PHẦN 9. BÁO CÁO HOÀN THÀNH
+==================================================
+
+Sau khi triển khai, hãy báo cáo bằng tiếng Việt.
+
+Báo cáo bao gồm:
+
+1. Những nguyên nhân gây lỗi trong phiên bản cũ.
+
+2. Danh sách file đã chỉnh sửa.
+
+3. Số câu chuyện có đủ nội dung trên tổng 7 câu chuyện.
+
+4. Số tranh Podcast thực tế đã tồn tại trên tổng tối thiểu
+   21 tranh.
+
+5. Số câu chuyện phát được đúng giọng Leda trên tổng 7.
+
+6. Số phẩm chất đã hoàn thiện trên tổng 8.
+
+7. Số bước phẩm chất đã hoàn thiện trên tổng 32.
+
+8. Số bước thói quen đã hoàn thiện trên tổng 17.
+
+9. Số hình ảnh hoạt động thực tế đã tồn tại.
+
+10. Tổng số file audio thực tế có thể phát.
+
+11. Tổng số audio còn thiếu.
+
+12. Kết quả kiểm thử.
+
+13. Những phần chưa thể hoàn thành và nguyên nhân cụ thể.
+
+14. Những thao tác người dùng phải thực hiện nếu thực sự
+    cần quyền truy cập hoặc tài nguyên bên ngoài.
+
+Phân biệt rõ các trạng thái:
+
+- COMPLETED: Đã triển khai và kiểm thử thành công.
+- PARTIAL: Đã triển khai một phần.
+- MISSING ASSET: Thiếu tài nguyên thực tế.
+- BLOCKED: Bị giới hạn bởi quyền truy cập hoặc môi trường.
+- NOT TESTED: Chưa được kiểm thử.
+
+Không sử dụng từ COMPLETED cho những phần mới chỉ có
+cấu trúc code hoặc dữ liệu placeholder.
+
+==================================================
+YÊU CẦU THỰC THI CUỐI CÙNG
+==================================================
+
+Hãy bắt đầu bằng việc audit workspace hiện tại.
+
+Sau đó trực tiếp chỉnh sửa mã nguồn, bổ sung dữ liệu,
+tạo hình ảnh thực tế nếu công cụ cho phép,
+hoàn thiện audio, xử lý migration và chạy kiểm thử.
+
+Giữ nguyên giao diện Buddy gốc xuyên suốt quá trình nâng cấp.
+
+Không dừng lại sau bước lập kế hoạch.
+
+Không yêu cầu tôi tạo lại dự án.
+
+Không yêu cầu tôi upload lại mã nguồn đã tồn tại trong workspace.
+
+Không yêu cầu GitHub.
+
+Không tự ý kích hoạt Firebase Blaze.
+
+Không tự triển khai lên website production khi chưa được yêu cầu.
+
+Hãy thực hiện lần lượt cho đến khi hoàn thành toàn bộ
+những phần mà môi trường hiện tại cho phép.

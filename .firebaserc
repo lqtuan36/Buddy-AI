@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "ai-buddy-913c2"
+  },
+  "targets": {
+    "ai-buddy-913c2": {
+      "hosting": {
+        "buddyfpt": [
+          "ai-buddy-fpt"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

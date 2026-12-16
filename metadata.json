@@ -1,0 +1,8 @@
+{
+  "name": "Buddy – Người bạn nhỏ mỗi ngày",
+  "description": "Ứng dụng đồng hành cùng trẻ 6–10 tuổi rèn thói quen tự lập, khám phá 8 phẩm chất và nghe truyện mỗi tối cùng gia đình.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
