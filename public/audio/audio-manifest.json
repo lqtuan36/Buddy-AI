@@ -3,7 +3,7 @@
   "contentVersion": "2026-12-v2.6",
   "voiceId": "Leda",
   "voiceVersion": "leda-v1.0",
-  "generatedAt": "2026-12-17T13:04:42.958Z",
+  "generatedAt": "2026-12-18T08:18:50.093Z",
   "entries": [
     {
       "id": "audition-celebration",
@@ -602,13 +602,13 @@
       ],
       "url": "/audio/clips/task-backpack-step-2-help.257fe4055374.wav",
       "mimeType": "audio/wav",
-      "bytes": 429644,
-      "durationSec": 8.95,
+      "bytes": 473804,
+      "durationSec": 9.87,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:03:55.208Z"
+      "verifiedAt": "2026-12-18T08:11:28.906Z"
     },
     {
       "id": "task-backpack-step-3",
@@ -647,13 +647,13 @@
       ],
       "url": "/audio/clips/task-backpack-step-3-help.aa0f881ba7dd.wav",
       "mimeType": "audio/wav",
-      "bytes": 432524,
-      "durationSec": 9.01,
+      "bytes": 450284,
+      "durationSec": 9.38,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:04:00.162Z"
+      "verifiedAt": "2026-12-18T08:11:32.790Z"
     },
     {
       "id": "task-backpack-step-4",
@@ -692,13 +692,13 @@
       ],
       "url": "/audio/clips/task-backpack-step-4-help.9bc78597f374.wav",
       "mimeType": "audio/wav",
-      "bytes": 670604,
-      "durationSec": 13.97,
+      "bytes": 667244,
+      "durationSec": 13.9,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:04:07.475Z"
+      "verifiedAt": "2026-12-18T08:11:36.682Z"
     },
     {
       "id": "task-backpack-step-5",
@@ -715,13 +715,13 @@
       ],
       "url": "/audio/clips/task-backpack-step-5.5a68e18e81a9.wav",
       "mimeType": "audio/wav",
-      "bytes": 488204,
-      "durationSec": 10.17,
+      "bytes": 441164,
+      "durationSec": 9.19,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T12:59:46.968Z"
+      "verifiedAt": "2026-12-18T08:16:10.613Z"
     },
     {
       "id": "task-backpack-step-5-help",
@@ -784,13 +784,13 @@
       ],
       "url": "/audio/clips/task-study-desk-step-1.e9acc32ec7ae.wav",
       "mimeType": "audio/wav",
-      "bytes": 438284,
-      "durationSec": 9.13,
+      "bytes": 415724,
+      "durationSec": 8.66,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T12:59:50.328Z"
+      "verifiedAt": "2026-12-18T08:16:48.086Z"
     },
     {
       "id": "task-study-desk-step-1-help",
@@ -806,13 +806,13 @@
       ],
       "url": "/audio/clips/task-study-desk-step-1-help.53c36846e99c.wav",
       "mimeType": "audio/wav",
-      "bytes": 547724,
-      "durationSec": 11.41,
+      "bytes": 566924,
+      "durationSec": 11.81,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:04:21.490Z"
+      "verifiedAt": "2026-12-18T08:11:40.365Z"
     },
     {
       "id": "task-study-desk-step-2",
@@ -829,13 +829,13 @@
       ],
       "url": "/audio/clips/task-study-desk-step-2.c341b41a7a76.wav",
       "mimeType": "audio/wav",
-      "bytes": 499724,
-      "durationSec": 10.41,
+      "bytes": 477644,
+      "durationSec": 9.95,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T12:59:54.215Z"
+      "verifiedAt": "2026-12-18T08:16:52.782Z"
     },
     {
       "id": "task-study-desk-step-2-help",
@@ -874,13 +874,35 @@
       ],
       "url": "/audio/clips/task-study-desk-step-3.ec49f540c82c.wav",
       "mimeType": "audio/wav",
-      "bytes": 456524,
-      "durationSec": 9.51,
+      "bytes": 442124,
+      "durationSec": 9.21,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T12:59:57.890Z"
+      "verifiedAt": "2026-12-18T08:16:57.448Z"
+    },
+    {
+      "id": "task-study-desk-step-3-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "c9789aae17f4450b3e2753991f22b54ef3bffb66ff6a0f9437c0f5dcba515cf1",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "1. Nhặt vụn tẩy và giấy nháp bỏ vào sọt rác. 2. Dùng khăn mềm lau nhẹ từ trái sang phải khắp mặt bàn. 3. Đẩy ghế vào gọn gàng.",
+      "lookupKeys": [
+        "1. Nhặt vụn tẩy và giấy nháp bỏ vào sọt rác. 2. Dùng khăn mềm lau nhẹ từ trái sang phải khắp mặt bàn. 3. Đẩy ghế vào gọn gàng."
+      ],
+      "url": "/audio/clips/task-study-desk-step-3-help.c9789aae17f4.wav",
+      "mimeType": "audio/wav",
+      "bytes": 676844,
+      "durationSec": 14.1,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:11:44.241Z"
     },
     {
       "id": "task-tomorrow-prep-step-1",
@@ -897,13 +919,35 @@
       ],
       "url": "/audio/clips/task-tomorrow-prep-step-1.9ee4eff43657.wav",
       "mimeType": "audio/wav",
-      "bytes": 514604,
-      "durationSec": 10.72,
+      "bytes": 526124,
+      "durationSec": 10.96,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:42.775Z"
+      "verifiedAt": "2026-12-18T08:17:35.121Z"
+    },
+    {
+      "id": "task-tomorrow-prep-step-1-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "8c707658e46a9efecaf8adc51d2605c0bd247a32a604095ea7c15ae30394376f",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "1. Kiểm tra xem mai có tiết Thể dục hay trời se lạnh không. 2. Lấy đủ áo và quần (hoặc váy) đặt phẳng phiu ra ngoài tủ.",
+      "lookupKeys": [
+        "1. Kiểm tra xem mai có tiết Thể dục hay trời se lạnh không. 2. Lấy đủ áo và quần (hoặc váy) đặt phẳng phiu ra ngoài tủ."
+      ],
+      "url": "/audio/clips/task-tomorrow-prep-step-1-help.8c707658e46a.wav",
+      "mimeType": "audio/wav",
+      "bytes": 522284,
+      "durationSec": 10.88,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:13:43.705Z"
     },
     {
       "id": "task-tomorrow-prep-step-2",
@@ -929,6 +973,28 @@
       "verifiedAt": "2026-12-17T13:02:20.087Z"
     },
     {
+      "id": "task-tomorrow-prep-step-2-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "7e517a9216e5d16c00ff34ada9dc170895366ae1f3120b0cabc50dc567bd67bc",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Mình kiểm tra từng món nhỏ: 1. Bình nước cá nhân. 2. Mũ đi nắng hoặc áo khoác nhẹ. 3. Một đôi tất sạch đặt cạnh giày đi học nhé!",
+      "lookupKeys": [
+        "Mình kiểm tra từng món nhỏ: 1. Bình nước cá nhân. 2. Mũ đi nắng hoặc áo khoác nhẹ. 3. Một đôi tất sạch đặt cạnh giày đi học nhé!"
+      ],
+      "url": "/audio/clips/task-tomorrow-prep-step-2-help.7e517a9216e5.wav",
+      "mimeType": "audio/wav",
+      "bytes": 539084,
+      "durationSec": 11.23,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:14:21.916Z"
+    },
+    {
       "id": "task-tomorrow-prep-step-3",
       "kind": "utterance",
       "voiceId": "Leda",
@@ -943,13 +1009,35 @@
       ],
       "url": "/audio/clips/task-tomorrow-prep-step-3.dfc8567acbb8.wav",
       "mimeType": "audio/wav",
-      "bytes": 498764,
-      "durationSec": 10.39,
+      "bytes": 472364,
+      "durationSec": 9.84,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:02:26.098Z"
+      "verifiedAt": "2026-12-18T08:17:40.269Z"
+    },
+    {
+      "id": "task-tomorrow-prep-step-3-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "2988a3d9c4379e41803e928265a4835f7768360592c7594fb8cecf878d9e0f72",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Gom gọn 3 nhóm ở đúng chỗ quen thuộc: quần áo để ở ghế hoặc móc thấp, giày tất ở kệ cửa, cặp sách và bình nước đặt ngay cạnh nhau.",
+      "lookupKeys": [
+        "Gom gọn 3 nhóm ở đúng chỗ quen thuộc: quần áo để ở ghế hoặc móc thấp, giày tất ở kệ cửa, cặp sách và bình nước đặt ngay cạnh nhau."
+      ],
+      "url": "/audio/clips/task-tomorrow-prep-step-3-help.2988a3d9c437.wav",
+      "mimeType": "audio/wav",
+      "bytes": 472364,
+      "durationSec": 9.84,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:14:26.990Z"
     },
     {
       "id": "task-toys-step-1",
@@ -975,6 +1063,28 @@
       "verifiedAt": "2026-12-17T13:01:02.883Z"
     },
     {
+      "id": "task-toys-step-1-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "07b9d5d4e4bf2856bca99403b4254a21a54b08df6b8fba5eec4dce48f1f1a75a",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Bạn nhìn một vòng quanh thảm chơi và gầm ghế, nhặt từng món đồ chơi đặt gọn lại một góc trước khi mình phân loại nhé!",
+      "lookupKeys": [
+        "Bạn nhìn một vòng quanh thảm chơi và gầm ghế, nhặt từng món đồ chơi đặt gọn lại một góc trước khi mình phân loại nhé!"
+      ],
+      "url": "/audio/clips/task-toys-step-1-help.07b9d5d4e4bf.wav",
+      "mimeType": "audio/wav",
+      "bytes": 367724,
+      "durationSec": 7.66,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:12:01.971Z"
+    },
+    {
       "id": "task-toys-step-2",
       "kind": "utterance",
       "voiceId": "Leda",
@@ -989,13 +1099,35 @@
       ],
       "url": "/audio/clips/task-toys-step-2.e33eb4c5f12e.wav",
       "mimeType": "audio/wav",
-      "bytes": 459404,
-      "durationSec": 9.57,
+      "bytes": 544844,
+      "durationSec": 11.35,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:06.711Z"
+      "verifiedAt": "2026-12-18T08:17:02.393Z"
+    },
+    {
+      "id": "task-toys-step-2-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "85001da8230883d736597c3b5f81455651f2bfda93477350a176dd815a1c11ad",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Làm từng nhóm một: trước tiên nhặt hết khối lắp ráp bỏ vào hộp, tiếp theo gom các bạn xe đồ chơi, cuối cùng gom các bạn thú bông nhé!",
+      "lookupKeys": [
+        "Làm từng nhóm một: trước tiên nhặt hết khối lắp ráp bỏ vào hộp, tiếp theo gom các bạn xe đồ chơi, cuối cùng gom các bạn thú bông nhé!"
+      ],
+      "url": "/audio/clips/task-toys-step-2-help.85001da82308.wav",
+      "mimeType": "audio/wav",
+      "bytes": 484844,
+      "durationSec": 10.1,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:12:29.993Z"
     },
     {
       "id": "task-toys-step-3",
@@ -1012,13 +1144,35 @@
       ],
       "url": "/audio/clips/task-toys-step-3.8dd9efd36a98.wav",
       "mimeType": "audio/wav",
-      "bytes": 379724,
-      "durationSec": 7.91,
+      "bytes": 408524,
+      "durationSec": 8.51,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:11.018Z"
+      "verifiedAt": "2026-12-18T08:17:07.239Z"
+    },
+    {
+      "id": "task-toys-step-3-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "105a3fa913a2b08ff67616d4f4df8961ae3f0a114d6cad2b8266d885650c8660",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Đặt hộp đồ chơi nặng ở ngăn kệ thấp cho an toàn, rồi xếp các bạn thú bông ngồi tựa lưng ngay ngắn trên kệ hoặc góc giường nhé!",
+      "lookupKeys": [
+        "Đặt hộp đồ chơi nặng ở ngăn kệ thấp cho an toàn, rồi xếp các bạn thú bông ngồi tựa lưng ngay ngắn trên kệ hoặc góc giường nhé!"
+      ],
+      "url": "/audio/clips/task-toys-step-3-help.105a3fa913a2.wav",
+      "mimeType": "audio/wav",
+      "bytes": 380204,
+      "durationSec": 7.92,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:12:33.537Z"
     },
     {
       "id": "task-wash-hands-step-1",
@@ -1035,13 +1189,35 @@
       ],
       "url": "/audio/clips/task-wash-hands-step-1.160223c284f9.wav",
       "mimeType": "audio/wav",
-      "bytes": 474284,
-      "durationSec": 9.88,
+      "bytes": 465644,
+      "durationSec": 9.7,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:14.985Z"
+      "verifiedAt": "2026-12-18T08:17:11.597Z"
+    },
+    {
+      "id": "task-wash-hands-step-1-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "d25b2b31b8e8b165bb00676fac37ad4224305b2581d92ac9dbaf522ad370f00b",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "1. Xắn tay áo lên một chút cho khỏi ướt. 2. Mở vòi nước nhẹ, xoa ướt hai bàn tay. 3. Nhấn một lần vòi xà phòng vào lòng bàn tay nhé!",
+      "lookupKeys": [
+        "1. Xắn tay áo lên một chút cho khỏi ướt. 2. Mở vòi nước nhẹ, xoa ướt hai bàn tay. 3. Nhấn một lần vòi xà phòng vào lòng bàn tay nhé!"
+      ],
+      "url": "/audio/clips/task-wash-hands-step-1-help.d25b2b31b8e8.wav",
+      "mimeType": "audio/wav",
+      "bytes": 556364,
+      "durationSec": 11.59,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:12:37.234Z"
     },
     {
       "id": "task-wash-hands-step-2",
@@ -1058,13 +1234,35 @@
       ],
       "url": "/audio/clips/task-wash-hands-step-2.40b901816781.wav",
       "mimeType": "audio/wav",
-      "bytes": 552044,
-      "durationSec": 11.5,
+      "bytes": 565964,
+      "durationSec": 11.79,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:18.803Z"
+      "verifiedAt": "2026-12-18T08:17:25.331Z"
+    },
+    {
+      "id": "task-wash-hands-step-2-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "8032e86aae1c107cc31cd76a6466d4378251951bf458c53ff472fb32ff3ba307",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Chà theo 4 vùng nhỏ: 1. Chà hai lòng bàn tay. 2. Chà mu bàn tay trái và phải. 3. Đan các ngón tay chà sạch kẽ ngón. 4. Xoay tròn hai ngón cái và đầu ngón tay.",
+      "lookupKeys": [
+        "Chà theo 4 vùng nhỏ: 1. Chà hai lòng bàn tay. 2. Chà mu bàn tay trái và phải. 3. Đan các ngón tay chà sạch kẽ ngón. 4. Xoay tròn hai ngón cái và đầu ngón tay."
+      ],
+      "url": "/audio/clips/task-wash-hands-step-2-help.8032e86aae1c.wav",
+      "mimeType": "audio/wav",
+      "bytes": 751244,
+      "durationSec": 15.65,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:13:02.741Z"
     },
     {
       "id": "task-wash-hands-step-3",
@@ -1081,13 +1279,35 @@
       ],
       "url": "/audio/clips/task-wash-hands-step-3.17932285bd77.wav",
       "mimeType": "audio/wav",
-      "bytes": 453164,
-      "durationSec": 9.44,
+      "bytes": 508844,
+      "durationSec": 10.6,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-17T13:01:22.469Z"
+      "verifiedAt": "2026-12-18T08:17:30.293Z"
+    },
+    {
+      "id": "task-wash-hands-step-3-help",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "help",
+      "contentHash": "69e4c939b68dd23a4228e8b8a7cb71bff7625f1ef002cf094abda1dce0e1c13c",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "1. Đưa tay dưới vòi nước xoa nhẹ đến khi hết trơn xà phòng. 2. Khóa chặt vòi nước. 3. Thấm khô lòng bàn tay và mu bàn tay vào khăn sạch.",
+      "lookupKeys": [
+        "1. Đưa tay dưới vòi nước xoa nhẹ đến khi hết trơn xà phòng. 2. Khóa chặt vòi nước. 3. Thấm khô lòng bàn tay và mu bàn tay vào khăn sạch."
+      ],
+      "url": "/audio/clips/task-wash-hands-step-3-help.69e4c939b68d.wav",
+      "mimeType": "audio/wav",
+      "bytes": 594284,
+      "durationSec": 12.38,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:13:07.303Z"
     },
     {
       "id": "utt-chat-generic",
@@ -1314,6 +1534,29 @@
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
       "verifiedAt": "2026-12-15T17:33:45.774Z"
+    },
+    {
+      "id": "virtue-exp-gratitude-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "cda6c6d6f45c7af8194634a5261d9bfd43bf297b4ec44225833888649865a045",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Linh về nhà, thấy bà vẫn ngồi chờ bên mâm cơm. Mẹ vừa xới cơm cho Linh, vừa xoa cổ tay mỏi. Linh định ăn ngay, rồi dừng lại. Em mời bà ăn cơm, kéo ghế cho bà và nói: Bạn cảm ơn mẹ đã nấu cơm cho bạn. Mẹ mỉm cười. Linh nhận ra có rất nhiều điều nhỏ bé mà người thân vẫn âm thầm làm cho mình mỗi ngày.",
+      "lookupKeys": [
+        "Linh về nhà, thấy bà vẫn ngồi chờ bên mâm cơm. Mẹ vừa xới cơm cho Linh, vừa xoa cổ tay mỏi. Linh định ăn ngay, rồi dừng lại. Em mời bà ăn cơm, kéo ghế cho bà và nói: Bạn cảm ơn mẹ đã nấu cơm cho bạn. Mẹ mỉm cười. Linh nhận ra có rất nhiều điều nhỏ bé mà người thân vẫn âm thầm làm cho mình mỗi ngày.",
+        "Linh về nhà, thấy bà vẫn ngồi chờ bên mâm cơm. Mẹ vừa xới cơm cho Linh, vừa xoa cổ tay mỏi.\nLinh định ăn ngay, rồi dừng lại. Em mời bà ăn cơm, kéo ghế cho bà và nói: “Con cảm ơn mẹ đã nấu cơm cho con.”\nMẹ mỉm cười. Linh nhận ra có rất nhiều điều nhỏ bé mà người thân vẫn âm thầm làm cho mình mỗi ngày."
+      ],
+      "url": "/audio/clips/virtue-exp-gratitude-1.cda6c6d6f45c.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1372844,
+      "durationSec": 28.6,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-18T08:18:50.075Z"
     }
   ]
 }
