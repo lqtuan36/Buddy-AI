@@ -4,7 +4,6 @@ import { GoogleGenAI } from '@google/genai';
 import { buildBuddyAudioCatalog, type AudioCatalogItem } from './audio-catalog';
 import {
   AUDIO_STORE_DIR,
-  AUDIO_STORE_FILES_DIR,
   PUBLIC_AUDIO_DIR,
   AudioPipelineError,
   type AudioPipelineErrorCode,
@@ -413,8 +412,9 @@ async function generateCatalogItem(
 
   const shortHash = item.contentHash.slice(0, 12);
   const storeFileName = `${item.id}.${shortHash}.wav`;
-  const relativeStoreFile = path.join('files', storeFileName);
-  const fullStorePath = path.join(AUDIO_STORE_FILES_DIR, storeFileName);
+  const subDir = item.kind === 'podcast_episode' ? 'podcasts' : 'clips';
+  const relativeStoreFile = path.join('..', 'public', 'audio', subDir, storeFileName);
+  const fullStorePath = path.join(PUBLIC_AUDIO_DIR, subDir, storeFileName);
 
   try {
     fs.writeFileSync(fullStorePath, finalWavBytes);

@@ -557,17 +557,20 @@ export function packageStoreToPublicManifest(index: AudioStoreIndex): AudioManif
     if (record.voiceId !== OFFICIAL_BUDDY_VOICE_ID || record.voiceVersion !== BUDDY_VOICE_VERSION) {
       continue;
     }
-    const storeFilePath = path.join(AUDIO_STORE_DIR, record.relativeStoreFile);
+    const storeFilePath = path.resolve(AUDIO_STORE_DIR, record.relativeStoreFile);
     if (!fs.existsSync(storeFilePath)) continue;
 
     const ext = record.mimeType === 'audio/mpeg' ? 'mp3' : 'wav';
     const subDir = record.kind === 'podcast_episode' ? 'podcasts' : 'clips';
     const shortHash = record.contentHash.slice(0, 12);
     const fileName = `${record.id}.${shortHash}.${ext}`;
-    const publicTargetPath = path.join(PUBLIC_AUDIO_DIR, subDir, fileName);
+    const publicTargetPath = path.resolve(PUBLIC_AUDIO_DIR, subDir, fileName);
     expectedFiles.add(publicTargetPath);
 
-    if (!fs.existsSync(publicTargetPath) || fs.statSync(publicTargetPath).size !== record.bytes) {
+    if (
+      storeFilePath !== publicTargetPath &&
+      (!fs.existsSync(publicTargetPath) || fs.statSync(publicTargetPath).size !== record.bytes)
+    ) {
       fs.copyFileSync(storeFilePath, publicTargetPath);
     }
 
