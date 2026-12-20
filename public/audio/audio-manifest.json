@@ -3,7 +3,7 @@
   "contentVersion": "2026-12-v2.6",
   "voiceId": "Leda",
   "voiceVersion": "leda-v1.0",
-  "generatedAt": "2026-12-19T09:52:47.812Z",
+  "generatedAt": "2026-12-20T08:15:27.624Z",
   "entries": [
     {
       "id": "audition-celebration",
@@ -1236,13 +1236,13 @@
       ],
       "url": "/audio/clips/virtue-exp-courage-1.97297f0bb0ce.wav",
       "mimeType": "audio/wav",
-      "bytes": 1049324,
-      "durationSec": 21.86,
+      "bytes": 1096364,
+      "durationSec": 22.84,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:49:52.957Z"
+      "verifiedAt": "2026-12-20T08:06:50.432Z"
     },
     {
       "id": "virtue-exp-courage-2",
@@ -1305,13 +1305,13 @@
       ],
       "url": "/audio/clips/virtue-exp-courage-4.6b440f870b4a.wav",
       "mimeType": "audio/wav",
-      "bytes": 919724,
-      "durationSec": 19.16,
+      "bytes": 949004,
+      "durationSec": 19.77,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:50:06.248Z"
+      "verifiedAt": "2026-12-20T08:07:03.196Z"
     },
     {
       "id": "virtue-exp-gratitude-1",
@@ -1360,6 +1360,72 @@
       "verifiedAt": "2026-12-19T09:48:41.769Z"
     },
     {
+      "id": "virtue-exp-gratitude-2-choice-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "celebration",
+      "contentHash": "b3330bdea5e1b6b396ae8f6f09f8b9d0ac6383262e39749dd2b19b66308346d4",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Ấm áp quá! Lời mời lễ phép và câu cảm ơn chân thành của bạn làm bà và mẹ vui suốt cả buổi tối đó!",
+      "lookupKeys": [
+        "Ấm áp quá! Lời mời lễ phép và câu cảm ơn chân thành của bạn làm bà và mẹ vui suốt cả buổi tối đó!"
+      ],
+      "url": "/audio/clips/virtue-exp-gratitude-2-choice-1.b3330bdea5e1.wav",
+      "mimeType": "audio/wav",
+      "bytes": 336524,
+      "durationSec": 7.01,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:13:34.545Z"
+    },
+    {
+      "id": "virtue-exp-gratitude-2-choice-2",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "guide",
+      "contentHash": "f9de2948bb4c433dd69c2e408dae2b0b6eaf58bbb1fc6b0876f60b60a8772c4b",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Mình hiểu lúc đói hay muốn chơi thì mình hay ăn vội. Bạn thử nghĩ xem, nếu trước khi ăn mình dành một chút để mời bà và cảm ơn mẹ thì bà và mẹ sẽ cảm thấy thế nào nhỉ?",
+      "lookupKeys": [
+        "Mình hiểu lúc đói hay muốn chơi thì mình hay ăn vội. Bạn thử nghĩ xem, nếu trước khi ăn mình dành một chút để mời bà và cảm ơn mẹ thì bà và mẹ sẽ cảm thấy thế nào nhỉ?"
+      ],
+      "url": "/audio/clips/virtue-exp-gratitude-2-choice-2.f9de2948bb4c.wav",
+      "mimeType": "audio/wav",
+      "bytes": 646124,
+      "durationSec": 13.46,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:13:40.052Z"
+    },
+    {
+      "id": "virtue-exp-gratitude-2-choice-3",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "celebration",
+      "contentHash": "4bc2415a88cc0f832b5b259981e6557e0a4c5ab44a1c68d1ce1926d989b4be74",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Tuyệt vời! Vừa biết nói lời cảm ơn, vừa sẵn lòng phụ giúp một việc nhỏ sau bữa cơm sẽ khiến mẹ đỡ mỏi tay hơn nhiều đó!",
+      "lookupKeys": [
+        "Tuyệt vời! Vừa biết nói lời cảm ơn, vừa sẵn lòng phụ giúp một việc nhỏ sau bữa cơm sẽ khiến mẹ đỡ mỏi tay hơn nhiều đó!"
+      ],
+      "url": "/audio/clips/virtue-exp-gratitude-2-choice-3.4bc2415a88cc.wav",
+      "mimeType": "audio/wav",
+      "bytes": 395564,
+      "durationSec": 8.24,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:13:52.528Z"
+    },
+    {
       "id": "virtue-exp-gratitude-3",
       "kind": "utterance",
       "voiceId": "Leda",
@@ -1374,13 +1440,13 @@
       ],
       "url": "/audio/clips/virtue-exp-gratitude-3.2ebf83961639.wav",
       "mimeType": "audio/wav",
-      "bytes": 574604,
-      "durationSec": 11.97,
+      "bytes": 617804,
+      "durationSec": 12.87,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:48:45.721Z"
+      "verifiedAt": "2026-12-20T08:06:00.733Z"
     },
     {
       "id": "virtue-exp-gratitude-4",
@@ -1397,13 +1463,13 @@
       ],
       "url": "/audio/clips/virtue-exp-gratitude-4.946b9033816a.wav",
       "mimeType": "audio/wav",
-      "bytes": 1270124,
-      "durationSec": 26.46,
+      "bytes": 1102124,
+      "durationSec": 22.96,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:48:51.264Z"
+      "verifiedAt": "2026-12-20T08:06:06.103Z"
     },
     {
       "id": "virtue-exp-honesty-1",
@@ -1466,13 +1532,13 @@
       ],
       "url": "/audio/clips/virtue-exp-honesty-3.63d43d19d244.wav",
       "mimeType": "audio/wav",
-      "bytes": 418604,
-      "durationSec": 8.72,
+      "bytes": 424844,
+      "durationSec": 8.85,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:49:38.430Z"
+      "verifiedAt": "2026-12-20T08:06:09.682Z"
     },
     {
       "id": "virtue-exp-honesty-4",
@@ -1489,13 +1555,289 @@
       ],
       "url": "/audio/clips/virtue-exp-honesty-4.6f37342a8e66.wav",
       "mimeType": "audio/wav",
-      "bytes": 1083404,
-      "durationSec": 22.57,
+      "bytes": 1093964,
+      "durationSec": 22.79,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:49:43.358Z"
+      "verifiedAt": "2026-12-20T08:06:14.680Z"
+    },
+    {
+      "id": "virtue-exp-ind-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "91956ceb4bf5b7c7a4fc2b9d7b99bbf9098c09cd0a009d8d3c84c6703bc005a0",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Buổi sáng, Bin tự mang giày để chuẩn bị đi học. Một bên dây giày bị rối. Bin thử gỡ nhưng chưa được, em nhờ mẹ chỉ cho cách tìm đầu dây. Sau khi mẹ hướng dẫn, Bin tự kéo hai đầu dây và thử buộc lại. Cuối cùng, em tự hoàn thành đôi giày của mình.",
+      "lookupKeys": [
+        "Buổi sáng, Bin tự mang giày để chuẩn bị đi học. Một bên dây giày bị rối. Bin thử gỡ nhưng chưa được, em nhờ mẹ chỉ cho cách tìm đầu dây. Sau khi mẹ hướng dẫn, Bin tự kéo hai đầu dây và thử buộc lại. Cuối cùng, em tự hoàn thành đôi giày của mình.",
+        "Buổi sáng, Bin tự mang giày để chuẩn bị đi học. Một bên dây giày bị rối.\nBin thử gỡ nhưng chưa được, em nhờ mẹ chỉ cho cách tìm đầu dây.\nSau khi mẹ hướng dẫn, Bin tự kéo hai đầu dây và thử buộc lại. Cuối cùng, em tự hoàn thành đôi giày của mình."
+      ],
+      "url": "/audio/clips/virtue-exp-ind-1.91956ceb4bf5.wav",
+      "mimeType": "audio/wav",
+      "bytes": 924524,
+      "durationSec": 19.26,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:11:31.693Z"
+    },
+    {
+      "id": "virtue-exp-ind-2",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "b2d9ea371bb3efa86b1ba861cb7160136fbde734741885d4af500abf34701bf2",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Khi gặp một việc chưa biết làm, bạn sẽ bắt đầu như thế nào? Bạn chọn cách của mình nhé! Bạn sẽ chọn cách nào? Cách thứ nhất: Đưa ngay đôi giày nhờ mẹ làm giúp hết từ đầu đến cuối cho nhanh. Cách thứ hai: Tự thử làm trước, nếu vướng thì nhờ người lớn chỉ cách rồi tự tay hoàn thành. Cách thứ ba: Quan sát cách người lớn hướng dẫn từng bước nhỏ rồi tự thực hành lại.",
+      "lookupKeys": [
+        "Khi gặp một việc chưa biết làm, bạn sẽ bắt đầu như thế nào? Bạn chọn cách của mình nhé! Bạn sẽ chọn cách nào? Cách thứ nhất: Đưa ngay đôi giày nhờ mẹ làm giúp hết từ đầu đến cuối cho nhanh. Cách thứ hai: Tự thử làm trước, nếu vướng thì nhờ người lớn chỉ cách rồi tự tay hoàn thành. Cách thứ ba: Quan sát cách người lớn hướng dẫn từng bước nhỏ rồi tự thực hành lại.",
+        "Khi gặp một việc chưa biết làm như sợi dây giày bị rối của bạn Bin, bạn sẽ bắt đầu như thế nào?"
+      ],
+      "url": "/audio/clips/virtue-exp-ind-2.b2d9ea371bb3.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1262924,
+      "durationSec": 26.31,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:12:13.087Z"
+    },
+    {
+      "id": "virtue-exp-ind-3",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "fb2376ffec6f17794a50a3d47dc32aacfd978fe8b00912c1f012161b28def9f0",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Hôm nay bạn hãy thử tự làm một việc phù hợp với khả năng của mình mà thường ngày người lớn vẫn hay làm giúp nhé, như mang giày, gấp quần áo hoặc soạn bình nước!",
+      "lookupKeys": [
+        "Hôm nay bạn hãy thử tự làm một việc phù hợp với khả năng của mình mà thường ngày người lớn vẫn hay làm giúp nhé, như mang giày, gấp quần áo hoặc soạn bình nước!",
+        "Hôm nay, hãy tự thực hiện một việc phù hợp với khả năng mà thường ngày người lớn vẫn làm giúp bạn."
+      ],
+      "url": "/audio/clips/virtue-exp-ind-3.fb2376ffec6f.wav",
+      "mimeType": "audio/wav",
+      "bytes": 522764,
+      "durationSec": 10.89,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:12:18.078Z"
+    },
+    {
+      "id": "virtue-exp-ind-4",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "c56a69b359515ab0e8f53a18b3653905df2260b80bede07e29fab42090b8ff40",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Việc nào bạn đã có thể tự làm tốt hơn? Kể cho Bắt-đi nghe để mình khen đôi tay khéo léo của bạn nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình đã tự mang giày, buộc dây hoặc chuẩn bị đồng phục gọn gàng hơn; Mình đã tự chuẩn bị cặp sách và đồ dùng học tập cho ngày mai; Mình đã tự dọn gọn góc học tập hoặc đồ chơi mà không cần làm hộ.",
+      "lookupKeys": [
+        "Việc nào bạn đã có thể tự làm tốt hơn? Kể cho Bắt-đi nghe để mình khen đôi tay khéo léo của bạn nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình đã tự mang giày, buộc dây hoặc chuẩn bị đồng phục gọn gàng hơn; Mình đã tự chuẩn bị cặp sách và đồ dùng học tập cho ngày mai; Mình đã tự dọn gọn góc học tập hoặc đồ chơi mà không cần làm hộ.",
+        "Việc nào bạn đã có thể tự làm tốt hơn sau lần thực hành hôm nay?"
+      ],
+      "url": "/audio/clips/virtue-exp-ind-4.c56a69b35951.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1081964,
+      "durationSec": 22.54,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:12:25.832Z"
+    },
+    {
+      "id": "virtue-exp-kind-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "d31029b1da8551bc56fd6b3d85fadc8004ce5804ee4f20deaea9eea7e652b6f0",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Trời vừa đổ mưa, Mai nhìn thấy một bà cụ đang đứng bên đường với giỏ trái cây. Mai đang đi cùng mẹ. Em hỏi bà: Bà có muốn đi chung ô với cháu không ạ? Bà mỉm cười và gật đầu. Mai và mẹ cùng che ô cho bà đến nơi có mái hiên.",
+      "lookupKeys": [
+        "Trời vừa đổ mưa, Mai nhìn thấy một bà cụ đang đứng bên đường với giỏ trái cây. Mai đang đi cùng mẹ. Em hỏi bà: Bà có muốn đi chung ô với cháu không ạ? Bà mỉm cười và gật đầu. Mai và mẹ cùng che ô cho bà đến nơi có mái hiên.",
+        "Trời vừa đổ mưa, Mai nhìn thấy một bà cụ đang đứng bên đường với giỏ trái cây. Mai đang đi cùng mẹ.\nEm hỏi bà: “Bà có muốn đi chung ô với cháu không ạ?”\nBà mỉm cười và gật đầu. Mai và mẹ cùng che ô cho bà đến nơi có mái hiên."
+      ],
+      "url": "/audio/clips/virtue-exp-kind-1.d31029b1da85.wav",
+      "mimeType": "audio/wav",
+      "bytes": 889004,
+      "durationSec": 18.52,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:09:22.437Z"
+    },
+    {
+      "id": "virtue-exp-kind-2",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "4b436b27aeb3820017a87b34d64b9ef41245799e9adb26f30a48d1fd9e7b8c7c",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Khi thấy một người đang cần giúp đỡ, bạn có thể làm gì? Bạn chọn cách vừa nhân ái vừa an toàn nhé! Cách thứ nhất: Lịch sự hỏi thăm và cùng người lớn hỗ trợ trong khả năng an toàn của mình. Cách thứ hai: Nhặt giúp món đồ bị rơi hoặc mở cửa giữ nhẹ cho người đang bận tay. Cách thứ ba: Đi thẳng qua vì ngại nói chuyện và nghĩ chắc sẽ có người khác giúp.",
+      "lookupKeys": [
+        "Khi thấy một người đang cần giúp đỡ, bạn có thể làm gì? Bạn chọn cách vừa nhân ái vừa an toàn nhé! Cách thứ nhất: Lịch sự hỏi thăm và cùng người lớn hỗ trợ trong khả năng an toàn của mình. Cách thứ hai: Nhặt giúp món đồ bị rơi hoặc mở cửa giữ nhẹ cho người đang bận tay. Cách thứ ba: Đi thẳng qua vì ngại nói chuyện và nghĩ chắc sẽ có người khác giúp.",
+        "Khi đi cùng người lớn hoặc ở trường và thấy một người đang cần giúp đỡ, bạn có thể làm gì?"
+      ],
+      "url": "/audio/clips/virtue-exp-kind-2.4b436b27aeb3.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1198124,
+      "durationSec": 24.96,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:09:59.712Z"
+    },
+    {
+      "id": "virtue-exp-kind-3",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "4361553d47ade2e04c9834513166b6188f4997bf1f7a75b705196b2e84ea0bee",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Hôm nay bạn hãy thử quan sát những người xung quanh ở nhà hoặc ở lớp, rồi thực hiện một việc tốt nhỏ thật phù hợp và an toàn trong khả năng của mình nhé!",
+      "lookupKeys": [
+        "Hôm nay bạn hãy thử quan sát những người xung quanh ở nhà hoặc ở lớp, rồi thực hiện một việc tốt nhỏ thật phù hợp và an toàn trong khả năng của mình nhé!",
+        "Quan sát những người xung quanh và thực hiện một việc tốt phù hợp, an toàn trong khả năng của mình."
+      ],
+      "url": "/audio/clips/virtue-exp-kind-3.4361553d47ad.wav",
+      "mimeType": "audio/wav",
+      "bytes": 455564,
+      "durationSec": 9.49,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:10:02.795Z"
+    },
+    {
+      "id": "virtue-exp-kind-4",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "84658e9121337b52a11136d09a3b99431cf13924f9117055faacd1b885a268ae",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Bạn đã giúp ai và người ấy phản ứng thế nào? Kể cho Bắt-đi nghe khoảnh khắc ấm áp đó nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình đã giúp người thân trong nhà và nhận lại nụ cười thật tươi; Mình đã giúp một người bạn ở lớp và hai đứa càng thân nhau hơn; Mình cùng ba mẹ giúp một việc nhỏ cho hàng xóm và thấy rất vui.",
+      "lookupKeys": [
+        "Bạn đã giúp ai và người ấy phản ứng thế nào? Kể cho Bắt-đi nghe khoảnh khắc ấm áp đó nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình đã giúp người thân trong nhà và nhận lại nụ cười thật tươi; Mình đã giúp một người bạn ở lớp và hai đứa càng thân nhau hơn; Mình cùng ba mẹ giúp một việc nhỏ cho hàng xóm và thấy rất vui.",
+        "Bạn đã giúp ai hôm nay và người ấy đã phản ứng thế nào?"
+      ],
+      "url": "/audio/clips/virtue-exp-kind-4.84658e912133.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1154924,
+      "durationSec": 24.06,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:10:43.225Z"
+    },
+    {
+      "id": "virtue-exp-pers-1",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "story",
+      "contentHash": "8c97e396f43547d7be3a960558a44132919a54be166046075f50d1f19a13536a",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Bông vừa đặt khối gỗ cuối cùng thì tòa tháp đổ xuống. Lần thứ hai, tòa tháp vẫn bị nghiêng. Bông hơi buồn nhưng em ngồi xuống quan sát. Em phát hiện một khối gỗ nhỏ nằm dưới đáy. Bông đổi vị trí các khối gỗ, đặt những khối lớn hơn ở phía dưới rồi thử lại. Lần này, tòa tháp đứng vững.",
+      "lookupKeys": [
+        "Bông vừa đặt khối gỗ cuối cùng thì tòa tháp đổ xuống. Lần thứ hai, tòa tháp vẫn bị nghiêng. Bông hơi buồn nhưng em ngồi xuống quan sát. Em phát hiện một khối gỗ nhỏ nằm dưới đáy. Bông đổi vị trí các khối gỗ, đặt những khối lớn hơn ở phía dưới rồi thử lại. Lần này, tòa tháp đứng vững.",
+        "Bông vừa đặt khối gỗ cuối cùng thì tòa tháp đổ xuống. Lần thứ hai, tòa tháp vẫn bị nghiêng.\nBông hơi buồn nhưng em ngồi xuống quan sát. Em phát hiện một khối gỗ nhỏ nằm dưới đáy.\nBông đổi vị trí các khối gỗ, đặt những khối lớn hơn ở phía dưới rồi thử lại. Lần này, tòa tháp đứng vững."
+      ],
+      "url": "/audio/clips/virtue-exp-pers-1.8c97e396f435.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1157804,
+      "durationSec": 24.12,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:08:16.233Z"
+    },
+    {
+      "id": "virtue-exp-pers-2",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "0ae72c81719157de20d49b6cac6f20895530bc80fb81b5c131c875ee4dbebde0",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Khi đã thử nhiều lần mà vẫn chưa thành công, bạn có thể làm gì tiếp theo? Bạn chọn cách phù hợp nhé! Cách thứ nhất: Đẩy hết các khối gỗ sang một bên và dừng lại ngay vì thấy nản quá. Cách thứ hai: Ngồi xuống quan sát xem vì sao bị nghiêng rồi đổi sang một cách xếp khác. Cách thứ ba: Nghỉ một nhịp cho bình tĩnh rồi nhờ người khác gợi ý thêm một mẹo nhỏ.",
+      "lookupKeys": [
+        "Khi đã thử nhiều lần mà vẫn chưa thành công, bạn có thể làm gì tiếp theo? Bạn chọn cách phù hợp nhé! Cách thứ nhất: Đẩy hết các khối gỗ sang một bên và dừng lại ngay vì thấy nản quá. Cách thứ hai: Ngồi xuống quan sát xem vì sao bị nghiêng rồi đổi sang một cách xếp khác. Cách thứ ba: Nghỉ một nhịp cho bình tĩnh rồi nhờ người khác gợi ý thêm một mẹo nhỏ.",
+        "Khi đã thử nhiều lần mà tòa tháp vẫn đổ hoặc bài vẫn chưa xong như bạn Bông, bạn có thể làm gì tiếp theo?"
+      ],
+      "url": "/audio/clips/virtue-exp-pers-2.0ae72c817191.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1253324,
+      "durationSec": 26.11,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:08:21.846Z"
+    },
+    {
+      "id": "virtue-exp-pers-3",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "9049ee34949ffc9457d516397a4321d975eb2bb6eda3bdd55f63b5cdf819ec48",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Hôm nay bạn hãy chọn một việc mà mình từng thấy hơi khó hoặc chưa làm được. Thử quan sát kỹ, làm lại bằng một cách khác hoặc nhờ ba mẹ gợi ý thêm nhé!",
+      "lookupKeys": [
+        "Hôm nay bạn hãy chọn một việc mà mình từng thấy hơi khó hoặc chưa làm được. Thử quan sát kỹ, làm lại bằng một cách khác hoặc nhờ ba mẹ gợi ý thêm nhé!",
+        "Chọn một việc bạn chưa làm được. Thử lại bằng một cách khác hoặc nhờ người khác gợi ý."
+      ],
+      "url": "/audio/clips/virtue-exp-pers-3.9049ee34949f.wav",
+      "mimeType": "audio/wav",
+      "bytes": 506924,
+      "durationSec": 10.56,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:08:34.653Z"
+    },
+    {
+      "id": "virtue-exp-pers-4",
+      "kind": "utterance",
+      "voiceId": "Leda",
+      "voiceVersion": "leda-v1.0",
+      "context": "explore",
+      "contentHash": "3f7363e0530373784a3980f50708f14cf2e75a3269c740bd2b73da3a60be3a85",
+      "contentVersion": "2026-12-v2.6",
+      "textNormalized": "Bạn đã thay đổi điều gì trong lần thử tiếp theo? Kể cho Bắt-đi nghe phát hiện thú vị của bạn nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình làm chậm lại và sắp xếp lại thứ tự từng bước từ đầu; Mình đã quan sát kỹ chỗ dễ sai và sửa lại ở lần thử tiếp theo; Mình đã nhờ người thân gợi ý một mẹo nhỏ rồi tự thử lại thành công.",
+      "lookupKeys": [
+        "Bạn đã thay đổi điều gì trong lần thử tiếp theo? Kể cho Bắt-đi nghe phát hiện thú vị của bạn nhé! Bạn có thể chọn cảm xúc của mình hoặc gợi ý như: Mình làm chậm lại và sắp xếp lại thứ tự từng bước từ đầu; Mình đã quan sát kỹ chỗ dễ sai và sửa lại ở lần thử tiếp theo; Mình đã nhờ người thân gợi ý một mẹo nhỏ rồi tự thử lại thành công.",
+        "Bạn đã thay đổi điều gì trong lần thử tiếp theo để mọi thứ tốt hơn?"
+      ],
+      "url": "/audio/clips/virtue-exp-pers-4.3f7363e05303.wav",
+      "mimeType": "audio/wav",
+      "bytes": 1155404,
+      "durationSec": 24.07,
+      "sampleRate": 24000,
+      "status": "ready",
+      "reviewStatus": "pending_human_accent_review",
+      "source": "offline_gemini_leda_trial",
+      "verifiedAt": "2026-12-20T08:09:15.915Z"
     },
     {
       "id": "virtue-exp-resp-1",
@@ -1512,13 +1854,13 @@
       ],
       "url": "/audio/clips/virtue-exp-resp-1.e7c07a2c9e5c.wav",
       "mimeType": "audio/wav",
-      "bytes": 967244,
-      "durationSec": 20.15,
+      "bytes": 865964,
+      "durationSec": 18.04,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:51:29.542Z"
+      "verifiedAt": "2026-12-20T08:08:03.711Z"
     },
     {
       "id": "virtue-exp-resp-2",
@@ -1558,13 +1900,13 @@
       ],
       "url": "/audio/clips/virtue-exp-resp-3.d04fd2cf9434.wav",
       "mimeType": "audio/wav",
-      "bytes": 398924,
-      "durationSec": 8.31,
+      "bytes": 397964,
+      "durationSec": 8.29,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:52:21.472Z"
+      "verifiedAt": "2026-12-20T08:08:07.601Z"
     },
     {
       "id": "virtue-exp-resp-4",
@@ -1604,13 +1946,13 @@
       ],
       "url": "/audio/clips/virtue-exp-sharing-1.879b5d37f268.wav",
       "mimeType": "audio/wav",
-      "bytes": 1046924,
-      "durationSec": 21.81,
+      "bytes": 1175084,
+      "durationSec": 24.48,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:50:15.964Z"
+      "verifiedAt": "2026-12-20T08:07:11.415Z"
     },
     {
       "id": "virtue-exp-sharing-2",
@@ -1627,13 +1969,13 @@
       ],
       "url": "/audio/clips/virtue-exp-sharing-2.79f06a6db7b9.wav",
       "mimeType": "audio/wav",
-      "bytes": 1122764,
-      "durationSec": 23.39,
+      "bytes": 1078604,
+      "durationSec": 22.47,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:50:21.256Z"
+      "verifiedAt": "2026-12-20T08:07:16.461Z"
     },
     {
       "id": "virtue-exp-sharing-3",
@@ -1673,13 +2015,13 @@
       ],
       "url": "/audio/clips/virtue-exp-sharing-4.dfc8bfbc91a9.wav",
       "mimeType": "audio/wav",
-      "bytes": 1014284,
-      "durationSec": 21.13,
+      "bytes": 958604,
+      "durationSec": 19.97,
       "sampleRate": 24000,
       "status": "ready",
       "reviewStatus": "pending_human_accent_review",
       "source": "offline_gemini_leda_trial",
-      "verifiedAt": "2026-12-19T09:51:19.775Z"
+      "verifiedAt": "2026-12-20T08:07:21.525Z"
     }
   ]
 }
