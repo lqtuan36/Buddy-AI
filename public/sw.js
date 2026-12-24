@@ -1,5 +1,5 @@
-const APP_SHELL_CACHE = 'buddy-v26-shell-v1';
-const MANIFEST_CACHE = 'buddy-v26-manifest-v1';
+const APP_SHELL_CACHE = 'buddy-v26-shell-v2';
+const MANIFEST_CACHE = 'buddy-v26-manifest-v2';
 
 const PRECACHE_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
@@ -31,18 +31,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Manifest: network-first so manifest updates revalidate immediately, fallback to latest cached manifest offline
+  // Manifest: network-first (bypassing HTTP cache) so manifest updates revalidate immediately, fallback to latest cached manifest offline
   if (url.pathname === '/audio/audio-manifest.json') {
     event.respondWith(
-      fetch(request)
+      fetch(new Request('/audio/audio-manifest.json', { cache: 'no-store' }))
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(MANIFEST_CACHE).then((cache) => cache.put(request, copy));
+            caches.open(MANIFEST_CACHE).then((cache) => cache.put('/audio/audio-manifest.json', copy));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match('/audio/audio-manifest.json'))
     );
     return;
   }

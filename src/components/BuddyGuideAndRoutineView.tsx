@@ -214,16 +214,32 @@ export const BuddyTaskStepRunner: React.FC<{
     [startGuidance]
   );
 
+  const taskRef = useRef(task);
+  taskRef.current = task;
+  const currentStepRef = useRef(currentStep);
+  currentStepRef.current = currentStep;
+  const activeTaskId = task?.id;
+  const activeStepId = currentStep?.id;
+
   // Auto-speak step guidance & start 10-second countdown after real audio ends
   useEffect(() => {
-    if (!task || !currentStep || completionResult?.done) return;
+    const activeTask = taskRef.current;
+    const activeStep = currentStepRef.current;
+    if (!activeTask || !activeStep || completionResult?.done) return;
     setShowSimpleHint(false);
-    runCurrentStepGuidance(currentStepIndex, currentStep, task);
+    runCurrentStepGuidance(currentStepIndex, activeStep, activeTask);
 
     return () => {
       cancelAll();
     };
-  }, [currentStepIndex, task, currentStep, completionResult?.done, runCurrentStepGuidance, cancelAll]);
+  }, [
+    currentStepIndex,
+    activeTaskId,
+    activeStepId,
+    completionResult?.done,
+    runCurrentStepGuidance,
+    cancelAll,
+  ]);
 
   if (!task || !currentStep) {
     return (

@@ -260,7 +260,12 @@ export class BuddyAudioAssetStore {
     this.manifestPromise = (async () => {
       try {
         if (typeof fetch !== 'function') return null;
-        const res = await fetch(MANIFEST_URL, { cache: 'no-cache' });
+        const manifestUrl = forceRefresh
+          ? `${MANIFEST_URL}?v=${Date.now()}`
+          : MANIFEST_URL;
+        const res = await fetch(manifestUrl, {
+          cache: forceRefresh ? 'reload' : 'no-cache',
+        });
         if (!res.ok) {
           this.stats.lastErrorCode = 'missing_manifest';
           return null;
@@ -637,106 +642,148 @@ export class BuddyAudioAssetStore {
       };
     }
 
-    // Deduplicate concurrent fetches for the exact same audio asset (critical for 20-session load)
-    const existingInFlight = this.inFlightLoads.get(cacheKey);
-    if (existingInFlight) {
-      return existingInFlight;
-    }
+    // Deduplicate concurrent fetches for the exact same audio asset (critical for 20-session load).
+    // Never bind a single caller's AbortSignal to the shared cache-populating download so an
+    // aborted first call (e.g., rapid re-render or retry click) never poisons the second caller.
+    let loadPromise = this.inFlightLoads.get(cacheKey);
+    if (!loadPromise) {
+      loadPromise = (async (): Promise<LoadedAudioAsset> => {
+        // Tier 2: IndexedDB
+        const idbBlob = await this.readFromIdb(cacheKey);
+        if (idbBlob) {
+          this.stats.idbHits++;
+          this.putInRam(cacheKey, entry, idbBlob);
+          return {
+            entry,
+            blob: idbBlob,
+            sourceTier: 'indexeddb',
+            matchedMode,
+          };
+        }
 
-    const loadPromise = (async (): Promise<LoadedAudioAsset> => {
-      // Tier 2: IndexedDB
-      const idbBlob = await this.readFromIdb(cacheKey);
-      if (idbBlob) {
-        this.stats.idbHits++;
-        this.putInRam(cacheKey, entry, idbBlob);
+        // Tier 3: Static Firebase Hosting file
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          this.stats.lastErrorCode = 'offline';
+          throw new AudioAssetError(
+            'offline',
+            'Thiết bị đang ngoại tuyến và đoạn âm thanh này chưa được lưu sẵn trên máy. Khi có mạng lại, Buddy sẽ tải và lưu sẵn nhé!'
+          );
+        }
+
+        const fetchAndValidate = async (
+          cacheMode: RequestCache
+        ): Promise<{ bytes: Uint8Array; detectedMime: string }> => {
+          this.stats.hostingFetches++;
+          let res: Response;
+          try {
+            res = await fetch(entry.url, { cache: cacheMode });
+          } catch (err) {
+            const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+            this.stats.lastErrorCode = isOffline ? 'offline' : 'network_error';
+            throw new AudioAssetError(
+              isOffline ? 'offline' : 'network_error',
+              isOffline
+                ? 'Thiết bị đang ngoại tuyến nên chưa tải được tệp âm thanh này.'
+                : 'Chưa tải được tệp âm thanh từ máy chủ tĩnh. Bạn thử bấm nghe lại nhé!',
+              err instanceof Error ? err.message : String(err)
+            );
+          }
+
+          if (!res.ok) {
+            this.stats.lastErrorCode = 'missing_audio';
+            throw new AudioAssetError(
+              'missing_audio',
+              'Tệp âm thanh Leda cho nội dung này chưa có sẵn trên máy chủ tĩnh.',
+              `HTTP ${res.status} for ${entry.url}`
+            );
+          }
+
+          const contentType = res.headers.get('content-type') || '';
+          const arrayBuf = await res.arrayBuffer();
+          const bytes = new Uint8Array(arrayBuf);
+          const validation = validateAudioBinaryBytes(bytes, contentType);
+          if (!validation.ok) {
+            this.stats.lastErrorCode = validation.code;
+            throw new AudioAssetError(
+              validation.code,
+              validation.code === 'html_404_rejected'
+                ? 'Tệp âm thanh Leda cho nội dung này chưa được xuất bản (máy chủ trả về trang HTML thay vì âm thanh).'
+                : 'Tệp âm thanh tải về không hợp lệ nên Buddy không phát.',
+              validation.detail
+            );
+          }
+
+          return { bytes, detectedMime: validation.detectedMime };
+        };
+
+        let fetched: { bytes: Uint8Array; detectedMime: string };
+        try {
+          fetched = await fetchAndValidate('default');
+        } catch (firstErr) {
+          // If browser HTTP cache served a stale 404/HTML rewrite from before deployment, retry once bypassing cache
+          if (
+            firstErr instanceof AudioAssetError &&
+            (firstErr.code === 'html_404_rejected' || firstErr.code === 'missing_audio')
+          ) {
+            fetched = await fetchAndValidate('reload');
+          } else {
+            throw firstErr;
+          }
+        }
+
+        const blob = new Blob([fetched.bytes.buffer as ArrayBuffer], {
+          type: entry.mimeType || fetched.detectedMime,
+        });
+
+        this.putInRam(cacheKey, entry, blob);
+        await this.writeToIdb(entry, blob);
+
         return {
           entry,
-          blob: idbBlob,
-          sourceTier: 'indexeddb',
+          blob,
+          sourceTier: 'hosting',
           matchedMode,
         };
-      }
+      })();
 
-      if (options?.signal?.aborted) {
-        throw new AudioAssetError('aborted', 'Đã hủy tải âm thanh.', 'AbortError');
-      }
-
-      // Tier 3: Static Firebase Hosting file
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        this.stats.lastErrorCode = 'offline';
-        throw new AudioAssetError(
-          'offline',
-          'Thiết bị đang ngoại tuyến và đoạn âm thanh này chưa được lưu sẵn trên máy. Khi có mạng lại, Buddy sẽ tải và lưu sẵn nhé!'
-        );
-      }
-
-      this.stats.hostingFetches++;
-      let res: Response;
-      try {
-        res = await fetch(entry.url, {
-          cache: 'force-cache',
-          signal: options?.signal,
-        });
-      } catch (err) {
-        if (options?.signal?.aborted || (err instanceof Error && err.name === 'AbortError')) {
-          throw new AudioAssetError('aborted', 'Đã dừng tải âm thanh.', 'AbortError');
-        }
-        const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-        this.stats.lastErrorCode = isOffline ? 'offline' : 'network_error';
-        throw new AudioAssetError(
-          isOffline ? 'offline' : 'network_error',
-          isOffline
-            ? 'Thiết bị đang ngoại tuyến nên chưa tải được tệp âm thanh này.'
-            : 'Chưa tải được tệp âm thanh từ máy chủ tĩnh. Bạn thử bấm nghe lại nhé!',
-          err instanceof Error ? err.message : String(err)
-        );
-      }
-
-      if (!res.ok) {
-        this.stats.lastErrorCode = 'missing_audio';
-        throw new AudioAssetError(
-          'missing_audio',
-          'Tệp âm thanh Leda cho nội dung này chưa có sẵn trên máy chủ tĩnh.',
-          `HTTP ${res.status} for ${entry.url}`
-        );
-      }
-
-      const contentType = res.headers.get('content-type') || '';
-      const arrayBuf = await res.arrayBuffer();
-      const bytes = new Uint8Array(arrayBuf);
-      const validation = validateAudioBinaryBytes(bytes, contentType);
-      if (!validation.ok) {
-        this.stats.lastErrorCode = validation.code;
-        throw new AudioAssetError(
-          validation.code,
-          validation.code === 'html_404_rejected'
-            ? 'Tệp âm thanh Leda cho nội dung này chưa được xuất bản (máy chủ trả về trang HTML thay vì âm thanh).'
-            : 'Tệp âm thanh tải về không hợp lệ nên Buddy không phát.',
-          validation.detail
-        );
-      }
-
-      const blob = new Blob([bytes.buffer as ArrayBuffer], {
-        type: entry.mimeType || validation.detectedMime,
-      });
-
-      this.putInRam(cacheKey, entry, blob);
-      await this.writeToIdb(entry, blob);
-
-      return {
-        entry,
-        blob,
-        sourceTier: 'hosting',
-        matchedMode,
-      };
-    })();
-
-    this.inFlightLoads.set(cacheKey, loadPromise);
-    try {
-      return await loadPromise;
-    } finally {
-      this.inFlightLoads.delete(cacheKey);
+      this.inFlightLoads.set(cacheKey, loadPromise);
+      void loadPromise
+        .finally(() => {
+          if (this.inFlightLoads.get(cacheKey) === loadPromise) {
+            this.inFlightLoads.delete(cacheKey);
+          }
+        })
+        .catch(() => undefined);
     }
+
+    const signal = options?.signal;
+    if (!signal) {
+      return loadPromise;
+    }
+    if (signal.aborted) {
+      throw new AudioAssetError('aborted', 'Đã hủy tải âm thanh.', 'AbortError');
+    }
+
+    return new Promise<LoadedAudioAsset>((resolve, reject) => {
+      const onAbort = () => {
+        reject(new AudioAssetError('aborted', 'Đã hủy tải âm thanh.', 'AbortError'));
+      };
+      signal.addEventListener('abort', onAbort, { once: true });
+      loadPromise!.then(
+        (asset) => {
+          signal.removeEventListener('abort', onAbort);
+          if (signal.aborted) {
+            reject(new AudioAssetError('aborted', 'Đã hủy tải âm thanh.', 'AbortError'));
+            return;
+          }
+          resolve(asset);
+        },
+        (err) => {
+          signal.removeEventListener('abort', onAbort);
+          reject(err);
+        }
+      );
+    });
   }
 
   public async loadStoryEpisodeAudio(
@@ -760,7 +807,12 @@ export class BuddyAudioAssetStore {
     }
 
     await this.ensureManifestLoaded();
-    const entry = this.findStoryEpisodeEntry(storyId);
+    let entry = this.findStoryEpisodeEntry(storyId);
+    if (!entry) {
+      // Revalidate manifest once in case a newly deployed manifest added this story
+      await this.ensureManifestLoaded(true);
+      entry = this.findStoryEpisodeEntry(storyId);
+    }
     if (!entry) {
       this.stats.lastErrorCode = 'missing_audio';
       throw new AudioAssetError(
@@ -797,7 +849,13 @@ export class BuddyAudioAssetStore {
     }
 
     await this.ensureManifestLoaded();
-    const resolved = this.resolveUtteranceEntry(rawText, context, options?.explicitAssetId);
+    let resolved = this.resolveUtteranceEntry(rawText, context, options?.explicitAssetId);
+    if (!resolved) {
+      // Revalidate manifest once with cache reload so freshly deployed clips (e.g., after GitHub/Hosting publish)
+      // are picked up immediately without requiring a manual browser cache clear.
+      await this.ensureManifestLoaded(true);
+      resolved = this.resolveUtteranceEntry(rawText, context, options?.explicitAssetId);
+    }
     if (!resolved) {
       this.stats.lastErrorCode = 'missing_audio';
       throw new AudioAssetError(

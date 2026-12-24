@@ -15,7 +15,7 @@ import {
   OFFICIAL_BUDDY_VOICE_ID,
   canonicalizeVietnameseTextForLookup,
 } from './brandVoiceIdentity';
-import { audioAssetStore } from './audioAssetStore';
+import { audioAssetStore, AudioAssetError } from './audioAssetStore';
 
 export type { VoiceStyleMode };
 
@@ -397,18 +397,24 @@ class BuddyVoiceService {
     if (typeof window === 'undefined') return;
     try {
       const audio = this.getSharedAudioElement();
-      if (!this.state.isPlaying && audio.paused) {
+      if (!this.state.isPlaying && !this.state.isLoading && audio.paused) {
+        const unlockToken = this.requestToken;
         audio.muted = true;
         audio.src =
           'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         const p = audio.play();
         if (p !== undefined) {
           p.then(() => {
-            audio.pause();
-            audio.currentTime = 0;
-            audio.muted = false;
+            // Only reset if no real speak() request superseded this gesture unlock
+            if (this.requestToken === unlockToken && !this.state.isPlaying && !this.state.isLoading) {
+              audio.pause();
+              audio.currentTime = 0;
+              audio.muted = false;
+            }
           }).catch(() => {
-            audio.muted = false;
+            if (this.requestToken === unlockToken) {
+              audio.muted = false;
+            }
           });
         } else {
           audio.muted = false;
@@ -446,8 +452,8 @@ class BuddyVoiceService {
         this.currentAudio.onended = null;
         this.currentAudio.onerror = null;
         this.currentAudio.pause();
-        this.currentAudio.removeAttribute('src');
-        this.currentAudio.load();
+        // Do NOT call removeAttribute('src') + load() here: in Safari/Chrome that queues
+        // an async MEDIA_ERR_SRC_NOT_SUPPORTED event that can race with Step 1 playback.
       } catch {
         // Ignore cleanup errors
       }
@@ -661,18 +667,20 @@ class BuddyVoiceService {
         };
 
         audio.onerror = () => {
-          this.clearGoodnightFade();
-          if (this.requestToken === myToken) {
-            this.cleanupAudioResources();
-            this.updateState({
-              status: 'error',
-              isPlaying: false,
-              isLoading: false,
-              isPaused: false,
-              lastErrorCategory: 'invalid_wav',
-              lastErrorMessage: 'Không giải mã được tệp âm thanh Leda này.',
-            });
+          // Ignore stale error events from an earlier src (e.g. gesture unlock data URI)
+          if (this.requestToken !== myToken || (audio.src && audio.src !== objectUrl)) {
+            return;
           }
+          this.clearGoodnightFade();
+          this.cleanupAudioResources();
+          this.updateState({
+            status: 'error',
+            isPlaying: false,
+            isLoading: false,
+            isPaused: false,
+            lastErrorCategory: 'invalid_wav',
+            lastErrorMessage: 'Không giải mã được tệp âm thanh Leda này.',
+          });
           resolve({
             ok: false,
             error: 'AUDIO_ELEMENT_ERROR',
@@ -797,7 +805,10 @@ class BuddyVoiceService {
       });
     } catch (err) {
       const errName = err instanceof Error ? err.name : '';
-      if (errName === 'AbortError' || this.requestToken !== myToken) {
+      const isAborted =
+        errName === 'AbortError' ||
+        (err instanceof AudioAssetError && err.code === 'aborted');
+      if (isAborted || this.requestToken !== myToken) {
         return { ok: false, cancelled: true, superseded: true };
       }
 
